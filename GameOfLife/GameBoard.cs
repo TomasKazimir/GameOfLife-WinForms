@@ -16,7 +16,7 @@ namespace GameOfLife
     }
     public class GameBoard
     {
-        public (int Width, int Height) Size { get; }
+        public (int Width, int Height) Size { get; private set; }
         public bool[,] Board { get; private set; }
         public Rule Rule { get; private set; }
         public int Generation { get; private set; } = 0;
@@ -63,6 +63,27 @@ namespace GameOfLife
                 }
             }
             return count;
+        }
+
+        public void SetSize((int Width, int Height) size)
+        {
+            if (size.Width < 10 || size.Height < 10)
+                throw new ArgumentException("Size must be positive and bigger than 10x10");
+            Size = size;
+            CopyOldBoard();
+        }
+
+        private void CopyOldBoard()
+        {
+            var newBoard = new bool[Size.Width, Size.Height];
+            for (int y = 0; y < Math.Min(Size.Height, Board.GetLength(1)); y++)
+            {
+                for (int x = 0; x < Math.Min(Size.Width, Board.GetLength(0)); x++)
+                {
+                    newBoard[x, y] = Board[x, y];
+                }
+            }
+            Board = newBoard;
         }
 
         public void Clear()
