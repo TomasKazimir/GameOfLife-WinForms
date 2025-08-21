@@ -152,13 +152,6 @@ namespace GameOfLife
             timer.Interval = speed_trackbar.Value + 1;
         }
 
-        private void board_panel_SizeChanged(object sender, EventArgs e)
-        {
-            board_panel.Height = board_panel.Width;
-            buffer = new Bitmap(board_panel.Width, board_panel.Height);
-            RenderBoard();
-        }
-
         private void noise_btn_Click(object sender, EventArgs e)
         {
             gameBoard.Randomize((float)noise_trackbar.Value / 100);
@@ -250,6 +243,57 @@ namespace GameOfLife
             birthMax_numericUpDown.Value = gameBoard.Rule.Birth.max;
             survivalMin_numericUpDown.Value = gameBoard.Rule.Survival.min;
             survivalMax_numericUpDown.Value = gameBoard.Rule.Survival.max;
+        }
+
+        private void boardSize_numericUpDown_ValueChanged(object sender, EventArgs e)
+        {
+            gameBoard.SetSize(((int)boardWidth_numericUpDown.Value, (int)boardHeight_numericUpDown.Value));
+            buffer = new Bitmap(board_panel.Width, board_panel.Height);
+            RenderBoard();
+            UpdateInfoGroup();
+        }
+
+        private void board_panel_SizeChanged(object sender, EventArgs e)
+        {
+            if (board_panel.Width > 0 && board_panel.Height > 0)
+            {
+                buffer = new Bitmap(board_panel.Width, board_panel.Height);
+                RenderBoard();
+            }
+        }
+
+        private void autoWidth_btn_Click(object sender, EventArgs e)
+        {
+            float newWidth = (int)(board_panel.Width / CellHeight);
+            if (newWidth < (float)boardWidth_numericUpDown.Minimum)
+            {
+                boardWidth_numericUpDown.Value = (int)boardWidth_numericUpDown.Minimum;
+            }
+            else if (newWidth > (float)boardWidth_numericUpDown.Maximum)
+            {
+                boardWidth_numericUpDown.Value = (int)boardWidth_numericUpDown.Maximum;
+            }
+            else
+            {
+                boardWidth_numericUpDown.Value = (int)newWidth;
+            }
+        }
+
+        private void autoHeight_btn_Click(object sender, EventArgs e)
+        {
+            float newHeight = (int)(board_panel.Height / CellWidth);
+            if (newHeight < (float)boardHeight_numericUpDown.Minimum)
+            {
+                boardHeight_numericUpDown.Value = (int)boardHeight_numericUpDown.Minimum;
+            }
+            else if (newHeight > (float)boardHeight_numericUpDown.Maximum)
+            {
+                boardHeight_numericUpDown.Value = (int)boardHeight_numericUpDown.Maximum;
+            }
+            else
+            {
+                boardHeight_numericUpDown.Value = (int)newHeight;
+            }
         }
     }
 }

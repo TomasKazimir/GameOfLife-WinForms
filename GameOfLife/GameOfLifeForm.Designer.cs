@@ -67,6 +67,13 @@ namespace GameOfLife
             save_btn = new Button();
             load_btn = new Button();
             saveLoad_groupBox = new GroupBox();
+            boardWidth_numericUpDown = new NumericUpDown();
+            boardHeight_numericUpDown = new NumericUpDown();
+            resizing_groupBox = new GroupBox();
+            height_lbl = new Label();
+            width_lbl = new Label();
+            autoHeight_btn = new Button();
+            autoWidth_btn = new Button();
             ((System.ComponentModel.ISupportInitialize)speed_trackbar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)noise_trackbar).BeginInit();
             controls_groupBox.SuspendLayout();
@@ -78,6 +85,9 @@ namespace GameOfLife
             ((System.ComponentModel.ISupportInitialize)survivalMax_numericUpDown).BeginInit();
             ((System.ComponentModel.ISupportInitialize)radius_numericUpDown).BeginInit();
             saveLoad_groupBox.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)boardWidth_numericUpDown).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)boardHeight_numericUpDown).BeginInit();
+            resizing_groupBox.SuspendLayout();
             SuspendLayout();
             // 
             // startstop_btn
@@ -450,9 +460,85 @@ namespace GameOfLife
             saveLoad_groupBox.TabStop = false;
             saveLoad_groupBox.Text = "Save and Load";
             // 
+            // boardWidth_numericUpDown
+            // 
+            boardWidth_numericUpDown.Location = new Point(64, 22);
+            boardWidth_numericUpDown.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
+            boardWidth_numericUpDown.Name = "boardWidth_numericUpDown";
+            boardWidth_numericUpDown.Size = new Size(48, 23);
+            boardWidth_numericUpDown.TabIndex = 22;
+            boardWidth_numericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
+            boardWidth_numericUpDown.ValueChanged += boardSize_numericUpDown_ValueChanged;
+            // 
+            // boardHeight_numericUpDown
+            // 
+            boardHeight_numericUpDown.Location = new Point(64, 51);
+            boardHeight_numericUpDown.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
+            boardHeight_numericUpDown.Name = "boardHeight_numericUpDown";
+            boardHeight_numericUpDown.Size = new Size(48, 23);
+            boardHeight_numericUpDown.TabIndex = 23;
+            boardHeight_numericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
+            boardHeight_numericUpDown.ValueChanged += boardSize_numericUpDown_ValueChanged;
+            // 
+            // resizing_groupBox
+            // 
+            resizing_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            resizing_groupBox.BackColor = SystemColors.ControlLight;
+            resizing_groupBox.Controls.Add(height_lbl);
+            resizing_groupBox.Controls.Add(width_lbl);
+            resizing_groupBox.Controls.Add(autoHeight_btn);
+            resizing_groupBox.Controls.Add(autoWidth_btn);
+            resizing_groupBox.Controls.Add(boardWidth_numericUpDown);
+            resizing_groupBox.Controls.Add(boardHeight_numericUpDown);
+            resizing_groupBox.Location = new Point(918, 557);
+            resizing_groupBox.Name = "resizing_groupBox";
+            resizing_groupBox.Size = new Size(233, 82);
+            resizing_groupBox.TabIndex = 24;
+            resizing_groupBox.TabStop = false;
+            resizing_groupBox.Text = "Resize";
+            // 
+            // height_lbl
+            // 
+            height_lbl.AutoSize = true;
+            height_lbl.Location = new Point(6, 53);
+            height_lbl.Name = "height_lbl";
+            height_lbl.Size = new Size(43, 15);
+            height_lbl.TabIndex = 27;
+            height_lbl.Text = "Height";
+            // 
+            // width_lbl
+            // 
+            width_lbl.AutoSize = true;
+            width_lbl.Location = new Point(6, 24);
+            width_lbl.Name = "width_lbl";
+            width_lbl.Size = new Size(39, 15);
+            width_lbl.TabIndex = 26;
+            width_lbl.Text = "Width";
+            // 
+            // autoHeight_btn
+            // 
+            autoHeight_btn.Location = new Point(118, 51);
+            autoHeight_btn.Name = "autoHeight_btn";
+            autoHeight_btn.Size = new Size(109, 23);
+            autoHeight_btn.TabIndex = 25;
+            autoHeight_btn.Text = "Match width";
+            autoHeight_btn.UseVisualStyleBackColor = true;
+            autoHeight_btn.Click += autoHeight_btn_Click;
+            // 
+            // autoWidth_btn
+            // 
+            autoWidth_btn.Location = new Point(118, 22);
+            autoWidth_btn.Name = "autoWidth_btn";
+            autoWidth_btn.Size = new Size(109, 23);
+            autoWidth_btn.TabIndex = 24;
+            autoWidth_btn.Text = "Match height";
+            autoWidth_btn.UseVisualStyleBackColor = true;
+            autoWidth_btn.Click += autoWidth_btn_Click;
+            // 
             // GameOfLifeForm
             // 
             ClientSize = new Size(1163, 922);
+            Controls.Add(resizing_groupBox);
             Controls.Add(saveLoad_groupBox);
             Controls.Add(rule_groupBox);
             Controls.Add(info_groupBox);
@@ -474,6 +560,10 @@ namespace GameOfLife
             ((System.ComponentModel.ISupportInitialize)survivalMax_numericUpDown).EndInit();
             ((System.ComponentModel.ISupportInitialize)radius_numericUpDown).EndInit();
             saveLoad_groupBox.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)boardWidth_numericUpDown).EndInit();
+            ((System.ComponentModel.ISupportInitialize)boardHeight_numericUpDown).EndInit();
+            resizing_groupBox.ResumeLayout(false);
+            resizing_groupBox.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -512,5 +602,12 @@ namespace GameOfLife
         private Button load_btn;
         private GroupBox saveLoad_groupBox;
         private Label rule_lbl;
+        private NumericUpDown boardWidth_numericUpDown;
+        private NumericUpDown boardHeight_numericUpDown;
+        private GroupBox resizing_groupBox;
+        private Label height_lbl;
+        private Label width_lbl;
+        private Button autoHeight_btn;
+        private Button autoWidth_btn;
     }
 }
