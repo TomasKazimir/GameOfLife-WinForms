@@ -408,13 +408,13 @@ namespace GameOfLife
             // board_openFileDialog
             // 
             board_openFileDialog.FileName = "openFileDialog";
-            board_openFileDialog.Filter = "Game of Life Files (*.gol)|*.gol";
+            board_openFileDialog.Filter = "Game of Life Files (*.golf)|*.golf";
             // 
             // board_saveFileDialog
             // 
             board_saveFileDialog.DefaultExt = "gol";
             board_saveFileDialog.FileName = "MyBoard";
-            board_saveFileDialog.Filter = "Game of Life Files (*.gol)|*.gol";
+            board_saveFileDialog.Filter = "Game of Life Files (*.golf)|*.golf";
             // 
             // save_btn
             // 
