@@ -73,6 +73,9 @@ The ten subsequent lines represent the board state, where `0` indicates a dead c
 
 Any deviation from this format may result in an error when loading the file. Ensure that the file adheres to the specified structure.
 
-
+## Other Resources
+- [User Guide](docs/user.md)
+- [Developer Guide](docs/programmer.md)
+- [Examples](docs/examples.md)
 
 
