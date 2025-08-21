@@ -147,11 +147,11 @@ namespace GameOfLife
             // 
             // board_panel
             // 
-            board_panel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            board_panel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             board_panel.BackColor = SystemColors.ActiveCaption;
             board_panel.Location = new Point(12, 12);
             board_panel.Name = "board_panel";
-            board_panel.Size = new Size(835, 900);
+            board_panel.Size = new Size(900, 900);
             board_panel.TabIndex = 9;
             board_panel.SizeChanged += board_panel_SizeChanged;
             board_panel.Paint += board_panel_Paint;
@@ -248,7 +248,8 @@ namespace GameOfLife
             controls_groupBox.Controls.Add(noise_lbl);
             controls_groupBox.Controls.Add(clear_btn);
             controls_groupBox.Controls.Add(noise_btn);
-            controls_groupBox.Location = new Point(853, 12);
+            controls_groupBox.FlatStyle = FlatStyle.Flat;
+            controls_groupBox.Location = new Point(918, 12);
             controls_groupBox.Name = "controls_groupBox";
             controls_groupBox.Size = new Size(233, 396);
             controls_groupBox.TabIndex = 16;
@@ -262,7 +263,7 @@ namespace GameOfLife
             info_groupBox.Controls.Add(rule_lbl);
             info_groupBox.Controls.Add(gen_lbl);
             info_groupBox.Controls.Add(cellCount_lbl);
-            info_groupBox.Location = new Point(853, 557);
+            info_groupBox.Location = new Point(918, 752);
             info_groupBox.Name = "info_groupBox";
             info_groupBox.Size = new Size(233, 94);
             info_groupBox.TabIndex = 17;
@@ -293,7 +294,7 @@ namespace GameOfLife
             rule_groupBox.Controls.Add(birthMax_numericUpDown);
             rule_groupBox.Controls.Add(survivalMax_numericUpDown);
             rule_groupBox.Controls.Add(radius_numericUpDown);
-            rule_groupBox.Location = new Point(853, 414);
+            rule_groupBox.Location = new Point(918, 414);
             rule_groupBox.Name = "rule_groupBox";
             rule_groupBox.Size = new Size(233, 137);
             rule_groupBox.TabIndex = 18;
@@ -302,9 +303,9 @@ namespace GameOfLife
             // 
             // applyRule_btn
             // 
-            applyRule_btn.Location = new Point(152, 22);
+            applyRule_btn.Location = new Point(167, 22);
             applyRule_btn.Name = "applyRule_btn";
-            applyRule_btn.Size = new Size(75, 23);
+            applyRule_btn.Size = new Size(60, 23);
             applyRule_btn.TabIndex = 10;
             applyRule_btn.Text = "Apply";
             applyRule_btn.UseVisualStyleBackColor = true;
@@ -313,7 +314,7 @@ namespace GameOfLife
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(152, 55);
+            label5.Location = new Point(180, 55);
             label5.Name = "label5";
             label5.Size = new Size(29, 15);
             label5.TabIndex = 9;
@@ -322,7 +323,7 @@ namespace GameOfLife
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(75, 55);
+            label4.Location = new Point(118, 55);
             label4.Name = "label4";
             label4.Size = new Size(28, 15);
             label4.TabIndex = 8;
@@ -330,20 +331,20 @@ namespace GameOfLife
             // 
             // birthMin_numericUpDown
             // 
-            birthMin_numericUpDown.Location = new Point(75, 102);
+            birthMin_numericUpDown.Location = new Point(104, 102);
             birthMin_numericUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
             birthMin_numericUpDown.Name = "birthMin_numericUpDown";
-            birthMin_numericUpDown.Size = new Size(73, 23);
+            birthMin_numericUpDown.Size = new Size(57, 23);
             birthMin_numericUpDown.TabIndex = 7;
             birthMin_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
             birthMin_numericUpDown.ValueChanged += birthMin_numericUpDown_ValueChanged;
             // 
             // survivalMin_numericUpDown
             // 
-            survivalMin_numericUpDown.Location = new Point(75, 73);
+            survivalMin_numericUpDown.Location = new Point(104, 73);
             survivalMin_numericUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
             survivalMin_numericUpDown.Name = "survivalMin_numericUpDown";
-            survivalMin_numericUpDown.Size = new Size(73, 23);
+            survivalMin_numericUpDown.Size = new Size(57, 23);
             survivalMin_numericUpDown.TabIndex = 6;
             survivalMin_numericUpDown.Value = new decimal(new int[] { 2, 0, 0, 0 });
             survivalMin_numericUpDown.ValueChanged += survivalMin_numericUpDown_ValueChanged;
@@ -377,31 +378,31 @@ namespace GameOfLife
             // 
             // birthMax_numericUpDown
             // 
-            birthMax_numericUpDown.Location = new Point(152, 102);
+            birthMax_numericUpDown.Location = new Point(167, 102);
             birthMax_numericUpDown.Minimum = new decimal(new int[] { 3, 0, 0, 0 });
             birthMax_numericUpDown.Name = "birthMax_numericUpDown";
-            birthMax_numericUpDown.Size = new Size(75, 23);
+            birthMax_numericUpDown.Size = new Size(60, 23);
             birthMax_numericUpDown.TabIndex = 2;
             birthMax_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
             birthMax_numericUpDown.ValueChanged += birthMax_numericUpDown_ValueChanged;
             // 
             // survivalMax_numericUpDown
             // 
-            survivalMax_numericUpDown.Location = new Point(152, 73);
+            survivalMax_numericUpDown.Location = new Point(167, 73);
             survivalMax_numericUpDown.Minimum = new decimal(new int[] { 2, 0, 0, 0 });
             survivalMax_numericUpDown.Name = "survivalMax_numericUpDown";
-            survivalMax_numericUpDown.Size = new Size(75, 23);
+            survivalMax_numericUpDown.Size = new Size(60, 23);
             survivalMax_numericUpDown.TabIndex = 1;
             survivalMax_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
             survivalMax_numericUpDown.ValueChanged += survivalMax_numericUpDown_ValueChanged;
             // 
             // radius_numericUpDown
             // 
-            radius_numericUpDown.Location = new Point(75, 22);
+            radius_numericUpDown.Location = new Point(104, 22);
             radius_numericUpDown.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
             radius_numericUpDown.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             radius_numericUpDown.Name = "radius_numericUpDown";
-            radius_numericUpDown.Size = new Size(73, 23);
+            radius_numericUpDown.Size = new Size(57, 23);
             radius_numericUpDown.TabIndex = 0;
             radius_numericUpDown.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
@@ -442,7 +443,7 @@ namespace GameOfLife
             saveLoad_groupBox.BackColor = SystemColors.ControlLight;
             saveLoad_groupBox.Controls.Add(save_btn);
             saveLoad_groupBox.Controls.Add(load_btn);
-            saveLoad_groupBox.Location = new Point(853, 852);
+            saveLoad_groupBox.Location = new Point(918, 852);
             saveLoad_groupBox.Name = "saveLoad_groupBox";
             saveLoad_groupBox.Size = new Size(233, 58);
             saveLoad_groupBox.TabIndex = 21;
@@ -451,7 +452,7 @@ namespace GameOfLife
             // 
             // GameOfLifeForm
             // 
-            ClientSize = new Size(1098, 922);
+            ClientSize = new Size(1163, 922);
             Controls.Add(saveLoad_groupBox);
             Controls.Add(rule_groupBox);
             Controls.Add(info_groupBox);
