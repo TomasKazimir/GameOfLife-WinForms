@@ -1,0 +1,515 @@
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace GameOfLife
+{
+    partial class GameOfLifeForm
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            startstop_btn = new Button();
+            step_btn = new Button();
+            clear_btn = new Button();
+            noise_btn = new Button();
+            cellCount_lbl = new Label();
+            gen_lbl = new Label();
+            board_panel = new Panel();
+            timer = new System.Windows.Forms.Timer(components);
+            showNeigbourCount_checkbox = new CheckBox();
+            speed_trackbar = new TrackBar();
+            SimSpeed_lbl = new Label();
+            noise_trackbar = new TrackBar();
+            noise_lbl = new Label();
+            wrapAround_checkbox = new CheckBox();
+            controls_groupBox = new GroupBox();
+            info_groupBox = new GroupBox();
+            rule_lbl = new Label();
+            rule_groupBox = new GroupBox();
+            applyRule_btn = new Button();
+            label5 = new Label();
+            label4 = new Label();
+            birthMin_numericUpDown = new NumericUpDown();
+            survivalMin_numericUpDown = new NumericUpDown();
+            label3 = new Label();
+            label2 = new Label();
+            label1 = new Label();
+            birthMax_numericUpDown = new NumericUpDown();
+            survivalMax_numericUpDown = new NumericUpDown();
+            radius_numericUpDown = new NumericUpDown();
+            board_openFileDialog = new OpenFileDialog();
+            board_saveFileDialog = new SaveFileDialog();
+            save_btn = new Button();
+            load_btn = new Button();
+            saveLoad_groupBox = new GroupBox();
+            ((System.ComponentModel.ISupportInitialize)speed_trackbar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)noise_trackbar).BeginInit();
+            controls_groupBox.SuspendLayout();
+            info_groupBox.SuspendLayout();
+            rule_groupBox.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)birthMin_numericUpDown).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)survivalMin_numericUpDown).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)birthMax_numericUpDown).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)survivalMax_numericUpDown).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)radius_numericUpDown).BeginInit();
+            saveLoad_groupBox.SuspendLayout();
+            SuspendLayout();
+            // 
+            // startstop_btn
+            // 
+            startstop_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            startstop_btn.BackColor = Color.LightGreen;
+            startstop_btn.Location = new Point(6, 22);
+            startstop_btn.Name = "startstop_btn";
+            startstop_btn.Size = new Size(221, 52);
+            startstop_btn.TabIndex = 1;
+            startstop_btn.Text = "Start";
+            startstop_btn.UseVisualStyleBackColor = false;
+            startstop_btn.Click += startstop_btn_Click;
+            // 
+            // step_btn
+            // 
+            step_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            step_btn.Location = new Point(6, 80);
+            step_btn.Name = "step_btn";
+            step_btn.Size = new Size(221, 23);
+            step_btn.TabIndex = 3;
+            step_btn.Text = "Step";
+            step_btn.UseVisualStyleBackColor = true;
+            step_btn.Click += step_btn_Click;
+            // 
+            // clear_btn
+            // 
+            clear_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            clear_btn.Location = new Point(6, 109);
+            clear_btn.Name = "clear_btn";
+            clear_btn.Size = new Size(221, 23);
+            clear_btn.TabIndex = 4;
+            clear_btn.Text = "Clear";
+            clear_btn.UseVisualStyleBackColor = true;
+            clear_btn.Click += clear_btn_Click;
+            // 
+            // noise_btn
+            // 
+            noise_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            noise_btn.Location = new Point(6, 138);
+            noise_btn.Name = "noise_btn";
+            noise_btn.Size = new Size(186, 23);
+            noise_btn.TabIndex = 5;
+            noise_btn.Text = "Insert noise";
+            noise_btn.UseVisualStyleBackColor = true;
+            noise_btn.Click += noise_btn_Click;
+            // 
+            // cellCount_lbl
+            // 
+            cellCount_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            cellCount_lbl.AutoSize = true;
+            cellCount_lbl.Location = new Point(6, 43);
+            cellCount_lbl.Name = "cellCount_lbl";
+            cellCount_lbl.Size = new Size(67, 15);
+            cellCount_lbl.TabIndex = 6;
+            cellCount_lbl.Text = "Alive/Total:";
+            // 
+            // gen_lbl
+            // 
+            gen_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            gen_lbl.AutoSize = true;
+            gen_lbl.Location = new Point(6, 67);
+            gen_lbl.Name = "gen_lbl";
+            gen_lbl.Size = new Size(77, 15);
+            gen_lbl.TabIndex = 8;
+            gen_lbl.Text = "Generation: 0";
+            // 
+            // board_panel
+            // 
+            board_panel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            board_panel.BackColor = SystemColors.ActiveCaption;
+            board_panel.Location = new Point(12, 12);
+            board_panel.Name = "board_panel";
+            board_panel.Size = new Size(835, 900);
+            board_panel.TabIndex = 9;
+            board_panel.SizeChanged += board_panel_SizeChanged;
+            board_panel.Paint += board_panel_Paint;
+            board_panel.MouseDown += board_panel_MouseDown;
+            board_panel.MouseMove += board_panel_MouseMove;
+            // 
+            // timer
+            // 
+            timer.Interval = 10;
+            timer.Tick += timer_Tick;
+            // 
+            // showNeigbourCount_checkbox
+            // 
+            showNeigbourCount_checkbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            showNeigbourCount_checkbox.AutoSize = true;
+            showNeigbourCount_checkbox.Location = new Point(6, 284);
+            showNeigbourCount_checkbox.Name = "showNeigbourCount_checkbox";
+            showNeigbourCount_checkbox.Size = new Size(147, 19);
+            showNeigbourCount_checkbox.TabIndex = 10;
+            showNeigbourCount_checkbox.Text = "Show neighbour count";
+            showNeigbourCount_checkbox.UseVisualStyleBackColor = true;
+            showNeigbourCount_checkbox.CheckedChanged += showNeigbourCount_checkbox_CheckedChanged;
+            // 
+            // speed_trackbar
+            // 
+            speed_trackbar.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            speed_trackbar.LargeChange = 100;
+            speed_trackbar.Location = new Point(6, 345);
+            speed_trackbar.Maximum = 1000;
+            speed_trackbar.Name = "speed_trackbar";
+            speed_trackbar.Size = new Size(221, 45);
+            speed_trackbar.SmallChange = 50;
+            speed_trackbar.TabIndex = 11;
+            speed_trackbar.TickStyle = TickStyle.Both;
+            speed_trackbar.Value = 250;
+            speed_trackbar.Scroll += speed_trackbar_Scroll;
+            speed_trackbar.ValueChanged += speed_trackbar_ValueChanged;
+            // 
+            // SimSpeed_lbl
+            // 
+            SimSpeed_lbl.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            SimSpeed_lbl.AutoSize = true;
+            SimSpeed_lbl.Location = new Point(6, 327);
+            SimSpeed_lbl.Name = "SimSpeed_lbl";
+            SimSpeed_lbl.Size = new Size(142, 15);
+            SimSpeed_lbl.TabIndex = 12;
+            SimSpeed_lbl.Text = "Simulation Speed: 250 ms";
+            // 
+            // noise_trackbar
+            // 
+            noise_trackbar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            noise_trackbar.Location = new Point(6, 167);
+            noise_trackbar.Maximum = 100;
+            noise_trackbar.Name = "noise_trackbar";
+            noise_trackbar.Size = new Size(221, 45);
+            noise_trackbar.TabIndex = 13;
+            noise_trackbar.TickStyle = TickStyle.Both;
+            noise_trackbar.Value = 50;
+            noise_trackbar.Scroll += noise_trackbar_Scroll;
+            // 
+            // noise_lbl
+            // 
+            noise_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            noise_lbl.AutoSize = true;
+            noise_lbl.Location = new Point(198, 142);
+            noise_lbl.Name = "noise_lbl";
+            noise_lbl.Size = new Size(29, 15);
+            noise_lbl.TabIndex = 14;
+            noise_lbl.Text = "50%";
+            // 
+            // wrapAround_checkbox
+            // 
+            wrapAround_checkbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            wrapAround_checkbox.AutoSize = true;
+            wrapAround_checkbox.Location = new Point(6, 259);
+            wrapAround_checkbox.Name = "wrapAround_checkbox";
+            wrapAround_checkbox.Size = new Size(121, 19);
+            wrapAround_checkbox.TabIndex = 15;
+            wrapAround_checkbox.Text = "Cells wrap around";
+            wrapAround_checkbox.UseVisualStyleBackColor = true;
+            wrapAround_checkbox.CheckedChanged += wrapAround_checkbox_CheckedChanged;
+            // 
+            // controls_groupBox
+            // 
+            controls_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            controls_groupBox.BackColor = SystemColors.ControlLight;
+            controls_groupBox.Controls.Add(startstop_btn);
+            controls_groupBox.Controls.Add(wrapAround_checkbox);
+            controls_groupBox.Controls.Add(SimSpeed_lbl);
+            controls_groupBox.Controls.Add(step_btn);
+            controls_groupBox.Controls.Add(speed_trackbar);
+            controls_groupBox.Controls.Add(noise_trackbar);
+            controls_groupBox.Controls.Add(showNeigbourCount_checkbox);
+            controls_groupBox.Controls.Add(noise_lbl);
+            controls_groupBox.Controls.Add(clear_btn);
+            controls_groupBox.Controls.Add(noise_btn);
+            controls_groupBox.Location = new Point(853, 12);
+            controls_groupBox.Name = "controls_groupBox";
+            controls_groupBox.Size = new Size(233, 396);
+            controls_groupBox.TabIndex = 16;
+            controls_groupBox.TabStop = false;
+            controls_groupBox.Text = "Controls";
+            // 
+            // info_groupBox
+            // 
+            info_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            info_groupBox.BackColor = SystemColors.ControlLight;
+            info_groupBox.Controls.Add(rule_lbl);
+            info_groupBox.Controls.Add(gen_lbl);
+            info_groupBox.Controls.Add(cellCount_lbl);
+            info_groupBox.Location = new Point(853, 557);
+            info_groupBox.Name = "info_groupBox";
+            info_groupBox.Size = new Size(233, 94);
+            info_groupBox.TabIndex = 17;
+            info_groupBox.TabStop = false;
+            info_groupBox.Text = "Info";
+            // 
+            // rule_lbl
+            // 
+            rule_lbl.AutoSize = true;
+            rule_lbl.Location = new Point(6, 19);
+            rule_lbl.Name = "rule_lbl";
+            rule_lbl.Size = new Size(33, 15);
+            rule_lbl.TabIndex = 9;
+            rule_lbl.Text = "Rule:";
+            // 
+            // rule_groupBox
+            // 
+            rule_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            rule_groupBox.BackColor = SystemColors.ControlLight;
+            rule_groupBox.Controls.Add(applyRule_btn);
+            rule_groupBox.Controls.Add(label5);
+            rule_groupBox.Controls.Add(label4);
+            rule_groupBox.Controls.Add(birthMin_numericUpDown);
+            rule_groupBox.Controls.Add(survivalMin_numericUpDown);
+            rule_groupBox.Controls.Add(label3);
+            rule_groupBox.Controls.Add(label2);
+            rule_groupBox.Controls.Add(label1);
+            rule_groupBox.Controls.Add(birthMax_numericUpDown);
+            rule_groupBox.Controls.Add(survivalMax_numericUpDown);
+            rule_groupBox.Controls.Add(radius_numericUpDown);
+            rule_groupBox.Location = new Point(853, 414);
+            rule_groupBox.Name = "rule_groupBox";
+            rule_groupBox.Size = new Size(233, 137);
+            rule_groupBox.TabIndex = 18;
+            rule_groupBox.TabStop = false;
+            rule_groupBox.Text = "Rule";
+            // 
+            // applyRule_btn
+            // 
+            applyRule_btn.Location = new Point(152, 22);
+            applyRule_btn.Name = "applyRule_btn";
+            applyRule_btn.Size = new Size(75, 23);
+            applyRule_btn.TabIndex = 10;
+            applyRule_btn.Text = "Apply";
+            applyRule_btn.UseVisualStyleBackColor = true;
+            applyRule_btn.Click += applyRule_btn_Click;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(152, 55);
+            label5.Name = "label5";
+            label5.Size = new Size(29, 15);
+            label5.TabIndex = 9;
+            label5.Text = "Max";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(75, 55);
+            label4.Name = "label4";
+            label4.Size = new Size(28, 15);
+            label4.TabIndex = 8;
+            label4.Text = "Min";
+            // 
+            // birthMin_numericUpDown
+            // 
+            birthMin_numericUpDown.Location = new Point(75, 102);
+            birthMin_numericUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
+            birthMin_numericUpDown.Name = "birthMin_numericUpDown";
+            birthMin_numericUpDown.Size = new Size(73, 23);
+            birthMin_numericUpDown.TabIndex = 7;
+            birthMin_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
+            birthMin_numericUpDown.ValueChanged += birthMin_numericUpDown_ValueChanged;
+            // 
+            // survivalMin_numericUpDown
+            // 
+            survivalMin_numericUpDown.Location = new Point(75, 73);
+            survivalMin_numericUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
+            survivalMin_numericUpDown.Name = "survivalMin_numericUpDown";
+            survivalMin_numericUpDown.Size = new Size(73, 23);
+            survivalMin_numericUpDown.TabIndex = 6;
+            survivalMin_numericUpDown.Value = new decimal(new int[] { 2, 0, 0, 0 });
+            survivalMin_numericUpDown.ValueChanged += survivalMin_numericUpDown_ValueChanged;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(6, 104);
+            label3.Name = "label3";
+            label3.Size = new Size(32, 15);
+            label3.TabIndex = 5;
+            label3.Text = "Birth";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(6, 75);
+            label2.Name = "label2";
+            label2.Size = new Size(48, 15);
+            label2.TabIndex = 4;
+            label2.Text = "Survival";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(6, 24);
+            label1.Name = "label1";
+            label1.Size = new Size(42, 15);
+            label1.TabIndex = 3;
+            label1.Text = "Radius";
+            // 
+            // birthMax_numericUpDown
+            // 
+            birthMax_numericUpDown.Location = new Point(152, 102);
+            birthMax_numericUpDown.Minimum = new decimal(new int[] { 3, 0, 0, 0 });
+            birthMax_numericUpDown.Name = "birthMax_numericUpDown";
+            birthMax_numericUpDown.Size = new Size(75, 23);
+            birthMax_numericUpDown.TabIndex = 2;
+            birthMax_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
+            birthMax_numericUpDown.ValueChanged += birthMax_numericUpDown_ValueChanged;
+            // 
+            // survivalMax_numericUpDown
+            // 
+            survivalMax_numericUpDown.Location = new Point(152, 73);
+            survivalMax_numericUpDown.Minimum = new decimal(new int[] { 2, 0, 0, 0 });
+            survivalMax_numericUpDown.Name = "survivalMax_numericUpDown";
+            survivalMax_numericUpDown.Size = new Size(75, 23);
+            survivalMax_numericUpDown.TabIndex = 1;
+            survivalMax_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
+            survivalMax_numericUpDown.ValueChanged += survivalMax_numericUpDown_ValueChanged;
+            // 
+            // radius_numericUpDown
+            // 
+            radius_numericUpDown.Location = new Point(75, 22);
+            radius_numericUpDown.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
+            radius_numericUpDown.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            radius_numericUpDown.Name = "radius_numericUpDown";
+            radius_numericUpDown.Size = new Size(73, 23);
+            radius_numericUpDown.TabIndex = 0;
+            radius_numericUpDown.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // board_openFileDialog
+            // 
+            board_openFileDialog.FileName = "openFileDialog";
+            board_openFileDialog.Filter = "Game of Life Files (*.gol)|*.gol";
+            // 
+            // board_saveFileDialog
+            // 
+            board_saveFileDialog.DefaultExt = "gol";
+            board_saveFileDialog.FileName = "MyBoard";
+            board_saveFileDialog.Filter = "Game of Life Files (*.gol)|*.gol";
+            // 
+            // save_btn
+            // 
+            save_btn.Location = new Point(6, 22);
+            save_btn.Name = "save_btn";
+            save_btn.Size = new Size(106, 23);
+            save_btn.TabIndex = 19;
+            save_btn.Text = "Save board";
+            save_btn.UseVisualStyleBackColor = true;
+            save_btn.Click += save_btn_Click;
+            // 
+            // load_btn
+            // 
+            load_btn.Location = new Point(118, 22);
+            load_btn.Name = "load_btn";
+            load_btn.Size = new Size(109, 23);
+            load_btn.TabIndex = 20;
+            load_btn.Text = "Load board";
+            load_btn.UseVisualStyleBackColor = true;
+            load_btn.Click += load_btn_Click;
+            // 
+            // saveLoad_groupBox
+            // 
+            saveLoad_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            saveLoad_groupBox.BackColor = SystemColors.ControlLight;
+            saveLoad_groupBox.Controls.Add(save_btn);
+            saveLoad_groupBox.Controls.Add(load_btn);
+            saveLoad_groupBox.Location = new Point(853, 852);
+            saveLoad_groupBox.Name = "saveLoad_groupBox";
+            saveLoad_groupBox.Size = new Size(233, 58);
+            saveLoad_groupBox.TabIndex = 21;
+            saveLoad_groupBox.TabStop = false;
+            saveLoad_groupBox.Text = "Save and Load";
+            // 
+            // GameOfLifeForm
+            // 
+            ClientSize = new Size(1098, 922);
+            Controls.Add(saveLoad_groupBox);
+            Controls.Add(rule_groupBox);
+            Controls.Add(info_groupBox);
+            Controls.Add(controls_groupBox);
+            Controls.Add(board_panel);
+            Name = "GameOfLifeForm";
+            Text = "Game Of Life Simulator";
+            ((System.ComponentModel.ISupportInitialize)speed_trackbar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)noise_trackbar).EndInit();
+            controls_groupBox.ResumeLayout(false);
+            controls_groupBox.PerformLayout();
+            info_groupBox.ResumeLayout(false);
+            info_groupBox.PerformLayout();
+            rule_groupBox.ResumeLayout(false);
+            rule_groupBox.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)birthMin_numericUpDown).EndInit();
+            ((System.ComponentModel.ISupportInitialize)survivalMin_numericUpDown).EndInit();
+            ((System.ComponentModel.ISupportInitialize)birthMax_numericUpDown).EndInit();
+            ((System.ComponentModel.ISupportInitialize)survivalMax_numericUpDown).EndInit();
+            ((System.ComponentModel.ISupportInitialize)radius_numericUpDown).EndInit();
+            saveLoad_groupBox.ResumeLayout(false);
+            ResumeLayout(false);
+        }
+
+        #endregion
+        private Button startstop_btn;
+        private Button step_btn;
+        private Button clear_btn;
+        private Button noise_btn;
+        private Label cellCount_lbl;
+        private Label gen_lbl;
+        private Panel board_panel;
+        private System.Windows.Forms.Timer timer;
+        private CheckBox showNeigbourCount_checkbox;
+        private TrackBar speed_trackbar;
+        private Label SimSpeed_lbl;
+        private TrackBar noise_trackbar;
+        private Label noise_lbl;
+        private CheckBox wrapAround_checkbox;
+        private GroupBox controls_groupBox;
+        private GroupBox info_groupBox;
+        private GroupBox rule_groupBox;
+        private Label label1;
+        private NumericUpDown birthMax_numericUpDown;
+        private NumericUpDown survivalMax_numericUpDown;
+        private NumericUpDown radius_numericUpDown;
+        private NumericUpDown birthMin_numericUpDown;
+        private NumericUpDown survivalMin_numericUpDown;
+        private Label label3;
+        private Label label2;
+        private Label label5;
+        private Label label4;
+        private Button applyRule_btn;
+        private OpenFileDialog board_openFileDialog;
+        private SaveFileDialog board_saveFileDialog;
+        private Button save_btn;
+        private Button load_btn;
+        private GroupBox saveLoad_groupBox;
+        private Label rule_lbl;
+    }
+}
