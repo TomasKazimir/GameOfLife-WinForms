@@ -33,13 +33,14 @@ namespace GameOfLife
         {
             using (Graphics g = Graphics.FromImage(buffer))
             {
+                int space = spaceCells_checkBox.Checked ? 1 : 0;
                 g.Clear(Color.White);
                 for (int y = 0; y < gameBoard.Size.Height; y++)
                 {
                     for (int x = 0; x < gameBoard.Size.Width; x++)
                     {
                         if (gameBoard.Board[x, y])
-                            g.FillRectangle(Brushes.Black, x * CellWidth + 1, y * CellHeight + 1, CellWidth - 1, CellHeight - 1);
+                            g.FillRectangle(Brushes.Black, x * CellWidth + space, y * CellHeight + space, CellWidth - space, CellHeight - space);
                         if (showNeigbourCount_checkbox.Checked)
                         {
                             int neighbors = gameBoard.CountNeighbors(x, y, gameBoard.Rule.Radius);
@@ -52,8 +53,8 @@ namespace GameOfLife
                             {
                                 SizeF size = g.MeasureString(text, font);
                                 g.DrawString(text, font, brush,
-                                    x * CellWidth + 1 + (CellWidth - size.Width) / 2,
-                                    y * CellHeight + 1 + (CellHeight - size.Height) / 2);
+                                    x * CellWidth + space + (CellWidth - size.Width) / 2,
+                                    y * CellHeight + space + (CellHeight - size.Height) / 2);
                             }
                         }
                     }
