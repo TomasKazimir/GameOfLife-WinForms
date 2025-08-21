@@ -70,6 +70,7 @@ namespace GameOfLife
             boardWidth_numericUpDown = new NumericUpDown();
             boardHeight_numericUpDown = new NumericUpDown();
             resizing_groupBox = new GroupBox();
+            spaceCells_checkBox = new CheckBox();
             height_lbl = new Label();
             width_lbl = new Label();
             autoHeight_btn = new Button();
@@ -98,7 +99,7 @@ namespace GameOfLife
             startstop_btn.Name = "startstop_btn";
             startstop_btn.Size = new Size(221, 52);
             startstop_btn.TabIndex = 1;
-            startstop_btn.Text = "Start";
+            startstop_btn.Text = "Start simulation";
             startstop_btn.UseVisualStyleBackColor = false;
             startstop_btn.Click += startstop_btn_Click;
             // 
@@ -109,7 +110,7 @@ namespace GameOfLife
             step_btn.Name = "step_btn";
             step_btn.Size = new Size(221, 23);
             step_btn.TabIndex = 3;
-            step_btn.Text = "Step";
+            step_btn.Text = "Advance one step";
             step_btn.UseVisualStyleBackColor = true;
             step_btn.Click += step_btn_Click;
             // 
@@ -120,7 +121,7 @@ namespace GameOfLife
             clear_btn.Name = "clear_btn";
             clear_btn.Size = new Size(221, 23);
             clear_btn.TabIndex = 4;
-            clear_btn.Text = "Clear";
+            clear_btn.Text = "Clear game board";
             clear_btn.UseVisualStyleBackColor = true;
             clear_btn.Click += clear_btn_Click;
             // 
@@ -177,7 +178,7 @@ namespace GameOfLife
             // 
             showNeigbourCount_checkbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             showNeigbourCount_checkbox.AutoSize = true;
-            showNeigbourCount_checkbox.Location = new Point(6, 284);
+            showNeigbourCount_checkbox.Location = new Point(6, 243);
             showNeigbourCount_checkbox.Name = "showNeigbourCount_checkbox";
             showNeigbourCount_checkbox.Size = new Size(147, 19);
             showNeigbourCount_checkbox.TabIndex = 10;
@@ -189,7 +190,7 @@ namespace GameOfLife
             // 
             speed_trackbar.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             speed_trackbar.LargeChange = 100;
-            speed_trackbar.Location = new Point(6, 345);
+            speed_trackbar.Location = new Point(6, 297);
             speed_trackbar.Maximum = 1000;
             speed_trackbar.Name = "speed_trackbar";
             speed_trackbar.Size = new Size(221, 45);
@@ -204,7 +205,7 @@ namespace GameOfLife
             // 
             SimSpeed_lbl.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             SimSpeed_lbl.AutoSize = true;
-            SimSpeed_lbl.Location = new Point(6, 327);
+            SimSpeed_lbl.Location = new Point(6, 279);
             SimSpeed_lbl.Name = "SimSpeed_lbl";
             SimSpeed_lbl.Size = new Size(142, 15);
             SimSpeed_lbl.TabIndex = 12;
@@ -236,7 +237,7 @@ namespace GameOfLife
             // 
             wrapAround_checkbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             wrapAround_checkbox.AutoSize = true;
-            wrapAround_checkbox.Location = new Point(6, 259);
+            wrapAround_checkbox.Location = new Point(6, 218);
             wrapAround_checkbox.Name = "wrapAround_checkbox";
             wrapAround_checkbox.Size = new Size(121, 19);
             wrapAround_checkbox.TabIndex = 15;
@@ -261,7 +262,7 @@ namespace GameOfLife
             controls_groupBox.FlatStyle = FlatStyle.Flat;
             controls_groupBox.Location = new Point(918, 12);
             controls_groupBox.Name = "controls_groupBox";
-            controls_groupBox.Size = new Size(233, 396);
+            controls_groupBox.Size = new Size(233, 351);
             controls_groupBox.TabIndex = 16;
             controls_groupBox.TabStop = false;
             controls_groupBox.Text = "Controls";
@@ -304,7 +305,7 @@ namespace GameOfLife
             rule_groupBox.Controls.Add(birthMax_numericUpDown);
             rule_groupBox.Controls.Add(survivalMax_numericUpDown);
             rule_groupBox.Controls.Add(radius_numericUpDown);
-            rule_groupBox.Location = new Point(918, 414);
+            rule_groupBox.Location = new Point(918, 369);
             rule_groupBox.Name = "rule_groupBox";
             rule_groupBox.Size = new Size(233, 137);
             rule_groupBox.TabIndex = 18;
@@ -346,6 +347,7 @@ namespace GameOfLife
             birthMin_numericUpDown.Name = "birthMin_numericUpDown";
             birthMin_numericUpDown.Size = new Size(57, 23);
             birthMin_numericUpDown.TabIndex = 7;
+            birthMin_numericUpDown.TextAlign = HorizontalAlignment.Right;
             birthMin_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
             birthMin_numericUpDown.ValueChanged += birthMin_numericUpDown_ValueChanged;
             // 
@@ -356,6 +358,7 @@ namespace GameOfLife
             survivalMin_numericUpDown.Name = "survivalMin_numericUpDown";
             survivalMin_numericUpDown.Size = new Size(57, 23);
             survivalMin_numericUpDown.TabIndex = 6;
+            survivalMin_numericUpDown.TextAlign = HorizontalAlignment.Right;
             survivalMin_numericUpDown.Value = new decimal(new int[] { 2, 0, 0, 0 });
             survivalMin_numericUpDown.ValueChanged += survivalMin_numericUpDown_ValueChanged;
             // 
@@ -393,6 +396,7 @@ namespace GameOfLife
             birthMax_numericUpDown.Name = "birthMax_numericUpDown";
             birthMax_numericUpDown.Size = new Size(60, 23);
             birthMax_numericUpDown.TabIndex = 2;
+            birthMax_numericUpDown.TextAlign = HorizontalAlignment.Right;
             birthMax_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
             birthMax_numericUpDown.ValueChanged += birthMax_numericUpDown_ValueChanged;
             // 
@@ -403,6 +407,7 @@ namespace GameOfLife
             survivalMax_numericUpDown.Name = "survivalMax_numericUpDown";
             survivalMax_numericUpDown.Size = new Size(60, 23);
             survivalMax_numericUpDown.TabIndex = 1;
+            survivalMax_numericUpDown.TextAlign = HorizontalAlignment.Right;
             survivalMax_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
             survivalMax_numericUpDown.ValueChanged += survivalMax_numericUpDown_ValueChanged;
             // 
@@ -414,6 +419,7 @@ namespace GameOfLife
             radius_numericUpDown.Name = "radius_numericUpDown";
             radius_numericUpDown.Size = new Size(57, 23);
             radius_numericUpDown.TabIndex = 0;
+            radius_numericUpDown.TextAlign = HorizontalAlignment.Right;
             radius_numericUpDown.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // board_openFileDialog
@@ -462,21 +468,25 @@ namespace GameOfLife
             // 
             // boardWidth_numericUpDown
             // 
-            boardWidth_numericUpDown.Location = new Point(64, 22);
+            boardWidth_numericUpDown.Location = new Point(104, 16);
+            boardWidth_numericUpDown.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             boardWidth_numericUpDown.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             boardWidth_numericUpDown.Name = "boardWidth_numericUpDown";
-            boardWidth_numericUpDown.Size = new Size(48, 23);
+            boardWidth_numericUpDown.Size = new Size(123, 23);
             boardWidth_numericUpDown.TabIndex = 22;
+            boardWidth_numericUpDown.TextAlign = HorizontalAlignment.Right;
             boardWidth_numericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
             boardWidth_numericUpDown.ValueChanged += boardWidth_numericUpDown_ValueChanged;
             // 
             // boardHeight_numericUpDown
             // 
-            boardHeight_numericUpDown.Location = new Point(64, 51);
+            boardHeight_numericUpDown.Location = new Point(104, 74);
+            boardHeight_numericUpDown.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             boardHeight_numericUpDown.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             boardHeight_numericUpDown.Name = "boardHeight_numericUpDown";
-            boardHeight_numericUpDown.Size = new Size(48, 23);
+            boardHeight_numericUpDown.Size = new Size(123, 23);
             boardHeight_numericUpDown.TabIndex = 23;
+            boardHeight_numericUpDown.TextAlign = HorizontalAlignment.Right;
             boardHeight_numericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
             boardHeight_numericUpDown.ValueChanged += boardHeight_numericUpDown_ValueChanged;
             // 
@@ -484,54 +494,66 @@ namespace GameOfLife
             // 
             resizing_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             resizing_groupBox.BackColor = SystemColors.ControlLight;
+            resizing_groupBox.Controls.Add(spaceCells_checkBox);
             resizing_groupBox.Controls.Add(height_lbl);
             resizing_groupBox.Controls.Add(width_lbl);
             resizing_groupBox.Controls.Add(autoHeight_btn);
             resizing_groupBox.Controls.Add(autoWidth_btn);
             resizing_groupBox.Controls.Add(boardWidth_numericUpDown);
             resizing_groupBox.Controls.Add(boardHeight_numericUpDown);
-            resizing_groupBox.Location = new Point(918, 557);
+            resizing_groupBox.Location = new Point(918, 512);
             resizing_groupBox.Name = "resizing_groupBox";
-            resizing_groupBox.Size = new Size(233, 82);
+            resizing_groupBox.Size = new Size(233, 157);
             resizing_groupBox.TabIndex = 24;
             resizing_groupBox.TabStop = false;
             resizing_groupBox.Text = "Resize";
             // 
+            // spaceCells_checkBox
+            // 
+            spaceCells_checkBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            spaceCells_checkBox.AutoSize = true;
+            spaceCells_checkBox.Location = new Point(6, 132);
+            spaceCells_checkBox.Name = "spaceCells_checkBox";
+            spaceCells_checkBox.Size = new Size(191, 19);
+            spaceCells_checkBox.TabIndex = 16;
+            spaceCells_checkBox.Text = "Show whitespace between cells";
+            spaceCells_checkBox.UseVisualStyleBackColor = true;
+            // 
             // height_lbl
             // 
             height_lbl.AutoSize = true;
-            height_lbl.Location = new Point(6, 53);
+            height_lbl.Location = new Point(6, 76);
             height_lbl.Name = "height_lbl";
-            height_lbl.Size = new Size(43, 15);
+            height_lbl.Size = new Size(75, 15);
             height_lbl.TabIndex = 27;
-            height_lbl.Text = "Height";
+            height_lbl.Text = "Board height";
             // 
             // width_lbl
             // 
             width_lbl.AutoSize = true;
             width_lbl.Location = new Point(6, 24);
             width_lbl.Name = "width_lbl";
-            width_lbl.Size = new Size(39, 15);
+            width_lbl.Size = new Size(71, 15);
             width_lbl.TabIndex = 26;
-            width_lbl.Text = "Width";
+            width_lbl.Text = "Board width";
             // 
             // autoHeight_btn
             // 
-            autoHeight_btn.Location = new Point(118, 51);
+            autoHeight_btn.Location = new Point(6, 103);
             autoHeight_btn.Name = "autoHeight_btn";
-            autoHeight_btn.Size = new Size(109, 23);
+            autoHeight_btn.Size = new Size(221, 23);
             autoHeight_btn.TabIndex = 25;
-            autoHeight_btn.Text = "Match width";
+            autoHeight_btn.Text = "Auto-adjust cell height";
             autoHeight_btn.UseVisualStyleBackColor = true;
             autoHeight_btn.Click += autoHeight_btn_Click;
             // 
             // autoWidth_btn
             // 
-            autoWidth_btn.Location = new Point(118, 22);
+            autoWidth_btn.Location = new Point(12, 45);
             autoWidth_btn.Name = "autoWidth_btn";
-            autoWidth_btn.Size = new Size(109, 23);
+            autoWidth_btn.Size = new Size(221, 23);
             autoWidth_btn.TabIndex = 24;
-            autoWidth_btn.Text = "Match height";
+            autoWidth_btn.Text = "Auto-adjust cell width";
             autoWidth_btn.UseVisualStyleBackColor = true;
             autoWidth_btn.Click += autoWidth_btn_Click;
             // 
@@ -609,5 +631,6 @@ namespace GameOfLife
         private Label width_lbl;
         private Button autoHeight_btn;
         private Button autoWidth_btn;
+        private CheckBox spaceCells_checkBox;
     }
 }

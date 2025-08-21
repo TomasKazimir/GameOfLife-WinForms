@@ -80,13 +80,13 @@ namespace GameOfLife
             if (timer.Enabled)
             {
                 timer.Stop();
-                startstop_btn.Text = "Start";
+                startstop_btn.Text = "Start simulation";
                 startstop_btn.BackColor = Color.LightGreen;
             }
             else
             {
                 timer.Start();
-                startstop_btn.Text = "Stop";
+                startstop_btn.Text = "Stop simulation";
                 startstop_btn.BackColor = Color.LightCoral;
             }
         }
@@ -119,12 +119,14 @@ namespace GameOfLife
         {
             int x = (int)(e.X / CellWidth);
             int y = (int)(e.Y / CellHeight);
-
+            if (x < 0 || x >= gameBoard.Size.Width || y < 0 || y >= gameBoard.Size.Height)
+                return; // Out of bounds
+            bool oldCellState = gameBoard.Board[x, y];
             if (e.Button == MouseButtons.Left)
                 gameBoard.SetCell(x, y, true);
             else if (e.Button == MouseButtons.Right)
                 gameBoard.SetCell(x, y, false);
-            if (!timer.Enabled)
+            if (!timer.Enabled || oldCellState != gameBoard.Board[x, y])
             {
                 RenderBoard();
                 UpdateInfoGroup();
@@ -219,7 +221,10 @@ namespace GameOfLife
                 GameBoard? loadedGame = FileHandler.LoadGame(board_openFileDialog.FileName);
                 if (loadedGame != null)
                 {
+                    loadedGame.Wrapping = gameBoard.Wrapping;
                     gameBoard = loadedGame;
+                    boardWidth_numericUpDown.Value = gameBoard.Size.Width;
+                    boardHeight_numericUpDown.Value = gameBoard.Size.Height;
                     buffer = new Bitmap(board_panel.Width, board_panel.Height);
                     RenderBoard();
                     UpdateInfoGroup();
