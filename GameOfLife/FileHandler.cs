@@ -16,7 +16,9 @@ namespace GameOfLife
         {
             try
             {
-                return System.IO.File.ReadAllText(filePath);
+                var lines = System.IO.File.ReadLines(filePath)
+                    .Where(line => !line.TrimStart().StartsWith("#"));
+                return string.Join(Environment.NewLine, lines);
             }
             catch (Exception ex)
             {
