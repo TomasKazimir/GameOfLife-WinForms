@@ -1,27 +1,34 @@
-# Zápočtový program: *název vašeho programu*
+# Final Project: Game of Life
 
-*Tento soubor slouží jako šablona. Vhodně ho upravte podle vašeho projektu. Text psaný kurzívou obsahuje instrukce pro vás – před odevzdáním je prosím odstraňte nebo nahraďte vlastním textem.*
+Author: Tomas Kazimir
+Date: LS 2025
 
-## Specifikace
 
-*Sem napište stručnou specifikaci vašeho programu – co váš program má dělat (podobně jako jste mi psali do mailu). Stačí zhruba 1–2 odstavce.*
+## Specification
 
-## *Doporučená struktura projektu*
+This project is an implementation of Conway's Game of Life with extended rule customization. The application allows users to simulate cellular automata on a grid, where each cell can be alive or dead. Users can interactively set the initial state, adjust simulation speed, randomize the board, and modify the rules for cell birth and survival, including the neighborhood radius. The simulation supports wrap-around edges and displays neighbor counts for each cell.
 
-*Je vhodné v repozitáři oddělit zdrojové kódy vašeho programu od dokumentace (a případně testů, pokud je máte). Pro zdrojové kódy tedy vytvořte složku, v C# se nejčastěji pojmenovává podle jména projektu. Například pokud by se váš program jmenoval JMENO_PROJEKTU, tak budete mít složku `JMENO_PROJEKTU` a v ní `JMENO_PROJEKTU.csproj` a `Program.cs` a případně další `.cs` soubory.*
+Users can also save and load board states, and the application provides a graphical user interface for easy interaction. It is made with C# using Windows Forms.
 
-*Pro dokumentaci je připravena složka `docs`, její obsah vhodně upravte.*
+## Installation and Running
 
-## Instalace a spuštění
+This project is written in C# and targets .NET 9 with Windows Forms.
 
-*Pokud je váš program v C#, stačí upravit JMENO_PROJEKTU níže a případně doplnit další informace ke spuštění (jestli má nějaké parametry, vstupní soubory, ...). Pokud je parametrů hodně nebo je potřeba nějaký speciální formát vstupních souborů, nechte tuto sekci jen stručnou a podrobněji to popište v uživatelské dokumentaci (a sem dejte odkaz). Pokud je program v jiném programovacím jazyce nebo pro spuštění vyžaduje instalaci nějakých knihoven či nástrojů, tuto sekci vhodně upravte, abych byl při kontrole schopen nainstalovat si vše potřebné a program spustit.*
+To run the program:
 
-Pro spuštění přejděte do složky `JMENO_PROJEKTU` a spusťte příkaz `dotnet run`.
+1. Make sure you have [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) installed.
+2. Open a terminal and navigate to the `GameOfLife` folder.
+3. Run the following command: 
+```
+dotnet run
+```
+4. The application will start, and you can interact with the Game of Life simulation.
 
-## Dokumentace
+You can also build the project using Visual Studio or any compatible IDE that supports .NET 9 and Windows Forms. Solution files and project files are included for easy setup.
 
-*Tady bude rozcestník k dokumentaci k vašemu programu. Pokud je to potřeba, upravte odkazy na soubory s dokumentací. Pokud dokumentaci nepíšete v Markdownu, uveďte zde, kde ji najdu (např. odkaz na PDF soubor).*
+## Documentation
 
-* [Uživatelská dokumentace](docs/user.md)
-* [Ukázky použití](docs/examples.md)
-* [Programátorská dokumentace](docs/programmer.md)
+For detailed documentation on how to use the application, refer to the `docs` folder in the project directory or use the links below:
+- [User Guide](docs/user.md)
+- [Developer Guide](docs/programmer.md)
+- [Examples](docs/examples.md)
