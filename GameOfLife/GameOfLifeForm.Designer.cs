@@ -468,7 +468,7 @@ namespace GameOfLife
             boardWidth_numericUpDown.Size = new Size(48, 23);
             boardWidth_numericUpDown.TabIndex = 22;
             boardWidth_numericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
-            boardWidth_numericUpDown.ValueChanged += boardSize_numericUpDown_ValueChanged;
+            boardWidth_numericUpDown.ValueChanged += boardWidth_numericUpDown_ValueChanged;
             // 
             // boardHeight_numericUpDown
             // 
@@ -478,7 +478,7 @@ namespace GameOfLife
             boardHeight_numericUpDown.Size = new Size(48, 23);
             boardHeight_numericUpDown.TabIndex = 23;
             boardHeight_numericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
-            boardHeight_numericUpDown.ValueChanged += boardSize_numericUpDown_ValueChanged;
+            boardHeight_numericUpDown.ValueChanged += boardHeight_numericUpDown_ValueChanged;
             // 
             // resizing_groupBox
             // 

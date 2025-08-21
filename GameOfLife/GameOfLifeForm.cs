@@ -246,9 +246,16 @@ namespace GameOfLife
             survivalMax_numericUpDown.Value = gameBoard.Rule.Survival.max;
         }
 
-        private void boardSize_numericUpDown_ValueChanged(object sender, EventArgs e)
+        private void boardWidth_numericUpDown_ValueChanged(object sender, EventArgs e)
         {
-            gameBoard.SetSize(((int)boardWidth_numericUpDown.Value, (int)boardHeight_numericUpDown.Value));
+            gameBoard.SetSize(((int)boardWidth_numericUpDown.Value, gameBoard.Size.Height));
+            buffer = new Bitmap(board_panel.Width, board_panel.Height);
+            RenderBoard();
+            UpdateInfoGroup();
+        }
+        private void boardHeight_numericUpDown_ValueChanged(object sender, EventArgs e)
+        {
+            gameBoard.SetSize((gameBoard.Size.Width, (int)boardHeight_numericUpDown.Value));
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
             RenderBoard();
             UpdateInfoGroup();
