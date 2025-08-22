@@ -17,12 +17,16 @@ dotnet run
 ## Controls
 
 Upon launching the application, you will see a square region representing the Game of Life board.
-On the right side, there are controls for adjusting simulation parameters and rules. They are split into sections:
 
+On the right side, there are controls for running simulations, adjusting speed, customising rules, resizing the board and saving/loading board states+rules. \
+Controls are intuitive and designed to be played with! Experiment with different configurations and see the board evolve.
+
+---
+Below is a description of all the controls:
 #### Main controls section
-- **Start** button: Begin or pause the simulation.
-- **Step** button: Advance the simulation by one step when paused.
-- **Clear** button: Reset the board to all dead cells.
+- **Start simualtion** button: Begin or pause the simulation.
+- **Advance one step** button: Advance the simulation by one step when paused.
+- **Clear game board** button: Reset the board to all dead cells.
 - **Insert noise** button: Randomly populate the board with live cells. Percentage of live cells can be adjusted by the slider below.
 - **Cells wrap around** checkbox: Enable or disable wrap-around edges for the board. With this enabled, cells on the edges will interact with cells on the opposite edge. Especially fun with gliders.
 - **Show neighbor count** checkbox: Toggle the display of neighbor counts for each cell. This helps visualize how many live neighbors each cell has.
@@ -33,6 +37,13 @@ On the right side, there are controls for adjusting simulation parameters and ru
 - **Survival** range: Set the range of live neighbors required for a cell to survive. For example, if set to 2-3, a cell will survive if it has 2 or 3 live neighbors.
 - **Birth** range: Set the range of live neighbors required for a dead cell to become alive. For example, if set to 3, a dead cell will become alive if it has exactly 3 live neighbors.
 - **Apply rules** button: Apply your rule settings changes to the simulation.
+
+#### Resize section
+- **Board width**: Set the number of cell coulumns on the board. (limited to 10-1000)
+- **Board height**: Set the number of cell rows on the board. (limited to 10-1000)
+- **Auto-adjust cell width** button: Automatically change the width of cells to match their height
+- **Auto-adjust cell hieght** button: Automatically change the height of cells to match their width
+- **Show whitespace between cells** checkbox: Whether to show a 1-pixel thick gap between rendered cells.
 
 #### Info section
 - **Board size**: Displays the current size of the board in cells.
