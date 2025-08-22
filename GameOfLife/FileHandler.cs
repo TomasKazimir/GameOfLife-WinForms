@@ -12,6 +12,12 @@ namespace GameOfLife
         private static readonly char DeadCell = '0';
         private static readonly char AliveCell = '1';
 
+        /// <summary>
+        /// Reads a file and returns its content as a string, ignoring lines that start with '#'.
+        /// Returns an empty string if an error occurs.
+        /// </summary>
+        /// <param name="filePath"> The path to the file to read.</param>
+        /// <returns>String containing file contents</returns>
         public static string ReadFile(string filePath)
         {
             try
@@ -26,6 +32,12 @@ namespace GameOfLife
                 return string.Empty;
             }
         }
+
+        /// <summary>
+        /// Writes the specified content to a file at the given path.
+        /// </summary>
+        /// <param name="filePath"> The path to the file to write.</param>
+        /// <param name="content"> The content to write to the file.</param>
         public static void WriteFile(string filePath, string content)
         {
             try
@@ -38,6 +50,17 @@ namespace GameOfLife
             }
         }
 
+        /// <summary>
+        /// Saves the current state of the GameBoard to a file.
+        /// Can overwrite existing files.
+        /// 
+        /// Format:
+        /// line 1: [Width] [Height]
+        /// line 2: [Radius] [BirthMin] [BirthMax] [SurvivalMin] [SurvivalMax]
+        /// lines 3 to Height+2: Board rows with <see cref="AliveCell"/> for alive cells and <see cref="DeadCell"/> for dead cells, no separators
+        /// </summary>
+        /// <param name="gameBoard"> The GameBoard instance to save.</param>
+        /// <param name="filePath"> The path to the file to save the game state.</param>
         public static void SaveGame(GameBoard gameBoard, string filePath)
         {
             StringBuilder sb = new StringBuilder();
@@ -54,6 +77,13 @@ namespace GameOfLife
             WriteFile(filePath, sb.ToString());
         }
 
+        /// <summary>
+        /// Loads a GameBoard from a file.
+        /// Parses the file format as described in <see cref="SaveGame(GameBoard, string)"/>.
+        /// If the file is invalid or an error occurs, returns null.
+        /// </summary>
+        /// <param name="filePath">Path to the file to load</param>
+        /// <returns><see cref="GameBoard"/> instance of the loaded board, null if errors occur</returns>
         public static GameBoard? LoadGame(string filePath)
         {
             try
