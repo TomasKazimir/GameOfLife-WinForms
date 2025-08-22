@@ -58,14 +58,14 @@ namespace GameOfLife
                             Brush brush = gameBoard.WillCellSurviveOrBeBorn(x, y) ? Brushes.Green : Brushes.Red;
                             string text = neighbors.ToString();
                             using Font font = new("Consolas", Math.Min(CellWidth, CellHeight));
-                                SizeF size = g.MeasureString(text, font);
-                                g.DrawString(text, font, brush,
-                                    x * CellWidth + space + (CellWidth - size.Width) / 2,
-                                    y * CellHeight + space + (CellHeight - size.Height) / 2);
-                            }
+                            SizeF size = g.MeasureString(text, font);
+                            g.DrawString(text, font, brush,
+                                x * CellWidth + space + (CellWidth - size.Width) / 2,
+                                y * CellHeight + space + (CellHeight - size.Height) / 2);
                         }
                     }
                 }
+            }
             board_panel.Invalidate();
         }
 
@@ -84,7 +84,7 @@ namespace GameOfLife
         /// Renders the current game state by drawing the off-screen buffer 
         /// onto the panel at coordinates (0, 0).
         /// </summary>
-        private void board_panel_Paint(object sender, PaintEventArgs e)
+        private void BoardPanel_Paint(object sender, PaintEventArgs e)
         {
             e.Graphics.DrawImage(buffer, 0, 0);
         }
@@ -93,7 +93,7 @@ namespace GameOfLife
         /// Handles the Click event of the start/stop button.
         /// Toggles the simulation state by starting or stopping the timer,
         /// </summary>
-        private void startstop_btn_Click(object sender, EventArgs e)
+        private void StartStopBtn_Click(object sender, EventArgs e)
         {
             if (timer.Enabled)
             {
@@ -113,7 +113,7 @@ namespace GameOfLife
         /// Handles the Click event of the step button.
         /// Advances the simulation by one generation and renders the board if the timer is not running.
         /// </summary>
-        private void step_btn_Click(object sender, EventArgs e)
+        private void StepBtn_Click(object sender, EventArgs e)
         {
             if (timer.Enabled) return; // Prevent stepping while timer is running
             gameBoard.NextGeneration();
@@ -125,7 +125,7 @@ namespace GameOfLife
         /// Handles the Tick event of the timer.
         /// Advances the simulation by one generation, renders the board, and updates the information group.
         /// </summary>
-        private void timer_Tick(object sender, EventArgs e)
+        private void SimulationTimer_Tick(object sender, EventArgs e)
         {
             gameBoard.NextGeneration();
             RenderBoard();
@@ -136,7 +136,7 @@ namespace GameOfLife
         /// Handles the MouseMove event of the board panel by forwarding the event
         /// to <see cref="MouseOverPanel"/> for cell updates.
         /// </summary>
-        private void board_panel_MouseMove(object sender, MouseEventArgs e)
+        private void BoardPanel_MouseMove(object sender, MouseEventArgs e)
         {
             MouseOverPanel(sender, e);
         }
@@ -145,7 +145,7 @@ namespace GameOfLife
         /// Handles the MouseDown event of the board panel by forwarding the event
         /// to <see cref="MouseOverPanel"/> for cell updates.
         /// </summary>
-        private void board_panel_MouseDown(object sender, MouseEventArgs e)
+        private void BoardPanel_MouseDown(object sender, MouseEventArgs e)
         {
             MouseOverPanel(sender, e);
         }
@@ -188,7 +188,7 @@ namespace GameOfLife
         /// Handles the Click event of the clear button.
         /// Clears the game board, renders it, and updates the information group.
         /// </summary>
-        private void clear_btn_Click(object sender, EventArgs e)
+        private void ClearBtn_Click(object sender, EventArgs e)
         {
             gameBoard.Clear();
             RenderBoard();
@@ -199,7 +199,7 @@ namespace GameOfLife
         /// Handles the CheckedChanged event of the space cells checkbox.
         /// Renders the board to reflect the change in cell spacing.
         /// </summary>
-        private void showNeigbourCount_checkbox_CheckedChanged(object sender, EventArgs e)
+        private void ShowNeigbourCountCheckbox_CheckedChanged(object sender, EventArgs e)
         {
             RenderBoard();
         }
@@ -208,7 +208,7 @@ namespace GameOfLife
         /// Handles the Scroll event of the speed trackbar.
         /// Displays the current simulation speed in milliseconds on the label.
         /// </summary>
-        private void speed_trackbar_Scroll(object sender, EventArgs e)
+        private void SpeedTrackbar_Scroll(object sender, EventArgs e)
         {
             SimSpeed_lbl.Text = $"Simulation Speed: {speed_trackbar.Value} ms";
         }
@@ -218,7 +218,7 @@ namespace GameOfLife
         /// Sets the timer interval to the trackbar value plus one millisecond
         /// to avoid a zero interval.
         /// </summary>
-        private void speed_trackbar_ValueChanged(object sender, EventArgs e)
+        private void SpeedTrackbar_ValueChanged(object sender, EventArgs e)
         {
             timer.Interval = speed_trackbar.Value + 1;
         }
@@ -228,7 +228,7 @@ namespace GameOfLife
         /// Randomizes the game board based on the noise trackbar value,
         /// renders the board, and updates the information group.
         /// </summary>
-        private void noise_btn_Click(object sender, EventArgs e)
+        private void NoiseBtn_Click(object sender, EventArgs e)
         {
             gameBoard.Randomize((float)noise_trackbar.Value / 100);
             RenderBoard();
@@ -239,7 +239,7 @@ namespace GameOfLife
         /// Handles the Scroll event of the noise trackbar.
         /// Updates the noise label to show the current percentage value.
         /// </summary>
-        private void noise_trackbar_Scroll(object sender, EventArgs e)
+        private void NoiseTrackbar_Scroll(object sender, EventArgs e)
         {
             noise_lbl.Text = $"{noise_trackbar.Value}%";
         }
@@ -249,7 +249,7 @@ namespace GameOfLife
         /// If enabled, cells on the edges of the board will consider neighbors
         /// on the opposite edge (like on a torus/donut board).
         /// </summary>
-        private void wrapAround_checkbox_CheckedChanged(object sender, EventArgs e)
+        private void WrapAroundCheckbox_CheckedChanged(object sender, EventArgs e)
         {
             gameBoard.Wrapping = wrapAround_checkbox.Checked;
         }
@@ -257,22 +257,22 @@ namespace GameOfLife
         #region Rule Settings
         // Ensure min and max values are consistent, dont allow min > max and vice versa
 
-        private void survivalMin_numericUpDown_ValueChanged(object sender, EventArgs e)
+        private void SurvivalMinNumericUpDown_ValueChanged(object sender, EventArgs e)
         {
             survivalMax_numericUpDown.Minimum = survivalMin_numericUpDown.Value;
         }
 
-        private void survivalMax_numericUpDown_ValueChanged(object sender, EventArgs e)
+        private void SurvivalMaxNumericUpDown_ValueChanged(object sender, EventArgs e)
         {
             survivalMin_numericUpDown.Maximum = survivalMax_numericUpDown.Value;
         }
 
-        private void birthMin_numericUpDown_ValueChanged(object sender, EventArgs e)
+        private void BirthMinNumericUpDown_ValueChanged(object sender, EventArgs e)
         {
             birthMax_numericUpDown.Minimum = birthMin_numericUpDown.Value;
         }
 
-        private void birthMax_numericUpDown_ValueChanged(object sender, EventArgs e)
+        private void BirthMaxNumericUpDown_ValueChanged(object sender, EventArgs e)
         {
             birthMin_numericUpDown.Maximum = birthMax_numericUpDown.Value;
         }
@@ -281,7 +281,7 @@ namespace GameOfLife
         /// Handles the Click event of the apply rule button.
         /// Applies the new rule settings to the game board and updates info group. 
         /// </summary>
-        private void applyRule_btn_Click(object sender, EventArgs e)
+        private void ApplyRuleBtn_Click(object sender, EventArgs e)
         {
             gameBoard.SetRule(
                 (int)radius_numericUpDown.Value,
@@ -297,7 +297,7 @@ namespace GameOfLife
         /// Opens a save file dialog and saves the current game state to the selected file.
         /// Uses <see cref="FileHandler.SaveGame"/> for file operations.
         /// </summary>
-        private void save_btn_Click(object sender, EventArgs e)
+        private void SaveBtn_Click(object sender, EventArgs e)
         {
             if (board_saveFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -310,7 +310,7 @@ namespace GameOfLife
         /// Opens an open file dialog and loads a game state from the selected file.
         /// Uses <see cref="FileHandler.LoadGame"/> for file operations.
         /// </summary>
-        private void load_btn_Click(object sender, EventArgs e)
+        private void LoadBtn_Click(object sender, EventArgs e)
         {
             if (board_openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -355,7 +355,7 @@ namespace GameOfLife
         /// Handles the ValueChanged event of the board width numeric up-down.
         /// Sets the new board width, resizes the buffer accordingly, renders the board, and updates the info group.
         /// </summary>
-        private void boardWidth_numericUpDown_ValueChanged(object sender, EventArgs e)
+        private void BoardWidthNumericUpDown_ValueChanged(object sender, EventArgs e)
         {
             gameBoard.SetSize(((int)boardWidth_numericUpDown.Value, gameBoard.Size.Height));
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
@@ -367,7 +367,7 @@ namespace GameOfLife
         /// Handles the ValueChanged event of the board height numeric up-down.
         /// Sets the new board height, resizes the buffer accordingly, renders the board, and updates the info group.
         /// </summary>
-        private void boardHeight_numericUpDown_ValueChanged(object sender, EventArgs e)
+        private void BoardHeightNumericUpDown_ValueChanged(object sender, EventArgs e)
         {
             gameBoard.SetSize((gameBoard.Size.Width, (int)boardHeight_numericUpDown.Value));
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
@@ -379,7 +379,7 @@ namespace GameOfLife
         /// Handles the SizeChanged event of the board panel.
         /// If the panel has a valid size, resizes the buffer to match the new dimensions and re-renders the board.
         /// </summary>
-        private void board_panel_SizeChanged(object sender, EventArgs e)
+        private void BoardPanel_SizeChanged(object sender, EventArgs e)
         {
             if (board_panel.Width > 0 && board_panel.Height > 0)
             {
@@ -395,7 +395,7 @@ namespace GameOfLife
         /// The calculated value is checked to not exceed minimum and maximum values allowed by <see cref="boardWidth_numericUpDown"/>
         /// and applied as its new value.
         /// </summary>
-        private void autoWidth_btn_Click(object sender, EventArgs e)
+        private void AutoWidthBtn_Click(object sender, EventArgs e)
         {
             float newWidth = (int)(board_panel.Width / CellHeight);
             if (newWidth < (float)boardWidth_numericUpDown.Minimum)
@@ -419,7 +419,7 @@ namespace GameOfLife
         /// The calculated value is checked to not exceed minimum and maximum values allowed by <see cref="boardHeight_numericUpDown"/>
         /// and applied as its new value.
         /// </summary>
-        private void autoHeight_btn_Click(object sender, EventArgs e)
+        private void AutoHeightBtn_Click(object sender, EventArgs e)
         {
             float newHeight = (int)(board_panel.Height / CellWidth);
             if (newHeight < (float)boardHeight_numericUpDown.Minimum)
