@@ -77,12 +77,21 @@ namespace GameOfLife
         /// <param name="x">X coordinate of a on the board</param>
         /// <param name="y">Y coordinate of a on the board</param>
         /// <param name="state">State to set</param>
+        public void SetCell(int x, int y, bool state)
         {
-            Board[x, y] = alive;
+            Board[x, y] = state;
         }
 
         /// <summary>
+        /// Returns whether a specific cell is alive.
+        /// <param name="x">X coordinate of a on the board</param>
+        /// <param name="y">Y coordinate of a on the board</param>
+        /// <returns>True if cell is alive, false otherwise</returns>
+        public bool IsCellAlive(int x, int y)
         {
+            return Board[x, y];
+        }
+
         /// <summary>
         /// Counts the number of alive neighbors around a given cell.
         /// Supports variable radius and wrapping behavior.
@@ -101,9 +110,9 @@ namespace GameOfLife
         public int CountNeighbors(int x, int y)
         {
             int count = 0;
-            for (int dy = -radius; dy <= radius; dy++)
+            for (int dy = -Rule.Radius; dy <= Rule.Radius; dy++)
             {
-                for (int dx = -radius; dx <= radius; dx++)
+                for (int dx = -Rule.Radius; dx <= Rule.Radius; dx++)
                 {
                     if (dx == 0 && dy == 0) continue;
                     int nx = x + dx;
@@ -122,7 +131,7 @@ namespace GameOfLife
                         if (nx < 0 || nx >= Size.Width || ny < 0 || ny >= Size.Height)
                             continue;
                     }
-                    if (Board[nx, ny])
+                    if (IsCellAlive(nx, ny))
                         count++;
                 }
             }
@@ -185,7 +194,7 @@ namespace GameOfLife
         /// <returns>True if it will, false otherwise</returns>
         public bool WillCellSurviveOrBeBorn(int x, int y)
         {
-            int neighbors = CountNeighbors(x, y, Rule.Radius);
+            int neighbors = CountNeighbors(x, y);
             return Board[x, y] ? neighbors >= Rule.Survival.min && neighbors <= Rule.Survival.max
                                : neighbors >= Rule.Birth.min && neighbors <= Rule.Birth.max;
         }
@@ -203,11 +212,7 @@ namespace GameOfLife
             {
                 for (int x = 0; x < Size.Width; x++)
                 {
-                    int neighbors = CountNeighbors(x, y, Rule.Radius);
-                    if (Board[x, y])
-                        next[x, y] = neighbors >= Rule.Survival.min && neighbors <= Rule.Survival.max;
-                    else
-                        next[x, y] = neighbors >= Rule.Birth.min && neighbors <= Rule.Birth.max;
+                    next[x, y] = WillCellSurviveOrBeBorn(x, y);
                 }
             }
             Board = next;

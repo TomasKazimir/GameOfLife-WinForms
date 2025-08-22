@@ -52,7 +52,7 @@ namespace GameOfLife
                             g.FillRectangle(Brushes.Black, x * CellWidth + space, y * CellHeight + space, CellWidth - space, CellHeight - space);
                         if (showNeigbourCount_checkbox.Checked)
                         {
-                            int neighbors = gameBoard.CountNeighbors(x, y, gameBoard.Rule.Radius);
+                            int neighbors = gameBoard.CountNeighbors(x, y);
                             if (neighbors == 0 && !gameBoard.Board[x, y]) continue;
 
                             Brush brush = gameBoard.WillCellSurviveOrBeBorn(x, y) ? Brushes.Green : Brushes.Red;
