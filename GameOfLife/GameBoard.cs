@@ -10,17 +10,11 @@ namespace GameOfLife
     /// - <see cref="Birth"/>: A tuple defining the minimum and maximum number of neighbors required for a dead cell to become alive.
     /// - <see cref="Survival"/>: A tuple defining the minimum and maximum number of neighbors required for a live cell to remain alive.
     /// </summary>
-    public struct Rule
+    public struct Rule(int radius, (int min, int max) birth, (int min, int max) survival)
     {
-        public int Radius { get; set; }
-        public (int min, int max) Birth { get; set; }
-        public (int min, int max) Survival { get; set; }
-        public Rule(int radius, (int min, int max) birth, (int min, int max) survival)
-        {
-            Radius = radius;
-            Birth = birth;
-            Survival = survival;
-        }
+        public int Radius { get; set; } = radius;
+        public (int min, int max) Birth { get; set; } = birth;
+        public (int min, int max) Survival { get; set; } = survival;
     }
 
     /// <summary>
@@ -29,23 +23,28 @@ namespace GameOfLife
     /// Provides functionality for managing cell states, board resizing,
     /// neighbor counting, applying rules, stepping generations, and randomization.
     /// </summary>
-    public class GameBoard
+    /// <remarks>
+    /// Initializes a new instance of the <see cref="GameBoard"/> class with specified size and default rules.
+    /// Default rule for GoL is: Radius=1, Birth=(3,3), Survival=(2,3)
+    /// </remarks>
+    /// <param name="size"></param>
+    public class GameBoard((int w, int h) size)
     {
         /// <summary>
         /// Gets the current board size (width, height).
         /// </summary>
-        public (int Width, int Height) Size { get; private set; }
+        public (int Width, int Height) Size { get; private set; } = size;
 
         /// <summary>
         /// 2D Array storing states of each cell
         /// true = alive, false = dead
         /// </summary>
-        public bool[,] Board { get; private set; }
+        public bool[,] Board { get; private set; } = new bool[size.w, size.h];
 
         /// <summary>
         /// The rule set determining birth and survival conditions, and radius for neighbor checks
         /// </summary>
-        public Rule Rule { get; private set; }
+        public Rule Rule { get; private set; } = new Rule(1, (3, 3), (2, 3));
 
         /// <summary>
         /// Counter for number of generations that have passed
@@ -57,18 +56,6 @@ namespace GameOfLife
         /// If true, cells at edges consider opposite edges as neighbors
         /// </summary>
         public bool Wrapping { get; set; } = false;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="GameBoard"/> class with specified size and default rules.
-        /// Default rule for GoL is: Radius=1, Birth=(3,3), Survival=(2,3)
-        /// </summary>
-        /// <param name="size"></param>
-        public GameBoard((int w, int h) size)
-        {
-            Size = size;
-            Board = new bool[size.w, size.h];
-            Rule = new Rule(1, (3, 3), (2, 3));
-        }
 
         /// <summary>
         /// Sets the state of a specific cell.
@@ -225,7 +212,7 @@ namespace GameOfLife
         /// <param name="fillPercentage">Chance for each cell to be alive (0.0 to 1.0)</param>
         public void Randomize(float fillPercentage = 0.5f)
         {
-            Random rand = new Random();
+            Random rand = new();
             for (int y = 0; y < Size.Height; y++)
             {
                 for (int x = 0; x < Size.Width; x++)

@@ -53,13 +53,11 @@ namespace GameOfLife
                         if (showNeigbourCount_checkbox.Checked)
                         {
                             int neighbors = gameBoard.CountNeighbors(x, y);
-                            if (neighbors == 0 && !gameBoard.Board[x, y]) continue;
-
+                            if (neighbors == 0 && !gameBoard.Board[x, y])
+                                continue;
                             Brush brush = gameBoard.WillCellSurviveOrBeBorn(x, y) ? Brushes.Green : Brushes.Red;
-
                             string text = neighbors.ToString();
-                            using (Font font = new Font("Consolas", Math.Min(CellWidth, CellHeight)))
-                            {
+                            using Font font = new("Consolas", Math.Min(CellWidth, CellHeight));
                                 SizeF size = g.MeasureString(text, font);
                                 g.DrawString(text, font, brush,
                                     x * CellWidth + space + (CellWidth - size.Width) / 2,
@@ -68,7 +66,6 @@ namespace GameOfLife
                         }
                     }
                 }
-            }
             board_panel.Invalidate();
         }
 

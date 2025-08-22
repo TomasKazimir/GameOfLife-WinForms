@@ -23,7 +23,7 @@ namespace GameOfLife
             try
             {
                 var lines = System.IO.File.ReadLines(filePath)
-                    .Where(line => !line.TrimStart().StartsWith("#"));
+                    .Where(line => !line.TrimStart().StartsWith('#'));
                 return string.Join(Environment.NewLine, lines);
             }
             catch (Exception ex)
@@ -63,7 +63,7 @@ namespace GameOfLife
         /// <param name="filePath"> The path to the file to save the game state.</param>
         public static void SaveGame(GameBoard gameBoard, string filePath)
         {
-            StringBuilder sb = new StringBuilder();
+            StringBuilder sb = new();
             sb.AppendLine($"{gameBoard.Size.Width} {gameBoard.Size.Height}");
             sb.AppendLine($"{gameBoard.Rule.Radius} {gameBoard.Rule.Birth.min} {gameBoard.Rule.Birth.max} {gameBoard.Rule.Survival.min} {gameBoard.Rule.Survival.max}");
             for (int y = 0; y < gameBoard.Size.Height; y++)
@@ -88,15 +88,19 @@ namespace GameOfLife
         {
             try
             {
-                string[] lines = ReadFile(filePath).Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                string[] lines = ReadFile(filePath).Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
 
                 var sizeParts = lines[0].Split(' ').Select(int.Parse).ToArray();
                 var ruleParts = lines[1].Split(' ').Select(int.Parse).ToArray();
                 if (sizeParts.Length != 2 || ruleParts.Length != 5) throw new Exception("Invalid file format - Rule and Size");
 
                 var size = (sizeParts[0], sizeParts[1]);
-                GameBoard gameBoard = new GameBoard(size);
-                gameBoard.SetRule(ruleParts[0], (ruleParts[1], ruleParts[2]), (ruleParts[3], ruleParts[4]));
+                GameBoard loadedGameBoard = new(size);
+                loadedGameBoard.SetRule(
+                    ruleParts[0], // Radius
+                    (ruleParts[1], ruleParts[2]), // Birth (min, max)
+                    (ruleParts[3], ruleParts[4])  // Survival (min, max
+                    );
 
                 for (int y = 0; y < size.Item2; y++)
                 {
@@ -105,10 +109,10 @@ namespace GameOfLife
                     if (line.Length != size.Item1) throw new Exception("Invalid file format - Board lines length");
                     for (int x = 0; x < size.Item1; x++)
                     {
-                        gameBoard.SetCell(x, y, line[x] == AliveCell);
+                        loadedGameBoard.SetCell(x, y, line[x] == AliveCell);
                     }
                 }
-                return gameBoard;
+                return loadedGameBoard;
             }
             catch (Exception ex)
             {
