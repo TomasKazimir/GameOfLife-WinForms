@@ -1,7 +1,7 @@
 # Final Project: Game of Life
 
-Author: Tomas Kazimir
-Date: LS 2025
+Author: Tomas Kazimir \
+Date: LS 8/23/2025
 
 
 ## Specification
