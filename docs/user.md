@@ -30,6 +30,8 @@ Below is a description of all the controls:
 - **Insert noise** button: Randomly populate the board with live cells. Percentage of live cells can be adjusted by the slider below.
 - **Cells wrap around** checkbox: Enable or disable wrap-around edges for the board. With this enabled, cells on the edges will interact with cells on the opposite edge. Especially fun with gliders.
 - **Show neighbor count** checkbox: Toggle the display of neighbor counts for each cell. This helps visualize how many live neighbors each cell has.
+	- Note: This feature may slow down the simulation on larger boards.
+	- Red numbers indicate that the cell will be dead in the next generation. Green numbers indicate that the cell will be alive.
 - **Simulation speed** slider: Adjust the speed of the simulation. The higher the value, the longer the delay between simulation steps.
 
 #### Rule customization section

@@ -20,6 +20,7 @@ The codebase itself contains descriptive comments, providing documentation direc
 5. [FileHandler](#filehandler)  
 6. [GameOfLifeForm](#gameoflifeform)  
 7. [Usage](#usage)  
+8. [Misc](#misc)
 
 ## Project Structure
 
@@ -122,23 +123,28 @@ Lines starting with `#` are ignored.
 * `startstop_btn`: Toggles simulation.
 * `step_btn`: Advances one generation.
 * `clear_btn`: Clears the board.
-* `noise_btn` / `noise_trackbar`: Randomizes board.
+* `noise_btn` / `noise_trackbar`: Randomizes board and select probability of each cell being alive.
 * `speed_trackbar`: Adjust simulation speed.
 * `wrapAround_checkbox`: Toggles edge wrapping.
 * `spaceCells_checkBox`: Shows spacing between cells.
 * `showNeigbourCount_checkbox`: Displays neighbor count in each cell.
 * NumericUpDown controls for `Width`, `Height`, `Radius`, `Birth`, `Survival`.
+* `save_btn` / `load_btn`: Save/load board state.
 
 #### Rendering
 
 * Uses an off-screen `Bitmap` buffer to reduce flicker.
-* `CellWidth` and `CellHeight` computed dynamically.
+* `CellWidth` and `CellHeight` are computed based on panel size and board dimensions. Resizing the window adjusts cell size.
 * Optional display of neighbor count with color-coded text:
 
   * **Green**: Cell survives or will be born.
   * **Red**: Cell will die.
 
----
+## Misc
+
+The project is set up so that `dotnet run` uses the **Release** configuration by default, ensuring optimal performance. (See the )
+
+
 
 ## Other Resources
 - [User Guide](docs/user.md)
