@@ -70,7 +70,7 @@ namespace GameOfLife
             {
                 for (int x = 0; x < gameBoard.Size.Width; x++)
                 {
-                    sb.Append(gameBoard.Board[x, y] ? AliveCell : DeadCell);
+                    sb.Append(gameBoard.IsCellAlive(x, y) ? AliveCell : DeadCell);
                 }
                 sb.AppendLine();
             }

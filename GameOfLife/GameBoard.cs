@@ -24,7 +24,7 @@ namespace GameOfLife
         /// 2D Array storing states of each cell
         /// true = alive, false = dead
         /// </summary>
-        public bool[,] Board { get; private set; } = new bool[size.w, size.h];
+        private bool[,] Board = new bool[size.w, size.h];
 
         /// <summary>
         /// The rule set determining birth and survival conditions, and radius for neighbor checks

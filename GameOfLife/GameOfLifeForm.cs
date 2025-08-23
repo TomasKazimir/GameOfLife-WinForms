@@ -49,12 +49,13 @@ namespace GameOfLife
                 {
                     for (int x = 0; x < gameBoard.Size.Width; x++)
                     {
-                        if (gameBoard.Board[x, y])
+                        if (gameBoard.IsCellAlive(x, y))
                             g.FillRectangle(Brushes.Black, x * CellWidth + space, y * CellHeight + space, CellWidth - space, CellHeight - space);
+                        
                         if (showNeigbourCount_checkbox.Checked)
                         {
                             int neighbors = gameBoard.CountNeighbors(x, y);
-                            if (neighbors == 0 && !gameBoard.Board[x, y])
+                            if (neighbors == 0 && !gameBoard.IsCellAlive(x, y))
                                 continue;
                             Brush brush = gameBoard.WillCellSurviveOrBeBorn(x, y) ? Brushes.Green : Brushes.Red;
                             string text = neighbors.ToString();
