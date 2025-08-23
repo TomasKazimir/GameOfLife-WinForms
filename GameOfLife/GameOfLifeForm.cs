@@ -21,6 +21,7 @@
             EnableDoubleBuffer();  // Enable double buffering to reduce flickering
 
             gameBoard = new GameBoard((100, 100));
+            gameBoard.SetRule(1, (3,3), (2,3)); // Default GoL rule
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
         }
 

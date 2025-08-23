@@ -21,6 +21,11 @@ namespace GameOfLife
         public (int Width, int Height) Size { get; private set; } = size;
 
         /// <summary>
+        /// 2D Array storing the count of alive neighbors for each cell.
+        /// </summary>
+        private int[,] neighborCounts = new int[size.w, size.h];
+
+        /// <summary>
         /// 2D Array storing states of each cell
         /// true = alive, false = dead
         /// </summary>
@@ -29,7 +34,7 @@ namespace GameOfLife
         /// <summary>
         /// The rule set determining birth and survival conditions, and radius for neighbor checks
         /// </summary>
-        public Rule Rule { get; private set; } = new Rule(1, (3, 3), (2, 3));
+        public Rule Rule { get; private set; }
 
         /// <summary>
         /// Counter for number of generations that have passed
@@ -65,6 +70,19 @@ namespace GameOfLife
             return Board[x, y];
         }
 
+        // Precompute neighbor offsets once per rule
+        private (int dx, int dy)[] neighborOffsets = [];
+
+        private void InitializeNeighborOffsets()
+        {
+            var list = new List<(int dx, int dy)>();
+            for (int dy = -Rule.Radius; dy <= Rule.Radius; dy++)
+                for (int dx = -Rule.Radius; dx <= Rule.Radius; dx++)
+                    if (!(dx == 0 && dy == 0))
+                        list.Add((dx, dy));
+            neighborOffsets = [.. list];
+        }
+
         /// <summary>
         /// Counts the number of alive neighbors around a given cell.
         /// Supports variable radius and wrapping behavior.
@@ -75,6 +93,7 @@ namespace GameOfLife
         /// 
         /// If <see cref="Wrapping"/> is true, the board edges wrap around,
         /// meaning cells on one edge consider cells on the opposite edge as neighbors.
+        /// Optimized using precomputed offsets and minimal branching.
         /// </summary>
         /// <param name="x">X coordinate of the cell.</param>
         /// <param name="y">Y coordinate of the cell.</param>
@@ -82,33 +101,30 @@ namespace GameOfLife
         public int CountNeighbors(int x, int y)
         {
             int count = 0;
-            for (int dy = -Rule.Radius; dy <= Rule.Radius; dy++)
+
+            if (Wrapping)
             {
-                for (int dx = -Rule.Radius; dx <= Rule.Radius; dx++)
+                foreach (var (dx, dy) in neighborOffsets)
                 {
-                    if (dx == 0 && dy == 0) continue;
-                    int nx = x + dx;
-                    int ny = y + dy;
-                    if (Wrapping)
-                    {
-                        // Wrap around logic
-                        if (nx < 0) nx += Size.Width;
-                        else if (nx >= Size.Width) nx -= Size.Width;
-                        if (ny < 0) ny += Size.Height;
-                        else if (ny >= Size.Height) ny -= Size.Height;
-                    }
-                    else
-                    {
-                        // Out of bounds check
-                        if (nx < 0 || nx >= Size.Width || ny < 0 || ny >= Size.Height)
-                            continue;
-                    }
-                    if (IsCellAlive(nx, ny))
-                        count++;
+                    int nx = (x + dx + Size.Width) % Size.Width;
+                    int ny = (y + dy + Size.Height) % Size.Height;
+                    if (IsCellAlive(nx, ny)) count++;
                 }
             }
+            else
+            {
+                foreach (var (dx, dy) in neighborOffsets)
+                {
+                    int nx = x + dx;
+                    int ny = y + dy;
+                    if (nx < 0 || nx >= Size.Width || ny < 0 || ny >= Size.Height) continue;
+                    if (IsCellAlive(nx, ny)) count++;
+                }
+            }
+
             return count;
         }
+
 
         /// <summary>
         /// Sets a new size for the board and copies over existing cell states where possible.
@@ -120,6 +136,7 @@ namespace GameOfLife
             if (size.Width < 10 || size.Height < 10)
                 throw new ArgumentException("Size must be positive and bigger than 10x10");
             Size = size;
+            neighborCounts = new int[size.Width, size.Height];
             CopyOldBoard();
         }
 
@@ -156,6 +173,7 @@ namespace GameOfLife
         public void SetRule(int radius, (int min, int max) birth, (int min, int max) survival)
         {
             Rule = new Rule(radius, birth, survival);
+            InitializeNeighborOffsets();
         }
 
         /// <summary>
@@ -166,7 +184,7 @@ namespace GameOfLife
         /// <returns>True if it will, false otherwise</returns>
         public bool WillCellSurviveOrBeBorn(int x, int y)
         {
-            int neighbors = CountNeighbors(x, y);
+            int neighbors = neighborCounts[x, y];
             return Board[x, y] ? neighbors >= Rule.Survival.min && neighbors <= Rule.Survival.max
                                : neighbors >= Rule.Birth.min && neighbors <= Rule.Birth.max;
         }
@@ -179,16 +197,52 @@ namespace GameOfLife
         /// </summary>
         public void NextGeneration()
         {
+            neighborCounts = new int[Size.Width, Size.Height];
+
             var next = new bool[Size.Width, Size.Height];
-            for (int y = 0; y < Size.Height; y++)
+            Parallel.For(0, Size.Height, y =>
+            {
+                for (int x = 0; x < Size.Width; x++)
+                {
+                    if (IsCellAlive(x, y)) IncementNeighbors(x, y);
+                }
+            });
+            Parallel.For(0, Size.Height, y =>
             {
                 for (int x = 0; x < Size.Width; x++)
                 {
                     next[x, y] = WillCellSurviveOrBeBorn(x, y);
                 }
-            }
+            });
             Board = next;
             Generation++;
+        }
+
+        /// <summary>
+        /// Increments the neighbor counts for all neighbors of the cell at (x, y).
+        /// </summary>
+        /// <param name="x">X coordinate on the board</param>
+        /// <param name="y">Y coordinate on the board</param>
+        private void IncementNeighbors(int x, int y)
+        {
+            int nx, ny;
+            foreach (var (dx, dy) in neighborOffsets)
+            {
+                if (Wrapping)
+                {
+                    nx = (x + dx + Size.Width) % Size.Width;
+                    ny = (y + dy + Size.Height) % Size.Height;
+                }
+                else
+                {
+                    nx = x + dx;
+                    ny = y + dy;
+
+                    if (nx < 0 || nx >= Size.Width || ny < 0 || ny >= Size.Height)
+                        continue;
+                }
+                neighborCounts[nx, ny]++;
+            }
         }
 
         /// <summary>
