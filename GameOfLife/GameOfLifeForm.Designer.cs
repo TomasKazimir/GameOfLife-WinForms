@@ -75,6 +75,7 @@ namespace GameOfLife
             width_lbl = new Label();
             autoHeight_btn = new Button();
             autoWidth_btn = new Button();
+            toolTip1 = new ToolTip(components);
             ((System.ComponentModel.ISupportInitialize)speed_trackbar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)noise_trackbar).BeginInit();
             controls_groupBox.SuspendLayout();
@@ -182,6 +183,7 @@ namespace GameOfLife
             showNeigbourCount_checkbox.Size = new Size(147, 19);
             showNeigbourCount_checkbox.TabIndex = 10;
             showNeigbourCount_checkbox.Text = "Show neighbour count";
+            toolTip1.SetToolTip(showNeigbourCount_checkbox, "Impacts performance, especially with big board sizes");
             showNeigbourCount_checkbox.UseVisualStyleBackColor = true;
             showNeigbourCount_checkbox.CheckedChanged += ShowNeigbourCountCheckbox_CheckedChanged;
             // 
@@ -556,6 +558,15 @@ namespace GameOfLife
             autoWidth_btn.UseVisualStyleBackColor = true;
             autoWidth_btn.Click += AutoWidthBtn_Click;
             // 
+            // toolTip1
+            // 
+            toolTip1.AutomaticDelay = 100;
+            toolTip1.AutoPopDelay = 10000;
+            toolTip1.InitialDelay = 100;
+            toolTip1.ReshowDelay = 20;
+            toolTip1.ToolTipIcon = ToolTipIcon.Warning;
+            toolTip1.UseFading = false;
+            // 
             // GameOfLifeForm
             // 
             ClientSize = new Size(1163, 922);
@@ -631,5 +642,6 @@ namespace GameOfLife
         private Button autoHeight_btn;
         private Button autoWidth_btn;
         private CheckBox spaceCells_checkBox;
+        private ToolTip toolTip1;
     }
 }
