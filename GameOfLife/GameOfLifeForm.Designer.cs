@@ -96,7 +96,7 @@ namespace GameOfLife
             // 
             startstop_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             startstop_btn.BackColor = Color.LightGreen;
-            startstop_btn.Font = new Font("Consolas", 9F);
+            startstop_btn.Font = new Font("Consolas", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 238);
             startstop_btn.Location = new Point(6, 22);
             startstop_btn.Name = "startstop_btn";
             startstop_btn.Size = new Size(221, 52);
@@ -214,7 +214,7 @@ namespace GameOfLife
             SimSpeed_lbl.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             SimSpeed_lbl.AutoSize = true;
             SimSpeed_lbl.Font = new Font("Consolas", 9F);
-            SimSpeed_lbl.Location = new Point(6, 280);
+            SimSpeed_lbl.Location = new Point(29, 280);
             SimSpeed_lbl.Name = "SimSpeed_lbl";
             SimSpeed_lbl.Size = new Size(175, 14);
             SimSpeed_lbl.TabIndex = 12;
@@ -250,9 +250,9 @@ namespace GameOfLife
             wrapAround_checkbox.Font = new Font("Consolas", 9F);
             wrapAround_checkbox.Location = new Point(6, 219);
             wrapAround_checkbox.Name = "wrapAround_checkbox";
-            wrapAround_checkbox.Size = new Size(145, 18);
+            wrapAround_checkbox.Size = new Size(152, 18);
             wrapAround_checkbox.TabIndex = 15;
-            wrapAround_checkbox.Text = "Cells wrap around";
+            wrapAround_checkbox.Text = "Board wraps around";
             wrapAround_checkbox.UseVisualStyleBackColor = true;
             wrapAround_checkbox.CheckedChanged += WrapAroundCheckbox_CheckedChanged;
             // 
@@ -281,7 +281,7 @@ namespace GameOfLife
             // 
             // info_groupBox
             // 
-            info_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            info_groupBox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             info_groupBox.BackColor = SystemColors.ControlLight;
             info_groupBox.Controls.Add(rule_lbl);
             info_groupBox.Controls.Add(gen_lbl);
@@ -478,7 +478,7 @@ namespace GameOfLife
             // 
             // saveLoad_groupBox
             // 
-            saveLoad_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            saveLoad_groupBox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             saveLoad_groupBox.BackColor = SystemColors.ControlLight;
             saveLoad_groupBox.Controls.Add(save_btn);
             saveLoad_groupBox.Controls.Add(load_btn);
@@ -561,7 +561,7 @@ namespace GameOfLife
             // 
             width_lbl.AutoSize = true;
             width_lbl.Font = new Font("Consolas", 9F);
-            width_lbl.Location = new Point(6, 24);
+            width_lbl.Location = new Point(6, 18);
             width_lbl.Name = "width_lbl";
             width_lbl.Size = new Size(84, 14);
             width_lbl.TabIndex = 26;
@@ -581,7 +581,7 @@ namespace GameOfLife
             // autoWidth_btn
             // 
             autoWidth_btn.Font = new Font("Consolas", 9F);
-            autoWidth_btn.Location = new Point(12, 45);
+            autoWidth_btn.Location = new Point(6, 45);
             autoWidth_btn.Name = "autoWidth_btn";
             autoWidth_btn.Size = new Size(221, 23);
             autoWidth_btn.TabIndex = 24;
@@ -608,6 +608,7 @@ namespace GameOfLife
             Controls.Add(controls_groupBox);
             Controls.Add(board_panel);
             Name = "GameOfLifeForm";
+            ShowIcon = false;
             Text = "Game Of Life Simulator";
             ((System.ComponentModel.ISupportInitialize)speed_trackbar).EndInit();
             ((System.ComponentModel.ISupportInitialize)noise_trackbar).EndInit();

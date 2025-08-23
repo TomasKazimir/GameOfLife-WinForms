@@ -61,6 +61,10 @@
             board_panel.Invalidate();
         }
 
+        /// <summary>
+        /// Draws the neighbor counts on each cell with non-zero neighbors 
+        /// </summary>
+        /// <param name="g"></param>
         private void DrawNeighborCounts(Graphics g)
         {
             for (int y = 0; y < gameBoard.Size.Height; y++)

@@ -113,8 +113,8 @@ Lines starting with `#` are ignored.
 
 ### Class: `GameOfLifeForm`
 
-* Windows Forms UI for interacting with the board.
-* Main features are start/stop, step, clear, randomize, save/load, and board resizing.
+Includes methods for handling user input, rendering the board, and updating the UI.
+The code is divided into regions for better organization.
 
 #### Main Controls
 
