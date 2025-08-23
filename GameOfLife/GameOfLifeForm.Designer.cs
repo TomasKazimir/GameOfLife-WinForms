@@ -96,6 +96,7 @@ namespace GameOfLife
             // 
             startstop_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             startstop_btn.BackColor = Color.LightGreen;
+            startstop_btn.Font = new Font("Consolas", 9F);
             startstop_btn.Location = new Point(6, 22);
             startstop_btn.Name = "startstop_btn";
             startstop_btn.Size = new Size(221, 52);
@@ -107,6 +108,7 @@ namespace GameOfLife
             // step_btn
             // 
             step_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            step_btn.Font = new Font("Consolas", 9F);
             step_btn.Location = new Point(6, 80);
             step_btn.Name = "step_btn";
             step_btn.Size = new Size(221, 23);
@@ -118,6 +120,7 @@ namespace GameOfLife
             // clear_btn
             // 
             clear_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            clear_btn.Font = new Font("Consolas", 9F);
             clear_btn.Location = new Point(6, 109);
             clear_btn.Name = "clear_btn";
             clear_btn.Size = new Size(221, 23);
@@ -129,6 +132,7 @@ namespace GameOfLife
             // noise_btn
             // 
             noise_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            noise_btn.Font = new Font("Consolas", 9F);
             noise_btn.Location = new Point(6, 138);
             noise_btn.Name = "noise_btn";
             noise_btn.Size = new Size(186, 23);
@@ -141,9 +145,10 @@ namespace GameOfLife
             // 
             cellCount_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             cellCount_lbl.AutoSize = true;
+            cellCount_lbl.Font = new Font("Consolas", 9F);
             cellCount_lbl.Location = new Point(6, 43);
             cellCount_lbl.Name = "cellCount_lbl";
-            cellCount_lbl.Size = new Size(67, 15);
+            cellCount_lbl.Size = new Size(91, 14);
             cellCount_lbl.TabIndex = 6;
             cellCount_lbl.Text = "Alive/Total:";
             // 
@@ -151,9 +156,10 @@ namespace GameOfLife
             // 
             gen_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             gen_lbl.AutoSize = true;
+            gen_lbl.Font = new Font("Consolas", 9F);
             gen_lbl.Location = new Point(6, 67);
             gen_lbl.Name = "gen_lbl";
-            gen_lbl.Size = new Size(77, 15);
+            gen_lbl.Size = new Size(98, 14);
             gen_lbl.TabIndex = 8;
             gen_lbl.Text = "Generation: 0";
             // 
@@ -178,9 +184,10 @@ namespace GameOfLife
             // 
             showNeigbourCount_checkbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             showNeigbourCount_checkbox.AutoSize = true;
+            showNeigbourCount_checkbox.Font = new Font("Consolas", 9F);
             showNeigbourCount_checkbox.Location = new Point(6, 243);
             showNeigbourCount_checkbox.Name = "showNeigbourCount_checkbox";
-            showNeigbourCount_checkbox.Size = new Size(147, 19);
+            showNeigbourCount_checkbox.Size = new Size(166, 18);
             showNeigbourCount_checkbox.TabIndex = 10;
             showNeigbourCount_checkbox.Text = "Show neighbour count";
             toolTip1.SetToolTip(showNeigbourCount_checkbox, "Impacts performance, especially with big board sizes");
@@ -206,9 +213,10 @@ namespace GameOfLife
             // 
             SimSpeed_lbl.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             SimSpeed_lbl.AutoSize = true;
-            SimSpeed_lbl.Location = new Point(6, 279);
+            SimSpeed_lbl.Font = new Font("Consolas", 9F);
+            SimSpeed_lbl.Location = new Point(6, 280);
             SimSpeed_lbl.Name = "SimSpeed_lbl";
-            SimSpeed_lbl.Size = new Size(142, 15);
+            SimSpeed_lbl.Size = new Size(175, 14);
             SimSpeed_lbl.TabIndex = 12;
             SimSpeed_lbl.Text = "Simulation Speed: 100 ms";
             // 
@@ -228,9 +236,10 @@ namespace GameOfLife
             // 
             noise_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             noise_lbl.AutoSize = true;
+            noise_lbl.Font = new Font("Consolas", 9F);
             noise_lbl.Location = new Point(198, 142);
             noise_lbl.Name = "noise_lbl";
-            noise_lbl.Size = new Size(29, 15);
+            noise_lbl.Size = new Size(28, 14);
             noise_lbl.TabIndex = 14;
             noise_lbl.Text = "50%";
             // 
@@ -238,9 +247,10 @@ namespace GameOfLife
             // 
             wrapAround_checkbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             wrapAround_checkbox.AutoSize = true;
-            wrapAround_checkbox.Location = new Point(6, 218);
+            wrapAround_checkbox.Font = new Font("Consolas", 9F);
+            wrapAround_checkbox.Location = new Point(6, 219);
             wrapAround_checkbox.Name = "wrapAround_checkbox";
-            wrapAround_checkbox.Size = new Size(121, 19);
+            wrapAround_checkbox.Size = new Size(145, 18);
             wrapAround_checkbox.TabIndex = 15;
             wrapAround_checkbox.Text = "Cells wrap around";
             wrapAround_checkbox.UseVisualStyleBackColor = true;
@@ -261,6 +271,7 @@ namespace GameOfLife
             controls_groupBox.Controls.Add(clear_btn);
             controls_groupBox.Controls.Add(noise_btn);
             controls_groupBox.FlatStyle = FlatStyle.Flat;
+            controls_groupBox.Font = new Font("Consolas", 9F);
             controls_groupBox.Location = new Point(918, 12);
             controls_groupBox.Name = "controls_groupBox";
             controls_groupBox.Size = new Size(233, 351);
@@ -275,6 +286,7 @@ namespace GameOfLife
             info_groupBox.Controls.Add(rule_lbl);
             info_groupBox.Controls.Add(gen_lbl);
             info_groupBox.Controls.Add(cellCount_lbl);
+            info_groupBox.Font = new Font("Consolas", 9F);
             info_groupBox.Location = new Point(918, 752);
             info_groupBox.Name = "info_groupBox";
             info_groupBox.Size = new Size(233, 94);
@@ -285,9 +297,10 @@ namespace GameOfLife
             // rule_lbl
             // 
             rule_lbl.AutoSize = true;
+            rule_lbl.Font = new Font("Consolas", 9F);
             rule_lbl.Location = new Point(6, 19);
             rule_lbl.Name = "rule_lbl";
-            rule_lbl.Size = new Size(33, 15);
+            rule_lbl.Size = new Size(42, 14);
             rule_lbl.TabIndex = 9;
             rule_lbl.Text = "Rule:";
             // 
@@ -306,6 +319,7 @@ namespace GameOfLife
             rule_groupBox.Controls.Add(birthMax_numericUpDown);
             rule_groupBox.Controls.Add(survivalMax_numericUpDown);
             rule_groupBox.Controls.Add(radius_numericUpDown);
+            rule_groupBox.Font = new Font("Consolas", 9F);
             rule_groupBox.Location = new Point(918, 369);
             rule_groupBox.Name = "rule_groupBox";
             rule_groupBox.Size = new Size(233, 137);
@@ -315,6 +329,7 @@ namespace GameOfLife
             // 
             // applyRule_btn
             // 
+            applyRule_btn.Font = new Font("Consolas", 9F);
             applyRule_btn.Location = new Point(167, 22);
             applyRule_btn.Name = "applyRule_btn";
             applyRule_btn.Size = new Size(60, 23);
@@ -326,18 +341,20 @@ namespace GameOfLife
             // label5
             // 
             label5.AutoSize = true;
+            label5.Font = new Font("Consolas", 9F);
             label5.Location = new Point(180, 55);
             label5.Name = "label5";
-            label5.Size = new Size(29, 15);
+            label5.Size = new Size(28, 14);
             label5.TabIndex = 9;
             label5.Text = "Max";
             // 
             // label4
             // 
             label4.AutoSize = true;
+            label4.Font = new Font("Consolas", 9F);
             label4.Location = new Point(118, 55);
             label4.Name = "label4";
-            label4.Size = new Size(28, 15);
+            label4.Size = new Size(28, 14);
             label4.TabIndex = 8;
             label4.Text = "Min";
             // 
@@ -346,7 +363,7 @@ namespace GameOfLife
             birthMin_numericUpDown.Location = new Point(104, 102);
             birthMin_numericUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
             birthMin_numericUpDown.Name = "birthMin_numericUpDown";
-            birthMin_numericUpDown.Size = new Size(57, 23);
+            birthMin_numericUpDown.Size = new Size(57, 22);
             birthMin_numericUpDown.TabIndex = 7;
             birthMin_numericUpDown.TextAlign = HorizontalAlignment.Right;
             birthMin_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
@@ -357,7 +374,7 @@ namespace GameOfLife
             survivalMin_numericUpDown.Location = new Point(104, 73);
             survivalMin_numericUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
             survivalMin_numericUpDown.Name = "survivalMin_numericUpDown";
-            survivalMin_numericUpDown.Size = new Size(57, 23);
+            survivalMin_numericUpDown.Size = new Size(57, 22);
             survivalMin_numericUpDown.TabIndex = 6;
             survivalMin_numericUpDown.TextAlign = HorizontalAlignment.Right;
             survivalMin_numericUpDown.Value = new decimal(new int[] { 2, 0, 0, 0 });
@@ -366,27 +383,30 @@ namespace GameOfLife
             // label3
             // 
             label3.AutoSize = true;
+            label3.Font = new Font("Consolas", 9F);
             label3.Location = new Point(6, 104);
             label3.Name = "label3";
-            label3.Size = new Size(32, 15);
+            label3.Size = new Size(42, 14);
             label3.TabIndex = 5;
             label3.Text = "Birth";
             // 
             // label2
             // 
             label2.AutoSize = true;
+            label2.Font = new Font("Consolas", 9F);
             label2.Location = new Point(6, 75);
             label2.Name = "label2";
-            label2.Size = new Size(48, 15);
+            label2.Size = new Size(63, 14);
             label2.TabIndex = 4;
             label2.Text = "Survival";
             // 
             // label1
             // 
             label1.AutoSize = true;
+            label1.Font = new Font("Consolas", 9F);
             label1.Location = new Point(6, 24);
             label1.Name = "label1";
-            label1.Size = new Size(42, 15);
+            label1.Size = new Size(49, 14);
             label1.TabIndex = 3;
             label1.Text = "Radius";
             // 
@@ -395,7 +415,7 @@ namespace GameOfLife
             birthMax_numericUpDown.Location = new Point(167, 102);
             birthMax_numericUpDown.Minimum = new decimal(new int[] { 3, 0, 0, 0 });
             birthMax_numericUpDown.Name = "birthMax_numericUpDown";
-            birthMax_numericUpDown.Size = new Size(60, 23);
+            birthMax_numericUpDown.Size = new Size(60, 22);
             birthMax_numericUpDown.TabIndex = 2;
             birthMax_numericUpDown.TextAlign = HorizontalAlignment.Right;
             birthMax_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
@@ -406,7 +426,7 @@ namespace GameOfLife
             survivalMax_numericUpDown.Location = new Point(167, 73);
             survivalMax_numericUpDown.Minimum = new decimal(new int[] { 2, 0, 0, 0 });
             survivalMax_numericUpDown.Name = "survivalMax_numericUpDown";
-            survivalMax_numericUpDown.Size = new Size(60, 23);
+            survivalMax_numericUpDown.Size = new Size(60, 22);
             survivalMax_numericUpDown.TabIndex = 1;
             survivalMax_numericUpDown.TextAlign = HorizontalAlignment.Right;
             survivalMax_numericUpDown.Value = new decimal(new int[] { 3, 0, 0, 0 });
@@ -418,7 +438,7 @@ namespace GameOfLife
             radius_numericUpDown.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
             radius_numericUpDown.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             radius_numericUpDown.Name = "radius_numericUpDown";
-            radius_numericUpDown.Size = new Size(57, 23);
+            radius_numericUpDown.Size = new Size(57, 22);
             radius_numericUpDown.TabIndex = 0;
             radius_numericUpDown.TextAlign = HorizontalAlignment.Right;
             radius_numericUpDown.Value = new decimal(new int[] { 1, 0, 0, 0 });
@@ -436,6 +456,7 @@ namespace GameOfLife
             // 
             // save_btn
             // 
+            save_btn.Font = new Font("Consolas", 9F);
             save_btn.Location = new Point(6, 22);
             save_btn.Name = "save_btn";
             save_btn.Size = new Size(106, 23);
@@ -446,6 +467,7 @@ namespace GameOfLife
             // 
             // load_btn
             // 
+            load_btn.Font = new Font("Consolas", 9F);
             load_btn.Location = new Point(118, 22);
             load_btn.Name = "load_btn";
             load_btn.Size = new Size(109, 23);
@@ -460,6 +482,7 @@ namespace GameOfLife
             saveLoad_groupBox.BackColor = SystemColors.ControlLight;
             saveLoad_groupBox.Controls.Add(save_btn);
             saveLoad_groupBox.Controls.Add(load_btn);
+            saveLoad_groupBox.Font = new Font("Consolas", 9F);
             saveLoad_groupBox.Location = new Point(918, 852);
             saveLoad_groupBox.Name = "saveLoad_groupBox";
             saveLoad_groupBox.Size = new Size(233, 58);
@@ -473,7 +496,7 @@ namespace GameOfLife
             boardWidth_numericUpDown.Maximum = new decimal(new int[] { 2000, 0, 0, 0 });
             boardWidth_numericUpDown.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             boardWidth_numericUpDown.Name = "boardWidth_numericUpDown";
-            boardWidth_numericUpDown.Size = new Size(123, 23);
+            boardWidth_numericUpDown.Size = new Size(123, 22);
             boardWidth_numericUpDown.TabIndex = 22;
             boardWidth_numericUpDown.TextAlign = HorizontalAlignment.Right;
             boardWidth_numericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
@@ -485,7 +508,7 @@ namespace GameOfLife
             boardHeight_numericUpDown.Maximum = new decimal(new int[] { 2000, 0, 0, 0 });
             boardHeight_numericUpDown.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             boardHeight_numericUpDown.Name = "boardHeight_numericUpDown";
-            boardHeight_numericUpDown.Size = new Size(123, 23);
+            boardHeight_numericUpDown.Size = new Size(123, 22);
             boardHeight_numericUpDown.TabIndex = 23;
             boardHeight_numericUpDown.TextAlign = HorizontalAlignment.Right;
             boardHeight_numericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
@@ -502,6 +525,7 @@ namespace GameOfLife
             resizing_groupBox.Controls.Add(autoWidth_btn);
             resizing_groupBox.Controls.Add(boardWidth_numericUpDown);
             resizing_groupBox.Controls.Add(boardHeight_numericUpDown);
+            resizing_groupBox.Font = new Font("Consolas", 9F);
             resizing_groupBox.Location = new Point(918, 512);
             resizing_groupBox.Name = "resizing_groupBox";
             resizing_groupBox.Size = new Size(233, 157);
@@ -513,9 +537,10 @@ namespace GameOfLife
             // 
             spaceCells_checkBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             spaceCells_checkBox.AutoSize = true;
-            spaceCells_checkBox.Location = new Point(6, 132);
+            spaceCells_checkBox.Font = new Font("Consolas", 9F);
+            spaceCells_checkBox.Location = new Point(6, 133);
             spaceCells_checkBox.Name = "spaceCells_checkBox";
-            spaceCells_checkBox.Size = new Size(191, 19);
+            spaceCells_checkBox.Size = new Size(229, 18);
             spaceCells_checkBox.TabIndex = 16;
             spaceCells_checkBox.Text = "Show whitespace between cells";
             spaceCells_checkBox.UseVisualStyleBackColor = true;
@@ -523,23 +548,26 @@ namespace GameOfLife
             // height_lbl
             // 
             height_lbl.AutoSize = true;
+            height_lbl.Font = new Font("Consolas", 9F);
             height_lbl.Location = new Point(6, 76);
             height_lbl.Name = "height_lbl";
-            height_lbl.Size = new Size(75, 15);
+            height_lbl.Size = new Size(91, 14);
             height_lbl.TabIndex = 27;
             height_lbl.Text = "Board height";
             // 
             // width_lbl
             // 
             width_lbl.AutoSize = true;
+            width_lbl.Font = new Font("Consolas", 9F);
             width_lbl.Location = new Point(6, 24);
             width_lbl.Name = "width_lbl";
-            width_lbl.Size = new Size(71, 15);
+            width_lbl.Size = new Size(84, 14);
             width_lbl.TabIndex = 26;
             width_lbl.Text = "Board width";
             // 
             // autoHeight_btn
             // 
+            autoHeight_btn.Font = new Font("Consolas", 9F);
             autoHeight_btn.Location = new Point(6, 103);
             autoHeight_btn.Name = "autoHeight_btn";
             autoHeight_btn.Size = new Size(221, 23);
@@ -550,6 +578,7 @@ namespace GameOfLife
             // 
             // autoWidth_btn
             // 
+            autoWidth_btn.Font = new Font("Consolas", 9F);
             autoWidth_btn.Location = new Point(12, 45);
             autoWidth_btn.Name = "autoWidth_btn";
             autoWidth_btn.Size = new Size(221, 23);
