@@ -45,13 +45,16 @@ namespace GameOfLife
             {
                 int space = spaceCells_checkBox.Checked ? 1 : 0;
                 g.Clear(Color.White);
+
+                List<RectangleF> rects = new();
                 for (int y = 0; y < gameBoard.Size.Height; y++)
                 {
                     for (int x = 0; x < gameBoard.Size.Width; x++)
                     {
                         if (gameBoard.IsCellAlive(x, y))
-                            g.FillRectangle(Brushes.Black, x * CellWidth + space, y * CellHeight + space, CellWidth - space, CellHeight - space);
-                        
+                            rects.Add(new RectangleF(
+                                x * CellWidth + space, y * CellHeight + space,
+                                CellWidth - space, CellHeight - space));
                         if (showNeigbourCount_checkbox.Checked)
                         {
                             int neighbors = gameBoard.CountNeighbors(x, y);
@@ -67,6 +70,8 @@ namespace GameOfLife
                         }
                     }
                 }
+                if (rects.Count > 0)
+                    g.FillRectangles(Brushes.Black, rects.ToArray());
             }
             board_panel.Invalidate();
         }
@@ -135,14 +140,14 @@ namespace GameOfLife
             if (x < 0 || x >= gameBoard.Size.Width || y < 0 || y >= gameBoard.Size.Height)
                 return;
 
-            bool oldCellState = gameBoard.Board[x, y];
+            bool oldCellState = gameBoard.IsCellAlive(x, y);
 
             if (e.Button == MouseButtons.Left)
                 gameBoard.SetCell(x, y, true);
             else if (e.Button == MouseButtons.Right)
                 gameBoard.SetCell(x, y, false);
 
-            if (!timer.Enabled || oldCellState != gameBoard.Board[x, y])
+            if (!timer.Enabled || oldCellState != gameBoard.IsCellAlive(x, y))
             {
                 RenderBoard();
                 UpdateInfoGroup();
@@ -406,7 +411,8 @@ namespace GameOfLife
         {
             rule_lbl.Text = $"Rule: R{gameBoard.Rule.Radius} B({gameBoard.Rule.Birth.min}, {gameBoard.Rule.Birth.max}) S({gameBoard.Rule.Survival.min}, {gameBoard.Rule.Survival.max})";
             gen_lbl.Text = $"Generation: {gameBoard.Generation}";
-            cellCount_lbl.Text = $"Alive/Total: {gameBoard.Board.Cast<bool>().Count(c => c)}/{gameBoard.Size.Width * gameBoard.Size.Height}";
+            // cellCount_lbl.Text = $"Alive/Total: {gameBoard.Board.Cast<bool>().Count(c => c)}/{gameBoard.Size.Width * gameBoard.Size.Height}";
+            // todo: GameBoard.CountAliveCells method
         }
 
         #endregion
