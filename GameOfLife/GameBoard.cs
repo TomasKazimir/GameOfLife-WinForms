@@ -56,6 +56,7 @@ namespace GameOfLife
 
         /// <summary>
         /// Returns whether a specific cell is alive.
+        /// </summary>
         /// <param name="x">X coordinate of a on the board</param>
         /// <param name="y">Y coordinate of a on the board</param>
         /// <returns>True if cell is alive, false otherwise</returns>
