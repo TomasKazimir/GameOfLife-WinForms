@@ -468,7 +468,7 @@ namespace GameOfLife
             // boardWidth_numericUpDown
             // 
             boardWidth_numericUpDown.Location = new Point(104, 16);
-            boardWidth_numericUpDown.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            boardWidth_numericUpDown.Maximum = new decimal(new int[] { 2000, 0, 0, 0 });
             boardWidth_numericUpDown.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             boardWidth_numericUpDown.Name = "boardWidth_numericUpDown";
             boardWidth_numericUpDown.Size = new Size(123, 23);
@@ -480,7 +480,7 @@ namespace GameOfLife
             // boardHeight_numericUpDown
             // 
             boardHeight_numericUpDown.Location = new Point(104, 74);
-            boardHeight_numericUpDown.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            boardHeight_numericUpDown.Maximum = new decimal(new int[] { 2000, 0, 0, 0 });
             boardHeight_numericUpDown.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             boardHeight_numericUpDown.Name = "boardHeight_numericUpDown";
             boardHeight_numericUpDown.Size = new Size(123, 23);
