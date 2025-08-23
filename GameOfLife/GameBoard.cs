@@ -20,6 +20,9 @@ namespace GameOfLife
         /// </summary>
         public (int Width, int Height) Size { get; private set; } = size;
 
+        /// <summary>
+        /// 2D Array storing the count of alive neighbors for each cell.
+        /// </summary>
         private int[,] neighborCounts = new int[size.w, size.h];
 
         /// <summary>
