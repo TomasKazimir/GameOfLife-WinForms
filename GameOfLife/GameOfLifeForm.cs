@@ -5,6 +5,11 @@ using System.Windows.Forms;
 
 namespace GameOfLife
 {
+    /// <summary>
+    /// Main form for the Game of Life application.
+    /// Provides UI for controlling the simulation, rendering the game board,
+    /// and displaying information about the current state.
+    /// </summary>
     public partial class GameOfLifeForm : Form
     {
         GameBoard gameBoard; /// The current game board instance
