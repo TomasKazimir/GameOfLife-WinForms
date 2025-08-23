@@ -29,7 +29,7 @@ namespace GameOfLife
         /// <summary>
         /// The rule set determining birth and survival conditions, and radius for neighbor checks
         /// </summary>
-        public Rule Rule { get; private set; } = new Rule(1, (3, 3), (2, 3));
+        public Rule Rule { get; private set; }
 
         /// <summary>
         /// Counter for number of generations that have passed
@@ -97,17 +97,17 @@ namespace GameOfLife
         {
             int count = 0;
 
-                    if (Wrapping)
-                    {
+            if (Wrapping)
+            {
                 foreach (var (dx, dy) in neighborOffsets)
                 {
                     int nx = (x + dx + Size.Width) % Size.Width;
                     int ny = (y + dy + Size.Height) % Size.Height;
                     if (IsCellAlive(nx, ny)) count++;
-                    }
+                }
             }
-                    else
-                    {
+            else
+            {
                 foreach (var (dx, dy) in neighborOffsets)
                 {
                     int nx = x + dx;
