@@ -411,8 +411,7 @@ namespace GameOfLife
         {
             rule_lbl.Text = $"Rule: R{gameBoard.Rule.Radius} B({gameBoard.Rule.Birth.min}, {gameBoard.Rule.Birth.max}) S({gameBoard.Rule.Survival.min}, {gameBoard.Rule.Survival.max})";
             gen_lbl.Text = $"Generation: {gameBoard.Generation}";
-            // cellCount_lbl.Text = $"Alive/Total: {gameBoard.Board.Cast<bool>().Count(c => c)}/{gameBoard.Size.Width * gameBoard.Size.Height}";
-            // todo: GameBoard.CountAliveCells method
+             cellCount_lbl.Text = $"Alive/Total: {gameBoard.GetAliveCellCount()}/{gameBoard.Size.Width * gameBoard.Size.Height}";
         }
 
         #endregion

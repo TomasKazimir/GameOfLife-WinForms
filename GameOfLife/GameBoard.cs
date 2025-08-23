@@ -78,7 +78,6 @@ namespace GameOfLife
         /// </summary>
         /// <param name="x">X coordinate of the cell.</param>
         /// <param name="y">Y coordinate of the cell.</param>
-        /// <param name="radius">Neighbor radius.</param>
         /// <returns>The number of alive neighbors.</returns>
         public int CountNeighbors(int x, int y)
         {
@@ -190,6 +189,23 @@ namespace GameOfLife
             }
             Board = next;
             Generation++;
+        }
+
+        /// <summary>
+        /// Counts the total number of alive cells on the board.
+        /// </summary>
+        /// <returns>Number of alive cells</returns>
+        public int GetAliveCellCount()
+        {
+            int count = 0;
+            for (int y = 0; y < Size.Height; y++)
+            {
+                for (int x = 0; x < Size.Width; x++)
+                {
+                    if (IsCellAlive(x, y)) count++;
+                }
+            }
+            return count;
         }
 
         /// <summary>
