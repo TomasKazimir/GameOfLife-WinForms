@@ -46,7 +46,7 @@ namespace GameOfLife
                 int space = spaceCells_checkBox.Checked ? 1 : 0;
                 g.Clear(Color.White);
 
-                List<RectangleF> rects = new();
+                List<RectangleF> rects = [];
                 for (int y = 0; y < gameBoard.Size.Height; y++)
                 {
                     for (int x = 0; x < gameBoard.Size.Width; x++)
@@ -96,8 +96,7 @@ namespace GameOfLife
                     "DoubleBuffered",
                     System.Reflection.BindingFlags.NonPublic |
                     System.Reflection.BindingFlags.Instance);
-            if (DoubleBuffered != null)
-                DoubleBuffered.SetValue(board_panel, true, null);
+            DoubleBuffered?.SetValue(board_panel, true, null);
         }
         #endregion
 
