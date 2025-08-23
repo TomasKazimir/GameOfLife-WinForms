@@ -159,7 +159,7 @@ namespace GameOfLife
             // board_panel
             // 
             board_panel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            board_panel.BackColor = SystemColors.ActiveCaption;
+            board_panel.BackColor = Color.White;
             board_panel.Location = new Point(12, 12);
             board_panel.Name = "board_panel";
             board_panel.Size = new Size(900, 900);
@@ -171,7 +171,6 @@ namespace GameOfLife
             // 
             // timer
             // 
-            timer.Interval = 10;
             timer.Tick += SimulationTimer_Tick;
             // 
             // showNeigbourCount_checkbox
@@ -197,7 +196,7 @@ namespace GameOfLife
             speed_trackbar.SmallChange = 50;
             speed_trackbar.TabIndex = 11;
             speed_trackbar.TickStyle = TickStyle.Both;
-            speed_trackbar.Value = 250;
+            speed_trackbar.Value = 100;
             speed_trackbar.Scroll += SpeedTrackbar_Scroll;
             speed_trackbar.ValueChanged += SpeedTrackbar_ValueChanged;
             // 
@@ -209,7 +208,7 @@ namespace GameOfLife
             SimSpeed_lbl.Name = "SimSpeed_lbl";
             SimSpeed_lbl.Size = new Size(142, 15);
             SimSpeed_lbl.TabIndex = 12;
-            SimSpeed_lbl.Text = "Simulation Speed: 250 ms";
+            SimSpeed_lbl.Text = "Simulation Speed: 100 ms";
             // 
             // noise_trackbar
             // 
