@@ -182,7 +182,6 @@ namespace GameOfLife
         public void SetRule(int radius, (int min, int max) birth, (int min, int max) survival)
         {
             Rule = new Rule(radius, birth, survival);
-            InitializeNeighborOffsets();
         }
 
         /// <summary>
@@ -193,7 +192,7 @@ namespace GameOfLife
         /// <returns>True if it will, false otherwise</returns>
         public bool WillCellSurviveOrBeBorn(int x, int y)
         {
-            int neighbors = neighborCounts[x, y];
+            int neighbors = CountNeighbors(x, y);
             return Board[x, y] ? neighbors >= Rule.Survival.min && neighbors <= Rule.Survival.max
                                : neighbors >= Rule.Birth.min && neighbors <= Rule.Birth.max;
         }

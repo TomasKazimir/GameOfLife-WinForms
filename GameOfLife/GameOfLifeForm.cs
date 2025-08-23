@@ -318,6 +318,8 @@ namespace GameOfLife
                 ((int)birthMin_numericUpDown.Value, (int)birthMax_numericUpDown.Value),
                 ((int)survivalMin_numericUpDown.Value, (int)survivalMax_numericUpDown.Value)
             );
+            if (!customRadius_btn_Toggled)
+                gameBoard.InitializeNeighborOffsets();
             UpdateInfoGroup();
         }
         #endregion
@@ -499,7 +501,6 @@ namespace GameOfLife
                 {
                     var parts = checkbox.Tag!.ToString()!.Split(',').Select(int.Parse).ToArray();
                     offsets.Add((parts[0], parts[1]));
-                    rule_lbl.Text = $"Added offset: ({parts[0]}, {parts[1]})";
                 }
             }
             gameBoard.InitializeNeighborOffsets(offsets);
@@ -514,12 +515,15 @@ namespace GameOfLife
                 customRadius_btn_Toggled = true;
                 customRadius_btn.Text = "Custom Radius: ON";
                 EnableCustomRuleCheckboxes(true);
+                CustomRuleCheckboxes_CheckedChanged(null, null);
+                radius_numericUpDown.Enabled = false;
             }
             else
             {
                 customRadius_btn_Toggled = false;
                 customRadius_btn.Text = "Custom Radius: OFF";
                 EnableCustomRuleCheckboxes(false);
+                radius_numericUpDown.Enabled = true;
             }
         }
 
@@ -528,8 +532,6 @@ namespace GameOfLife
             foreach (CheckBox checkbox in customRule_groupBox.Controls)
             {
                 checkbox.Enabled = enable;
-                if (!enable)
-                    checkbox.Checked = false;
             }
         }
     }
