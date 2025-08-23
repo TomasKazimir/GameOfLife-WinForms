@@ -47,6 +47,8 @@ namespace GameOfLife
         /// </summary>
         public bool Wrapping { get; set; } = false;
 
+        public bool usingCustomOffsets = false;
+
         /// <summary>
         /// Sets the state of a specific cell.
         /// Does not perform bounds checking.
@@ -72,6 +74,8 @@ namespace GameOfLife
 
         // Precompute neighbor offsets once per rule
         private (int dx, int dy)[] neighborOffsets = [];
+
+        public IReadOnlyList<(int dx, int dy)> NeighborOffsets => neighborOffsets;
 
         /// <summary>
         /// Initializes the neighbor offsets based on the current rule's radius.

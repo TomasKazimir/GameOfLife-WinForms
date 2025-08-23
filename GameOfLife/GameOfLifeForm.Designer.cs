@@ -76,32 +76,32 @@ namespace GameOfLife
             autoHeight_btn = new Button();
             autoWidth_btn = new Button();
             toolTip1 = new ToolTip(components);
-            checkBox1 = new CheckBox();
-            checkBox2 = new CheckBox();
-            checkBox3 = new CheckBox();
-            checkBox4 = new CheckBox();
-            checkBox5 = new CheckBox();
-            checkBox6 = new CheckBox();
-            checkBox7 = new CheckBox();
-            checkBox8 = new CheckBox();
+            customRadius_btn = new Button();
             customRule_groupBox = new GroupBox();
             checkBox20 = new CheckBox();
             checkBox9 = new CheckBox();
             checkBox21 = new CheckBox();
             checkBox10 = new CheckBox();
             checkBox22 = new CheckBox();
+            checkBox1 = new CheckBox();
             checkBox23 = new CheckBox();
+            checkBox7 = new CheckBox();
             checkBox24 = new CheckBox();
+            checkBox2 = new CheckBox();
             checkBox12 = new CheckBox();
             checkBox16 = new CheckBox();
             checkBox17 = new CheckBox();
+            checkBox6 = new CheckBox();
             checkBox18 = new CheckBox();
             checkBox15 = new CheckBox();
             checkBox19 = new CheckBox();
+            checkBox3 = new CheckBox();
             checkBox13 = new CheckBox();
+            checkBox8 = new CheckBox();
             checkBox11 = new CheckBox();
+            checkBox4 = new CheckBox();
             checkBox14 = new CheckBox();
-            customRadius_btn = new Button();
+            checkBox5 = new CheckBox();
             groupBox1 = new GroupBox();
             ((System.ComponentModel.ISupportInitialize)speed_trackbar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)noise_trackbar).BeginInit();
@@ -627,109 +627,16 @@ namespace GameOfLife
             toolTip1.ToolTipIcon = ToolTipIcon.Warning;
             toolTip1.UseFading = false;
             // 
-            // checkBox1
+            // customRadius_btn
             // 
-            checkBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            checkBox1.AutoSize = true;
-            checkBox1.Enabled = false;
-            checkBox1.Location = new Point(34, 42);
-            checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(15, 14);
-            checkBox1.TabIndex = 27;
-            checkBox1.Tag = "-1,-1";
-            checkBox1.UseVisualStyleBackColor = true;
-            checkBox1.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
-            // 
-            // checkBox2
-            // 
-            checkBox2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            checkBox2.AutoSize = true;
-            checkBox2.Enabled = false;
-            checkBox2.Location = new Point(55, 42);
-            checkBox2.Name = "checkBox2";
-            checkBox2.Size = new Size(15, 14);
-            checkBox2.TabIndex = 28;
-            checkBox2.Tag = "0,-1";
-            checkBox2.UseVisualStyleBackColor = true;
-            checkBox2.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
-            // 
-            // checkBox3
-            // 
-            checkBox3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            checkBox3.AutoSize = true;
-            checkBox3.Enabled = false;
-            checkBox3.Location = new Point(76, 42);
-            checkBox3.Name = "checkBox3";
-            checkBox3.Size = new Size(15, 14);
-            checkBox3.TabIndex = 29;
-            checkBox3.Tag = "1,-1";
-            checkBox3.UseVisualStyleBackColor = true;
-            checkBox3.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
-            // 
-            // checkBox4
-            // 
-            checkBox4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            checkBox4.AutoSize = true;
-            checkBox4.Enabled = false;
-            checkBox4.Location = new Point(34, 62);
-            checkBox4.Name = "checkBox4";
-            checkBox4.Size = new Size(15, 14);
-            checkBox4.TabIndex = 30;
-            checkBox4.Tag = "-1,0";
-            checkBox4.UseVisualStyleBackColor = true;
-            checkBox4.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
-            // 
-            // checkBox5
-            // 
-            checkBox5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            checkBox5.AutoSize = true;
-            checkBox5.Enabled = false;
-            checkBox5.Location = new Point(76, 62);
-            checkBox5.Name = "checkBox5";
-            checkBox5.Size = new Size(15, 14);
-            checkBox5.TabIndex = 31;
-            checkBox5.Tag = "1,0";
-            checkBox5.UseVisualStyleBackColor = true;
-            checkBox5.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
-            // 
-            // checkBox6
-            // 
-            checkBox6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            checkBox6.AutoSize = true;
-            checkBox6.Enabled = false;
-            checkBox6.Location = new Point(34, 82);
-            checkBox6.Name = "checkBox6";
-            checkBox6.Size = new Size(15, 14);
-            checkBox6.TabIndex = 32;
-            checkBox6.Tag = "-1,1";
-            checkBox6.UseVisualStyleBackColor = true;
-            checkBox6.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
-            // 
-            // checkBox7
-            // 
-            checkBox7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            checkBox7.AutoSize = true;
-            checkBox7.Enabled = false;
-            checkBox7.Location = new Point(55, 82);
-            checkBox7.Name = "checkBox7";
-            checkBox7.Size = new Size(15, 14);
-            checkBox7.TabIndex = 33;
-            checkBox7.Tag = "0,1";
-            checkBox7.UseVisualStyleBackColor = true;
-            checkBox7.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
-            // 
-            // checkBox8
-            // 
-            checkBox8.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            checkBox8.AutoSize = true;
-            checkBox8.Enabled = false;
-            checkBox8.Location = new Point(76, 82);
-            checkBox8.Name = "checkBox8";
-            checkBox8.Size = new Size(15, 14);
-            checkBox8.TabIndex = 34;
-            checkBox8.Tag = "1,1";
-            checkBox8.UseVisualStyleBackColor = true;
-            checkBox8.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
+            customRadius_btn.Location = new Point(6, 22);
+            customRadius_btn.Name = "customRadius_btn";
+            customRadius_btn.Size = new Size(91, 45);
+            customRadius_btn.TabIndex = 52;
+            customRadius_btn.Text = "Custom Radius: OFF";
+            toolTip1.SetToolTip(customRadius_btn, "Select which cells should be considered neighbours");
+            customRadius_btn.UseVisualStyleBackColor = true;
+            customRadius_btn.Click += customRadius_btn_Click;
             // 
             // customRule_groupBox
             // 
@@ -763,7 +670,7 @@ namespace GameOfLife
             customRule_groupBox.Size = new Size(124, 124);
             customRule_groupBox.TabIndex = 35;
             customRule_groupBox.TabStop = false;
-            customRule_groupBox.Text = "Cell neighbors";
+            customRule_groupBox.Text = "Neighbourhood";
             // 
             // checkBox20
             // 
@@ -830,6 +737,19 @@ namespace GameOfLife
             checkBox22.UseVisualStyleBackColor = true;
             checkBox22.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
+            // checkBox1
+            // 
+            checkBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox1.AutoSize = true;
+            checkBox1.Enabled = false;
+            checkBox1.Location = new Point(34, 42);
+            checkBox1.Name = "checkBox1";
+            checkBox1.Size = new Size(15, 14);
+            checkBox1.TabIndex = 27;
+            checkBox1.Tag = "-1,-1";
+            checkBox1.UseVisualStyleBackColor = true;
+            checkBox1.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
+            // 
             // checkBox23
             // 
             checkBox23.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -843,6 +763,19 @@ namespace GameOfLife
             checkBox23.UseVisualStyleBackColor = true;
             checkBox23.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
+            // checkBox7
+            // 
+            checkBox7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox7.AutoSize = true;
+            checkBox7.Enabled = false;
+            checkBox7.Location = new Point(55, 82);
+            checkBox7.Name = "checkBox7";
+            checkBox7.Size = new Size(15, 14);
+            checkBox7.TabIndex = 33;
+            checkBox7.Tag = "0,1";
+            checkBox7.UseVisualStyleBackColor = true;
+            checkBox7.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
+            // 
             // checkBox24
             // 
             checkBox24.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -855,6 +788,19 @@ namespace GameOfLife
             checkBox24.Tag = "0,2";
             checkBox24.UseVisualStyleBackColor = true;
             checkBox24.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
+            // 
+            // checkBox2
+            // 
+            checkBox2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox2.AutoSize = true;
+            checkBox2.Enabled = false;
+            checkBox2.Location = new Point(55, 42);
+            checkBox2.Name = "checkBox2";
+            checkBox2.Size = new Size(15, 14);
+            checkBox2.TabIndex = 28;
+            checkBox2.Tag = "0,-1";
+            checkBox2.UseVisualStyleBackColor = true;
+            checkBox2.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox12
             // 
@@ -895,6 +841,19 @@ namespace GameOfLife
             checkBox17.UseVisualStyleBackColor = true;
             checkBox17.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
+            // checkBox6
+            // 
+            checkBox6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox6.AutoSize = true;
+            checkBox6.Enabled = false;
+            checkBox6.Location = new Point(34, 82);
+            checkBox6.Name = "checkBox6";
+            checkBox6.Size = new Size(15, 14);
+            checkBox6.TabIndex = 32;
+            checkBox6.Tag = "-1,1";
+            checkBox6.UseVisualStyleBackColor = true;
+            checkBox6.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
+            // 
             // checkBox18
             // 
             checkBox18.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -934,6 +893,19 @@ namespace GameOfLife
             checkBox19.UseVisualStyleBackColor = true;
             checkBox19.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
+            // checkBox3
+            // 
+            checkBox3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox3.AutoSize = true;
+            checkBox3.Enabled = false;
+            checkBox3.Location = new Point(76, 42);
+            checkBox3.Name = "checkBox3";
+            checkBox3.Size = new Size(15, 14);
+            checkBox3.TabIndex = 29;
+            checkBox3.Tag = "1,-1";
+            checkBox3.UseVisualStyleBackColor = true;
+            checkBox3.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
+            // 
             // checkBox13
             // 
             checkBox13.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -946,6 +918,19 @@ namespace GameOfLife
             checkBox13.Tag = "-2,-2";
             checkBox13.UseVisualStyleBackColor = true;
             checkBox13.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
+            // 
+            // checkBox8
+            // 
+            checkBox8.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox8.AutoSize = true;
+            checkBox8.Enabled = false;
+            checkBox8.Location = new Point(76, 82);
+            checkBox8.Name = "checkBox8";
+            checkBox8.Size = new Size(15, 14);
+            checkBox8.TabIndex = 34;
+            checkBox8.Tag = "1,1";
+            checkBox8.UseVisualStyleBackColor = true;
+            checkBox8.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox11
             // 
@@ -960,6 +945,19 @@ namespace GameOfLife
             checkBox11.UseVisualStyleBackColor = true;
             checkBox11.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
+            // checkBox4
+            // 
+            checkBox4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox4.AutoSize = true;
+            checkBox4.Enabled = false;
+            checkBox4.Location = new Point(34, 62);
+            checkBox4.Name = "checkBox4";
+            checkBox4.Size = new Size(15, 14);
+            checkBox4.TabIndex = 30;
+            checkBox4.Tag = "-1,0";
+            checkBox4.UseVisualStyleBackColor = true;
+            checkBox4.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
+            // 
             // checkBox14
             // 
             checkBox14.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -973,15 +971,18 @@ namespace GameOfLife
             checkBox14.UseVisualStyleBackColor = true;
             checkBox14.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
-            // customRadius_btn
+            // checkBox5
             // 
-            customRadius_btn.Location = new Point(6, 22);
-            customRadius_btn.Name = "customRadius_btn";
-            customRadius_btn.Size = new Size(91, 45);
-            customRadius_btn.TabIndex = 52;
-            customRadius_btn.Text = "Custom Radius: OFF";
-            customRadius_btn.UseVisualStyleBackColor = true;
-            customRadius_btn.Click += customRadius_btn_Click;
+            checkBox5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox5.AutoSize = true;
+            checkBox5.Enabled = false;
+            checkBox5.Location = new Point(76, 62);
+            checkBox5.Name = "checkBox5";
+            checkBox5.Size = new Size(15, 14);
+            checkBox5.TabIndex = 31;
+            checkBox5.Tag = "1,0";
+            checkBox5.UseVisualStyleBackColor = true;
+            checkBox5.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // groupBox1
             // 

@@ -473,21 +473,32 @@ namespace GameOfLife
             if (board_openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 GameBoard? loadedGame = FileHandler.LoadGame(board_openFileDialog.FileName);
-                if (loadedGame != null)
-                {
-                    loadedGame.Wrapping = gameBoard.Wrapping;
-                    gameBoard = loadedGame;
-                    boardWidth_numericUpDown.Value = gameBoard.Size.Width;
-                    boardHeight_numericUpDown.Value = gameBoard.Size.Height;
-                    buffer = new Bitmap(board_panel.Width, board_panel.Height);
-                    RenderBoard();
-                    UpdateInfoGroup();
-                    UpdateRuleGroup();
-                }
-                else
+                if (loadedGame == null)
                 {
                     MessageBox.Show("Failed to load game from file.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
                 }
+
+                if (loadedGame.usingCustomOffsets)
+                {
+                    if (!customRadius_btn_Toggled)
+                        customRadius_btn.PerformClick();
+                    foreach (CheckBox checkbox in customRule_groupBox.Controls)
+                        {
+                        var parts = checkbox.Tag!.ToString()!.Split(',').Select(int.Parse).ToArray();
+                        checkbox.Checked = loadedGame.NeighborOffsets.Contains((parts[0], parts[1]));
+                    }
+                }
+
+                loadedGame.Wrapping = gameBoard.Wrapping;
+                gameBoard = loadedGame;
+                boardWidth_numericUpDown.Value = gameBoard.Size.Width;
+                boardHeight_numericUpDown.Value = gameBoard.Size.Height;
+                buffer = new Bitmap(board_panel.Width, board_panel.Height);
+
+                RenderBoard();
+                UpdateInfoGroup();
+                UpdateRuleGroup();
             }
         }
         #endregion
@@ -513,6 +524,7 @@ namespace GameOfLife
             if (!customRadius_btn_Toggled)
             {
                 customRadius_btn_Toggled = true;
+                gameBoard.usingCustomOffsets = true;
                 customRadius_btn.Text = "Custom Radius: ON";
                 EnableCustomRuleCheckboxes(true);
                 CustomRuleCheckboxes_CheckedChanged(null, null);
@@ -521,6 +533,7 @@ namespace GameOfLife
             else
             {
                 customRadius_btn_Toggled = false;
+                gameBoard.usingCustomOffsets = false;
                 customRadius_btn.Text = "Custom Radius: OFF";
                 EnableCustomRuleCheckboxes(false);
                 radius_numericUpDown.Enabled = true;
