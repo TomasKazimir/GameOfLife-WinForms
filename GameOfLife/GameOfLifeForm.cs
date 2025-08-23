@@ -1,4 +1,6 @@
-﻿namespace GameOfLife
+﻿using System.Windows.Forms;
+
+namespace GameOfLife
 {
     /// <summary>
     /// Main form for the Game of Life application.
@@ -21,7 +23,7 @@
             EnableDoubleBuffer();  // Enable double buffering to reduce flickering
 
             gameBoard = new GameBoard((100, 100));
-            gameBoard.SetRule(1, (3,3), (2,3)); // Default GoL rule
+            gameBoard.SetRule(1, (3, 3), (2, 3)); // Default GoL rule
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
         }
 
@@ -49,7 +51,7 @@
                 for (int y = 0; y < gameBoard.Size.Height; y++)
                     for (int x = 0; x < gameBoard.Size.Width; x++)
                         if (gameBoard.IsCellAlive(x, y))
-                            cellRects.Add(new RectangleF(x * CellWidth + space, y * CellHeight + space,CellWidth - space, CellHeight - space));
+                            cellRects.Add(new RectangleF(x * CellWidth + space, y * CellHeight + space, CellWidth - space, CellHeight - space));
 
                 g.Clear(Color.White);       // clear background
                 if (cellRects.Count > 0)    // draw alive cells
@@ -487,5 +489,48 @@
             }
         }
         #endregion
+
+        private void CustomRuleCheckboxes_CheckedChanged(object sender, EventArgs e)
+        {
+            List<(int, int)> offsets = [];
+            foreach (CheckBox checkbox in customRule_groupBox.Controls)
+            {
+                if (checkbox.Checked)
+                {
+                    var parts = checkbox.Tag!.ToString()!.Split(',').Select(int.Parse).ToArray();
+                    offsets.Add((parts[0], parts[1]));
+                    rule_lbl.Text = $"Added offset: ({parts[0]}, {parts[1]})";
+                }
+            }
+            gameBoard.InitializeNeighborOffsets(offsets);
+            RenderBoard();
+        }
+
+        private bool customRadius_btn_Toggled = false;
+        private void customRadius_btn_Click(object sender, EventArgs e)
+        {
+            if (!customRadius_btn_Toggled)
+            {
+                customRadius_btn_Toggled = true;
+                customRadius_btn.Text = "Custom Radius: ON";
+                EnableCustomRuleCheckboxes(true);
+            }
+            else
+            {
+                customRadius_btn_Toggled = false;
+                customRadius_btn.Text = "Custom Radius: OFF";
+                EnableCustomRuleCheckboxes(false);
+            }
+        }
+
+        private void EnableCustomRuleCheckboxes(bool enable)
+        {
+            foreach (CheckBox checkbox in customRule_groupBox.Controls)
+            {
+                checkbox.Enabled = enable;
+                if (!enable)
+                    checkbox.Checked = false;
+            }
+        }
     }
 }
