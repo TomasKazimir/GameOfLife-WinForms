@@ -136,7 +136,6 @@ Lines starting with `#` are ignored.
 * Uses an off-screen `Bitmap` buffer to reduce flicker.
 * `CellWidth` and `CellHeight` are computed based on panel size and board dimensions. Resizing the window adjusts cell size.
 * Optional display of neighbor count with color-coded text:
-
   * **Green**: Cell survives or will be born.
   * **Red**: Cell will die.
 
