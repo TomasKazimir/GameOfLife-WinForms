@@ -1,9 +1,4 @@
-﻿using System;
-using System.Drawing;
-using System.Linq;
-using System.Windows.Forms;
-
-namespace GameOfLife
+﻿namespace GameOfLife
 {
     /// <summary>
     /// Main form for the Game of Life application.
@@ -49,36 +44,44 @@ namespace GameOfLife
             using (Graphics g = Graphics.FromImage(buffer))
             {
                 int space = spaceCells_checkBox.Checked ? 1 : 0;
-                g.Clear(Color.White);
-
-                List<RectangleF> rects = [];
+                List<RectangleF> cellRects = [];
                 for (int y = 0; y < gameBoard.Size.Height; y++)
-                {
                     for (int x = 0; x < gameBoard.Size.Width; x++)
-                    {
                         if (gameBoard.IsCellAlive(x, y))
-                            rects.Add(new RectangleF(
-                                x * CellWidth + space, y * CellHeight + space,
-                                CellWidth - space, CellHeight - space));
-                        if (showNeigbourCount_checkbox.Checked)
-                        {
-                            int neighbors = gameBoard.CountNeighbors(x, y);
-                            if (neighbors == 0 && !gameBoard.IsCellAlive(x, y))
-                                continue;
-                            Brush brush = gameBoard.WillCellSurviveOrBeBorn(x, y) ? Brushes.Green : Brushes.Red;
-                            string text = neighbors.ToString();
-                            using Font font = new("Consolas", Math.Min(CellWidth, CellHeight));
-                            SizeF size = g.MeasureString(text, font);
-                            g.DrawString(text, font, brush,
-                                x * CellWidth + space + (CellWidth - size.Width) / 2,
-                                y * CellHeight + space + (CellHeight - size.Height) / 2);
-                        }
-                    }
-                }
-                if (rects.Count > 0)
-                    g.FillRectangles(Brushes.Black, rects.ToArray());
+                            cellRects.Add(new RectangleF(x * CellWidth + space, y * CellHeight + space,CellWidth - space, CellHeight - space));
+
+                g.Clear(Color.White);       // clear background
+                if (cellRects.Count > 0)    // draw alive cells
+                    g.FillRectangles(Brushes.Black, cellRects.ToArray());
+
+                if (showNeigbourCount_checkbox.Checked && cellRects.Count > 0)
+                    DrawNeighborCounts(g);  // overlay neighbor counts
             }
             board_panel.Invalidate();
+        }
+
+        private void DrawNeighborCounts(Graphics g)
+        {
+            for (int y = 0; y < gameBoard.Size.Height; y++)
+            {
+                for (int x = 0; x < gameBoard.Size.Width; x++)
+                {
+                    int neighbors = gameBoard.CountNeighbors(x, y);
+                    if (neighbors == 0 && !gameBoard.IsCellAlive(x, y))
+                        continue;
+                    Brush brush = gameBoard.WillCellSurviveOrBeBorn(x, y)
+                        ? Brushes.Green : Brushes.Red;
+                    string text = neighbors.ToString();
+                    float scale = neighbors >= 10 ? 0.6f : 1f; // resize font for two-digit numbers
+                    using Font font =
+                        new("Consolas",
+                        Math.Min(CellWidth, CellHeight) * scale);
+                    SizeF renderSize = g.MeasureString(text, font);
+                    g.DrawString(text, font, brush,
+                        x * CellWidth + (CellWidth - renderSize.Width) / 2,
+                        y * CellHeight + (CellHeight - renderSize.Height) / 2);
+                }
+            }
         }
 
         /// <summary>
