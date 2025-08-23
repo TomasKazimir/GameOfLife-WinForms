@@ -20,6 +20,8 @@ namespace GameOfLife
         /// </summary>
         public (int Width, int Height) Size { get; private set; } = size;
 
+        private int[,] neighborCounts = new int[size.w, size.h];
+
         /// <summary>
         /// 2D Array storing states of each cell
         /// true = alive, false = dead
@@ -120,6 +122,7 @@ namespace GameOfLife
             return count;
         }
 
+
         /// <summary>
         /// Sets a new size for the board and copies over existing cell states where possible.
         /// </summary>
@@ -130,6 +133,7 @@ namespace GameOfLife
             if (size.Width < 10 || size.Height < 10)
                 throw new ArgumentException("Size must be positive and bigger than 10x10");
             Size = size;
+            neighborCounts = new int[size.Width, size.Height];
             CopyOldBoard();
         }
 
@@ -177,7 +181,7 @@ namespace GameOfLife
         /// <returns>True if it will, false otherwise</returns>
         public bool WillCellSurviveOrBeBorn(int x, int y)
         {
-            int neighbors = CountNeighbors(x, y);
+            int neighbors = neighborCounts[x, y];
             return Board[x, y] ? neighbors >= Rule.Survival.min && neighbors <= Rule.Survival.max
                                : neighbors >= Rule.Birth.min && neighbors <= Rule.Birth.max;
         }
@@ -190,7 +194,16 @@ namespace GameOfLife
         /// </summary>
         public void NextGeneration()
         {
+            neighborCounts = new int[Size.Width, Size.Height];
+
             var next = new bool[Size.Width, Size.Height];
+            Parallel.For(0, Size.Height, y =>
+            {
+                for (int x = 0; x < Size.Width; x++)
+                {
+                    if (IsCellAlive(x, y)) IncementNeighbors(x, y);
+                }
+            });
             Parallel.For(0, Size.Height, y =>
             {
                 for (int x = 0; x < Size.Width; x++)
@@ -200,6 +213,33 @@ namespace GameOfLife
             });
             Board = next;
             Generation++;
+        }
+
+        /// <summary>
+        /// Increments the neighbor counts for all neighbors of the cell at (x, y).
+        /// </summary>
+        /// <param name="x">X coordinate on the board</param>
+        /// <param name="y">Y coordinate on the board</param>
+        private void IncementNeighbors(int x, int y)
+        {
+            int nx, ny;
+            foreach (var (dx, dy) in neighborOffsets)
+            {
+                if (Wrapping)
+                {
+                    nx = (x + dx + Size.Width) % Size.Width;
+                    ny = (y + dy + Size.Height) % Size.Height;
+                }
+                else
+                {
+                    nx = x + dx;
+                    ny = y + dy;
+
+                    if (nx < 0 || nx >= Size.Width || ny < 0 || ny >= Size.Height)
+                        continue;
+                }
+                neighborCounts[nx, ny]++;
+            }
         }
 
         /// <summary>
