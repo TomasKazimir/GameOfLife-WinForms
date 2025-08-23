@@ -325,8 +325,10 @@
         {
             gameBoard.SetSize(((int)boardWidth_numericUpDown.Value, gameBoard.Size.Height));
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
+            DisableNeighborCountCheckboxIfGameboardTooLarge();
             RenderBoard();
             UpdateInfoGroup();
+
         }
 
         /// <summary>
@@ -337,8 +339,23 @@
         {
             gameBoard.SetSize((gameBoard.Size.Width, (int)boardHeight_numericUpDown.Value));
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
+            DisableNeighborCountCheckboxIfGameboardTooLarge();
             RenderBoard();
             UpdateInfoGroup();
+
+        }
+
+        private void DisableNeighborCountCheckboxIfGameboardTooLarge()
+        {
+            if (Math.Max(gameBoard.Size.Width, gameBoard.Size.Height) > 250)
+            {
+                showNeigbourCount_checkbox.Checked = false;
+                showNeigbourCount_checkbox.Enabled = false;
+            }
+            else
+            {
+                showNeigbourCount_checkbox.Enabled = true;
+            }
         }
 
         /// <summary>

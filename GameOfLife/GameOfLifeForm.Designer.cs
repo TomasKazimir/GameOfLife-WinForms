@@ -190,7 +190,7 @@ namespace GameOfLife
             showNeigbourCount_checkbox.Size = new Size(166, 18);
             showNeigbourCount_checkbox.TabIndex = 10;
             showNeigbourCount_checkbox.Text = "Show neighbour count";
-            toolTip1.SetToolTip(showNeigbourCount_checkbox, "Impacts performance, especially with big board sizes");
+            toolTip1.SetToolTip(showNeigbourCount_checkbox, "Impacts performance, especially with big board sizes\r\nLimited to 250x250 boards or smaller");
             showNeigbourCount_checkbox.UseVisualStyleBackColor = true;
             showNeigbourCount_checkbox.CheckedChanged += ShowNeigbourCountCheckbox_CheckedChanged;
             // 
