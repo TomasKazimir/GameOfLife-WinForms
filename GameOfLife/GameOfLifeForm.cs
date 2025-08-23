@@ -21,7 +21,7 @@
             EnableDoubleBuffer();  // Enable double buffering to reduce flickering
 
             gameBoard = new GameBoard((100, 100));
-            gameBoard.SetRule(1, (3,3), (2,3)); // Default GoL rule
+            gameBoard.SetRule(1, (3, 3), (2, 3)); // Default GoL rule
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
         }
 
@@ -49,7 +49,7 @@
                 for (int y = 0; y < gameBoard.Size.Height; y++)
                     for (int x = 0; x < gameBoard.Size.Width; x++)
                         if (gameBoard.IsCellAlive(x, y))
-                            cellRects.Add(new RectangleF(x * CellWidth + space, y * CellHeight + space,CellWidth - space, CellHeight - space));
+                            cellRects.Add(new RectangleF(x * CellWidth + space, y * CellHeight + space, CellWidth - space, CellHeight - space));
 
                 g.Clear(Color.White);       // clear background
                 if (cellRects.Count > 0)    // draw alive cells

@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace GameOfLife
+﻿namespace GameOfLife
 {
     /// <summary>
     /// Represents the game board for Game of Life and similar cellular automaton with configurable rules.
@@ -184,7 +182,7 @@ namespace GameOfLife
         /// <returns>True if it will, false otherwise</returns>
         public bool WillCellSurviveOrBeBorn(int x, int y)
         {
-            int neighbors = CountNeighbors(x,y);
+            int neighbors = CountNeighbors(x, y);
             return Board[x, y] ? neighbors >= Rule.Survival.min && neighbors <= Rule.Survival.max
                                : neighbors >= Rule.Birth.min && neighbors <= Rule.Birth.max;
         }
