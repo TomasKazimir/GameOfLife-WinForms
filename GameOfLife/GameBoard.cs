@@ -73,27 +73,28 @@ namespace GameOfLife
         }
 
         // Precompute neighbor offsets once per rule
-        private (int dx, int dy)[] neighborOffsets = [];
+        private List<(int dx, int dy)> neighborOffsets = [];
 
         public IReadOnlyList<(int dx, int dy)> NeighborOffsets => neighborOffsets;
 
         /// <summary>
         /// Initializes the neighbor offsets based on the current rule's radius.
         /// </summary>
-        /// <param name="offsets"></param>
-        public void InitializeNeighborOffsets(List<(int, int)>? offsets = null)
+        public void UseRadiusNeighborOffsets()
         {
-            if (offsets is not null)
-            {
-                neighborOffsets = [.. offsets];
-                return;
-            }
             var list = new List<(int dx, int dy)>();
             for (int dy = -Rule.Radius; dy <= Rule.Radius; dy++)
                 for (int dx = -Rule.Radius; dx <= Rule.Radius; dx++)
                     if (!(dx == 0 && dy == 0))
                         list.Add((dx, dy));
             neighborOffsets = [.. list];
+            usingCustomOffsets = false;
+        }
+
+        public void UseCustomNeighborOffsets(List<(int, int)> offsets)
+        {
+            neighborOffsets = [.. offsets];
+            usingCustomOffsets = true;
         }
 
         /// <summary>

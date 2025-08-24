@@ -77,7 +77,7 @@ namespace GameOfLife
             autoWidth_btn = new Button();
             toolTip1 = new ToolTip(components);
             customRadius_btn = new Button();
-            customRule_groupBox = new GroupBox();
+            cellPicker_groupBox = new GroupBox();
             checkBox20 = new CheckBox();
             checkBox9 = new CheckBox();
             checkBox21 = new CheckBox();
@@ -102,7 +102,8 @@ namespace GameOfLife
             checkBox4 = new CheckBox();
             checkBox14 = new CheckBox();
             checkBox5 = new CheckBox();
-            groupBox1 = new GroupBox();
+            ruleExtras_groupBox = new GroupBox();
+            applyCellPicker_btn = new Button();
             ((System.ComponentModel.ISupportInitialize)speed_trackbar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)noise_trackbar).BeginInit();
             controls_groupBox.SuspendLayout();
@@ -117,8 +118,8 @@ namespace GameOfLife
             ((System.ComponentModel.ISupportInitialize)boardWidth_numericUpDown).BeginInit();
             ((System.ComponentModel.ISupportInitialize)boardHeight_numericUpDown).BeginInit();
             resizing_groupBox.SuspendLayout();
-            customRule_groupBox.SuspendLayout();
-            groupBox1.SuspendLayout();
+            cellPicker_groupBox.SuspendLayout();
+            ruleExtras_groupBox.SuspendLayout();
             SuspendLayout();
             // 
             // startstop_btn
@@ -638,39 +639,39 @@ namespace GameOfLife
             customRadius_btn.UseVisualStyleBackColor = true;
             customRadius_btn.Click += customRadius_btn_Click;
             // 
-            // customRule_groupBox
+            // cellPicker_groupBox
             // 
-            customRule_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            customRule_groupBox.Controls.Add(checkBox20);
-            customRule_groupBox.Controls.Add(checkBox9);
-            customRule_groupBox.Controls.Add(checkBox21);
-            customRule_groupBox.Controls.Add(checkBox10);
-            customRule_groupBox.Controls.Add(checkBox22);
-            customRule_groupBox.Controls.Add(checkBox1);
-            customRule_groupBox.Controls.Add(checkBox23);
-            customRule_groupBox.Controls.Add(checkBox7);
-            customRule_groupBox.Controls.Add(checkBox24);
-            customRule_groupBox.Controls.Add(checkBox2);
-            customRule_groupBox.Controls.Add(checkBox12);
-            customRule_groupBox.Controls.Add(checkBox16);
-            customRule_groupBox.Controls.Add(checkBox17);
-            customRule_groupBox.Controls.Add(checkBox6);
-            customRule_groupBox.Controls.Add(checkBox18);
-            customRule_groupBox.Controls.Add(checkBox15);
-            customRule_groupBox.Controls.Add(checkBox19);
-            customRule_groupBox.Controls.Add(checkBox3);
-            customRule_groupBox.Controls.Add(checkBox13);
-            customRule_groupBox.Controls.Add(checkBox8);
-            customRule_groupBox.Controls.Add(checkBox11);
-            customRule_groupBox.Controls.Add(checkBox4);
-            customRule_groupBox.Controls.Add(checkBox14);
-            customRule_groupBox.Controls.Add(checkBox5);
-            customRule_groupBox.Location = new Point(104, 11);
-            customRule_groupBox.Name = "customRule_groupBox";
-            customRule_groupBox.Size = new Size(124, 124);
-            customRule_groupBox.TabIndex = 35;
-            customRule_groupBox.TabStop = false;
-            customRule_groupBox.Text = "Neighbourhood";
+            cellPicker_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            cellPicker_groupBox.Controls.Add(checkBox20);
+            cellPicker_groupBox.Controls.Add(checkBox9);
+            cellPicker_groupBox.Controls.Add(checkBox21);
+            cellPicker_groupBox.Controls.Add(checkBox10);
+            cellPicker_groupBox.Controls.Add(checkBox22);
+            cellPicker_groupBox.Controls.Add(checkBox1);
+            cellPicker_groupBox.Controls.Add(checkBox23);
+            cellPicker_groupBox.Controls.Add(checkBox7);
+            cellPicker_groupBox.Controls.Add(checkBox24);
+            cellPicker_groupBox.Controls.Add(checkBox2);
+            cellPicker_groupBox.Controls.Add(checkBox12);
+            cellPicker_groupBox.Controls.Add(checkBox16);
+            cellPicker_groupBox.Controls.Add(checkBox17);
+            cellPicker_groupBox.Controls.Add(checkBox6);
+            cellPicker_groupBox.Controls.Add(checkBox18);
+            cellPicker_groupBox.Controls.Add(checkBox15);
+            cellPicker_groupBox.Controls.Add(checkBox19);
+            cellPicker_groupBox.Controls.Add(checkBox3);
+            cellPicker_groupBox.Controls.Add(checkBox13);
+            cellPicker_groupBox.Controls.Add(checkBox8);
+            cellPicker_groupBox.Controls.Add(checkBox11);
+            cellPicker_groupBox.Controls.Add(checkBox4);
+            cellPicker_groupBox.Controls.Add(checkBox14);
+            cellPicker_groupBox.Controls.Add(checkBox5);
+            cellPicker_groupBox.Location = new Point(104, 11);
+            cellPicker_groupBox.Name = "cellPicker_groupBox";
+            cellPicker_groupBox.Size = new Size(124, 124);
+            cellPicker_groupBox.TabIndex = 35;
+            cellPicker_groupBox.TabStop = false;
+            cellPicker_groupBox.Text = "Neighbourhood";
             // 
             // checkBox20
             // 
@@ -741,6 +742,8 @@ namespace GameOfLife
             // 
             checkBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             checkBox1.AutoSize = true;
+            checkBox1.Checked = true;
+            checkBox1.CheckState = CheckState.Checked;
             checkBox1.Enabled = false;
             checkBox1.Location = new Point(34, 42);
             checkBox1.Name = "checkBox1";
@@ -767,6 +770,8 @@ namespace GameOfLife
             // 
             checkBox7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             checkBox7.AutoSize = true;
+            checkBox7.Checked = true;
+            checkBox7.CheckState = CheckState.Checked;
             checkBox7.Enabled = false;
             checkBox7.Location = new Point(55, 82);
             checkBox7.Name = "checkBox7";
@@ -793,6 +798,8 @@ namespace GameOfLife
             // 
             checkBox2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             checkBox2.AutoSize = true;
+            checkBox2.Checked = true;
+            checkBox2.CheckState = CheckState.Checked;
             checkBox2.Enabled = false;
             checkBox2.Location = new Point(55, 42);
             checkBox2.Name = "checkBox2";
@@ -845,6 +852,8 @@ namespace GameOfLife
             // 
             checkBox6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             checkBox6.AutoSize = true;
+            checkBox6.Checked = true;
+            checkBox6.CheckState = CheckState.Checked;
             checkBox6.Enabled = false;
             checkBox6.Location = new Point(34, 82);
             checkBox6.Name = "checkBox6";
@@ -897,6 +906,8 @@ namespace GameOfLife
             // 
             checkBox3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             checkBox3.AutoSize = true;
+            checkBox3.Checked = true;
+            checkBox3.CheckState = CheckState.Checked;
             checkBox3.Enabled = false;
             checkBox3.Location = new Point(76, 42);
             checkBox3.Name = "checkBox3";
@@ -923,6 +934,8 @@ namespace GameOfLife
             // 
             checkBox8.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             checkBox8.AutoSize = true;
+            checkBox8.Checked = true;
+            checkBox8.CheckState = CheckState.Checked;
             checkBox8.Enabled = false;
             checkBox8.Location = new Point(76, 82);
             checkBox8.Name = "checkBox8";
@@ -949,6 +962,8 @@ namespace GameOfLife
             // 
             checkBox4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             checkBox4.AutoSize = true;
+            checkBox4.Checked = true;
+            checkBox4.CheckState = CheckState.Checked;
             checkBox4.Enabled = false;
             checkBox4.Location = new Point(34, 62);
             checkBox4.Name = "checkBox4";
@@ -975,6 +990,8 @@ namespace GameOfLife
             // 
             checkBox5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             checkBox5.AutoSize = true;
+            checkBox5.Checked = true;
+            checkBox5.CheckState = CheckState.Checked;
             checkBox5.Enabled = false;
             checkBox5.Location = new Point(76, 62);
             checkBox5.Name = "checkBox5";
@@ -984,23 +1001,34 @@ namespace GameOfLife
             checkBox5.UseVisualStyleBackColor = true;
             checkBox5.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
-            // groupBox1
+            // ruleExtras_groupBox
             // 
-            groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            groupBox1.BackColor = SystemColors.ControlLight;
-            groupBox1.Controls.Add(customRule_groupBox);
-            groupBox1.Controls.Add(customRadius_btn);
-            groupBox1.Location = new Point(921, 471);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(233, 140);
-            groupBox1.TabIndex = 36;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "Experimental";
+            ruleExtras_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            ruleExtras_groupBox.BackColor = SystemColors.ControlLight;
+            ruleExtras_groupBox.Controls.Add(applyCellPicker_btn);
+            ruleExtras_groupBox.Controls.Add(cellPicker_groupBox);
+            ruleExtras_groupBox.Controls.Add(customRadius_btn);
+            ruleExtras_groupBox.Location = new Point(921, 471);
+            ruleExtras_groupBox.Name = "ruleExtras_groupBox";
+            ruleExtras_groupBox.Size = new Size(233, 140);
+            ruleExtras_groupBox.TabIndex = 36;
+            ruleExtras_groupBox.TabStop = false;
+            ruleExtras_groupBox.Text = "Experimental";
+            // 
+            // applyCellPicker_btn
+            // 
+            applyCellPicker_btn.Enabled = false;
+            applyCellPicker_btn.Location = new Point(6, 108);
+            applyCellPicker_btn.Name = "applyCellPicker_btn";
+            applyCellPicker_btn.Size = new Size(91, 23);
+            applyCellPicker_btn.TabIndex = 53;
+            applyCellPicker_btn.Text = "Apply";
+            applyCellPicker_btn.UseVisualStyleBackColor = true;
             // 
             // GameOfLifeForm
             // 
             ClientSize = new Size(1166, 923);
-            Controls.Add(groupBox1);
+            Controls.Add(ruleExtras_groupBox);
             Controls.Add(resizing_groupBox);
             Controls.Add(saveLoad_groupBox);
             Controls.Add(rule_groupBox);
@@ -1028,9 +1056,9 @@ namespace GameOfLife
             ((System.ComponentModel.ISupportInitialize)boardHeight_numericUpDown).EndInit();
             resizing_groupBox.ResumeLayout(false);
             resizing_groupBox.PerformLayout();
-            customRule_groupBox.ResumeLayout(false);
-            customRule_groupBox.PerformLayout();
-            groupBox1.ResumeLayout(false);
+            cellPicker_groupBox.ResumeLayout(false);
+            cellPicker_groupBox.PerformLayout();
+            ruleExtras_groupBox.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -1086,7 +1114,7 @@ namespace GameOfLife
         private CheckBox checkBox6;
         private CheckBox checkBox7;
         private CheckBox checkBox8;
-        private GroupBox customRule_groupBox;
+        private GroupBox cellPicker_groupBox;
         private CheckBox checkBox20;
         private CheckBox checkBox21;
         private CheckBox checkBox22;
@@ -1104,6 +1132,7 @@ namespace GameOfLife
         private CheckBox checkBox10;
         private CheckBox checkBox9;
         private Button customRadius_btn;
-        private GroupBox groupBox1;
+        private GroupBox ruleExtras_groupBox;
+        private Button applyCellPicker_btn;
     }
 }

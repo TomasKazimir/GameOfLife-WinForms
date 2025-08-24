@@ -24,6 +24,7 @@ namespace GameOfLife
 
             gameBoard = new GameBoard((100, 100));
             gameBoard.SetRule(1, (3, 3), (2, 3)); // Default GoL rule
+            gameBoard.UseRadiusNeighborOffsets();
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
         }
 
@@ -319,7 +320,7 @@ namespace GameOfLife
                 ((int)survivalMin_numericUpDown.Value, (int)survivalMax_numericUpDown.Value)
             );
             if (!customRadius_btn_Toggled)
-                gameBoard.InitializeNeighborOffsets();
+                gameBoard.UseRadiusNeighborOffsets();
             UpdateInfoGroup();
         }
         #endregion
@@ -483,7 +484,7 @@ namespace GameOfLife
                 {
                     if (!customRadius_btn_Toggled)
                         customRadius_btn.PerformClick();
-                    foreach (CheckBox checkbox in customRule_groupBox.Controls)
+                    foreach (CheckBox checkbox in cellPicker_groupBox.Controls)
                         {
                         var parts = checkbox.Tag!.ToString()!.Split(',').Select(int.Parse).ToArray();
                         checkbox.Checked = loadedGame.NeighborOffsets.Contains((parts[0], parts[1]));
@@ -506,7 +507,7 @@ namespace GameOfLife
         private void CustomRuleCheckboxes_CheckedChanged(object sender, EventArgs e)
         {
             List<(int, int)> offsets = [];
-            foreach (CheckBox checkbox in customRule_groupBox.Controls)
+            foreach (CheckBox checkbox in cellPicker_groupBox.Controls)
             {
                 if (checkbox.Checked)
                 {
@@ -514,7 +515,7 @@ namespace GameOfLife
                     offsets.Add((parts[0], parts[1]));
                 }
             }
-            gameBoard.InitializeNeighborOffsets(offsets);
+            gameBoard.UseCustomNeighborOffsets(offsets);
             RenderBoard();
         }
 
@@ -542,7 +543,7 @@ namespace GameOfLife
 
         private void EnableCustomRuleCheckboxes(bool enable)
         {
-            foreach (CheckBox checkbox in customRule_groupBox.Controls)
+            foreach (CheckBox checkbox in cellPicker_groupBox.Controls)
             {
                 checkbox.Enabled = enable;
             }

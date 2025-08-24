@@ -127,7 +127,7 @@ namespace GameOfLife
                         if (coords.Length != 2) throw new Exception("Invalid file format - Offset coordinates");
                         offsets.Add((coords[0], coords[1]));
                     }
-                    loadedGameBoard.InitializeNeighborOffsets(offsets);
+                    loadedGameBoard.UseCustomNeighborOffsets(offsets);
                     loadedGameBoard.usingCustomOffsets = true;
                 }
                 return loadedGameBoard;
