@@ -485,7 +485,7 @@ namespace GameOfLife
                     if (!customRadius_btn_Toggled)
                         customRadius_btn.PerformClick();
                     foreach (CheckBox checkbox in cellPicker_groupBox.Controls)
-                        {
+                    {
                         var parts = checkbox.Tag!.ToString()!.Split(',').Select(int.Parse).ToArray();
                         checkbox.Checked = loadedGame.NeighborOffsets.Contains((parts[0], parts[1]));
                     }
@@ -504,7 +504,35 @@ namespace GameOfLife
         }
         #endregion
 
-        private void CustomRuleCheckboxes_CheckedChanged(object sender, EventArgs e)
+
+        private bool customRadius_btn_Toggled = false;
+        private void customRadius_btn_Click(object sender, EventArgs e)
+        {
+            if (!customRadius_btn_Toggled)
+            {
+                customRadius_btn_Toggled = true;
+                customRadius_btn.Text = "Custom Radius: ON";
+
+                EnableCustomRuleCheckboxes();
+                gameBoard.UseCustomNeighborOffsets(GetOffsetsFromPicker());
+
+                radius_numericUpDown.Enabled = false;
+                applyCellPicker_btn.Enabled = true;
+            }
+            else
+            {
+                customRadius_btn_Toggled = false;
+                customRadius_btn.Text = "Custom Radius: OFF";
+
+                EnableCustomRuleCheckboxes(false);
+                gameBoard.UseRadiusNeighborOffsets();
+
+                radius_numericUpDown.Enabled = true;
+                applyCellPicker_btn.Enabled = false;
+            }
+        }
+
+        private List<(int, int)> GetOffsetsFromPicker()
         {
             List<(int, int)> offsets = [];
             foreach (CheckBox checkbox in cellPicker_groupBox.Controls)
@@ -515,38 +543,20 @@ namespace GameOfLife
                     offsets.Add((parts[0], parts[1]));
                 }
             }
-            gameBoard.UseCustomNeighborOffsets(offsets);
-            RenderBoard();
+            return offsets;
         }
 
-        private bool customRadius_btn_Toggled = false;
-        private void customRadius_btn_Click(object sender, EventArgs e)
-        {
-            if (!customRadius_btn_Toggled)
-            {
-                customRadius_btn_Toggled = true;
-                gameBoard.usingCustomOffsets = true;
-                customRadius_btn.Text = "Custom Radius: ON";
-                EnableCustomRuleCheckboxes(true);
-                CustomRuleCheckboxes_CheckedChanged(null, null);
-                radius_numericUpDown.Enabled = false;
-            }
-            else
-            {
-                customRadius_btn_Toggled = false;
-                gameBoard.usingCustomOffsets = false;
-                customRadius_btn.Text = "Custom Radius: OFF";
-                EnableCustomRuleCheckboxes(false);
-                radius_numericUpDown.Enabled = true;
-            }
-        }
-
-        private void EnableCustomRuleCheckboxes(bool enable)
+        private void EnableCustomRuleCheckboxes(bool enable = true)
         {
             foreach (CheckBox checkbox in cellPicker_groupBox.Controls)
             {
                 checkbox.Enabled = enable;
             }
+        }
+
+        private void applyCellPicker_btn_Click(object sender, EventArgs e)
+        {
+            gameBoard.UseCustomNeighborOffsets(GetOffsetsFromPicker());
         }
     }
 }

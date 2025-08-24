@@ -684,7 +684,6 @@ namespace GameOfLife
             checkBox20.TabIndex = 51;
             checkBox20.Tag = "2,2";
             checkBox20.UseVisualStyleBackColor = true;
-            checkBox20.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox9
             // 
@@ -697,7 +696,6 @@ namespace GameOfLife
             checkBox9.TabIndex = 35;
             checkBox9.Tag = "-1,-2";
             checkBox9.UseVisualStyleBackColor = true;
-            checkBox9.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox21
             // 
@@ -710,7 +708,6 @@ namespace GameOfLife
             checkBox21.TabIndex = 49;
             checkBox21.Tag = "1,2";
             checkBox21.UseVisualStyleBackColor = true;
-            checkBox21.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox10
             // 
@@ -723,7 +720,6 @@ namespace GameOfLife
             checkBox10.TabIndex = 36;
             checkBox10.Tag = "0,-2";
             checkBox10.UseVisualStyleBackColor = true;
-            checkBox10.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox22
             // 
@@ -736,7 +732,6 @@ namespace GameOfLife
             checkBox22.TabIndex = 50;
             checkBox22.Tag = "-2,2";
             checkBox22.UseVisualStyleBackColor = true;
-            checkBox22.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox1
             // 
@@ -751,7 +746,6 @@ namespace GameOfLife
             checkBox1.TabIndex = 27;
             checkBox1.Tag = "-1,-1";
             checkBox1.UseVisualStyleBackColor = true;
-            checkBox1.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox23
             // 
@@ -764,7 +758,6 @@ namespace GameOfLife
             checkBox23.TabIndex = 47;
             checkBox23.Tag = "-1,2";
             checkBox23.UseVisualStyleBackColor = true;
-            checkBox23.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox7
             // 
@@ -779,7 +772,6 @@ namespace GameOfLife
             checkBox7.TabIndex = 33;
             checkBox7.Tag = "0,1";
             checkBox7.UseVisualStyleBackColor = true;
-            checkBox7.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox24
             // 
@@ -792,7 +784,6 @@ namespace GameOfLife
             checkBox24.TabIndex = 48;
             checkBox24.Tag = "0,2";
             checkBox24.UseVisualStyleBackColor = true;
-            checkBox24.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox2
             // 
@@ -807,7 +798,6 @@ namespace GameOfLife
             checkBox2.TabIndex = 28;
             checkBox2.Tag = "0,-1";
             checkBox2.UseVisualStyleBackColor = true;
-            checkBox2.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox12
             // 
@@ -820,7 +810,6 @@ namespace GameOfLife
             checkBox12.TabIndex = 46;
             checkBox12.Tag = "2,-2";
             checkBox12.UseVisualStyleBackColor = true;
-            checkBox12.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox16
             // 
@@ -833,7 +822,6 @@ namespace GameOfLife
             checkBox16.TabIndex = 40;
             checkBox16.Tag = "-2,0";
             checkBox16.UseVisualStyleBackColor = true;
-            checkBox16.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox17
             // 
@@ -846,7 +834,6 @@ namespace GameOfLife
             checkBox17.TabIndex = 44;
             checkBox17.Tag = "2,0";
             checkBox17.UseVisualStyleBackColor = true;
-            checkBox17.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox6
             // 
@@ -861,7 +848,6 @@ namespace GameOfLife
             checkBox6.TabIndex = 32;
             checkBox6.Tag = "-1,1";
             checkBox6.UseVisualStyleBackColor = true;
-            checkBox6.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox18
             // 
@@ -874,7 +860,6 @@ namespace GameOfLife
             checkBox18.TabIndex = 45;
             checkBox18.Tag = "2,1";
             checkBox18.UseVisualStyleBackColor = true;
-            checkBox18.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox15
             // 
@@ -887,7 +872,6 @@ namespace GameOfLife
             checkBox15.TabIndex = 41;
             checkBox15.Tag = "-2,1";
             checkBox15.UseVisualStyleBackColor = true;
-            checkBox15.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox19
             // 
@@ -900,7 +884,6 @@ namespace GameOfLife
             checkBox19.TabIndex = 43;
             checkBox19.Tag = "2,-1";
             checkBox19.UseVisualStyleBackColor = true;
-            checkBox19.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox3
             // 
@@ -915,7 +898,6 @@ namespace GameOfLife
             checkBox3.TabIndex = 29;
             checkBox3.Tag = "1,-1";
             checkBox3.UseVisualStyleBackColor = true;
-            checkBox3.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox13
             // 
@@ -928,7 +910,6 @@ namespace GameOfLife
             checkBox13.TabIndex = 42;
             checkBox13.Tag = "-2,-2";
             checkBox13.UseVisualStyleBackColor = true;
-            checkBox13.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox8
             // 
@@ -943,7 +924,6 @@ namespace GameOfLife
             checkBox8.TabIndex = 34;
             checkBox8.Tag = "1,1";
             checkBox8.UseVisualStyleBackColor = true;
-            checkBox8.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox11
             // 
@@ -956,7 +936,6 @@ namespace GameOfLife
             checkBox11.TabIndex = 37;
             checkBox11.Tag = "1,-2";
             checkBox11.UseVisualStyleBackColor = true;
-            checkBox11.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox4
             // 
@@ -971,7 +950,6 @@ namespace GameOfLife
             checkBox4.TabIndex = 30;
             checkBox4.Tag = "-1,0";
             checkBox4.UseVisualStyleBackColor = true;
-            checkBox4.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox14
             // 
@@ -984,7 +962,6 @@ namespace GameOfLife
             checkBox14.TabIndex = 39;
             checkBox14.Tag = "-2,-1";
             checkBox14.UseVisualStyleBackColor = true;
-            checkBox14.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // checkBox5
             // 
@@ -999,7 +976,6 @@ namespace GameOfLife
             checkBox5.TabIndex = 31;
             checkBox5.Tag = "1,0";
             checkBox5.UseVisualStyleBackColor = true;
-            checkBox5.CheckedChanged += CustomRuleCheckboxes_CheckedChanged;
             // 
             // ruleExtras_groupBox
             // 
@@ -1024,6 +1000,7 @@ namespace GameOfLife
             applyCellPicker_btn.TabIndex = 53;
             applyCellPicker_btn.Text = "Apply";
             applyCellPicker_btn.UseVisualStyleBackColor = true;
+            applyCellPicker_btn.Click += applyCellPicker_btn_Click;
             // 
             // GameOfLifeForm
             // 
