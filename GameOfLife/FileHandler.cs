@@ -128,7 +128,10 @@ namespace GameOfLife
                         offsets.Add((coords[0], coords[1]));
                     }
                     loadedGameBoard.UseCustomNeighborOffsets(offsets);
-                    loadedGameBoard.usingCustomOffsets = true;
+                }
+                else
+                {
+                    loadedGameBoard.UseRadiusNeighborOffsets();
                 }
                 return loadedGameBoard;
             }

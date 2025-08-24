@@ -443,7 +443,7 @@ namespace GameOfLife
         /// </summary>
         private void UpdateInfoGroup()
         {
-            rule_lbl.Text = $"Rule: R{gameBoard.Rule.Radius} B({gameBoard.Rule.Birth.min}, {gameBoard.Rule.Birth.max}) S({gameBoard.Rule.Survival.min}, {gameBoard.Rule.Survival.max})";
+            rule_lbl.Text = $"Rule: R{(gameBoard.usingCustomOffsets ? "x" : gameBoard.Rule.Radius)} B({gameBoard.Rule.Birth.min}, {gameBoard.Rule.Birth.max}) S({gameBoard.Rule.Survival.min}, {gameBoard.Rule.Survival.max})";
             gen_lbl.Text = $"Generation: {gameBoard.Generation}";
             cellCount_lbl.Text = $"Alive/Total: {gameBoard.GetAliveCellCount()}/{gameBoard.Size.Width * gameBoard.Size.Height}";
         }
@@ -482,13 +482,18 @@ namespace GameOfLife
 
                 if (loadedGame.usingCustomOffsets)
                 {
-                    if (!customRadius_btn_Toggled)
-                        customRadius_btn.PerformClick();
-                    foreach (CheckBox checkbox in cellPicker_groupBox.Controls)
+                    // Update the cell picker checkboxes to reflect loaded custom offsets
+                    foreach (CheckBox checkbox in Picker_groupBox.Controls)
                     {
                         var parts = checkbox.Tag!.ToString()!.Split(',').Select(int.Parse).ToArray();
                         checkbox.Checked = loadedGame.NeighborOffsets.Contains((parts[0], parts[1]));
                     }
+                    if (!customRadius_btn_Toggled)
+                        customRadius_btn.PerformClick(); // enable custom radius mode if not already
+                }
+                else if (customRadius_btn_Toggled)
+                {
+                    customRadius_btn.PerformClick(); // disable custom radius mode if enabled
                 }
 
                 loadedGame.Wrapping = gameBoard.Wrapping;
@@ -518,6 +523,7 @@ namespace GameOfLife
 
                 radius_numericUpDown.Enabled = false;
                 applyCellPicker_btn.Enabled = true;
+                clearPicker_btn.Enabled = true;
             }
             else
             {
@@ -529,13 +535,14 @@ namespace GameOfLife
 
                 radius_numericUpDown.Enabled = true;
                 applyCellPicker_btn.Enabled = false;
+                clearPicker_btn.Enabled = false;
             }
         }
 
         private List<(int, int)> GetOffsetsFromPicker()
         {
             List<(int, int)> offsets = [];
-            foreach (CheckBox checkbox in cellPicker_groupBox.Controls)
+            foreach (CheckBox checkbox in Picker_groupBox.Controls)
             {
                 if (checkbox.Checked)
                 {
@@ -548,15 +555,27 @@ namespace GameOfLife
 
         private void EnableCustomRuleCheckboxes(bool enable = true)
         {
-            foreach (CheckBox checkbox in cellPicker_groupBox.Controls)
+            foreach (CheckBox checkbox in Picker_groupBox.Controls)
             {
                 checkbox.Enabled = enable;
             }
         }
 
-        private void applyCellPicker_btn_Click(object sender, EventArgs e)
+        private async void applyCellPicker_btn_Click(object sender, EventArgs e)
         {
             gameBoard.UseCustomNeighborOffsets(GetOffsetsFromPicker());
+            var color = Picker_groupBox.BackColor;
+            Picker_groupBox.BackColor = Color.LightGreen;
+            await Task.Delay(50);
+            Picker_groupBox.BackColor = color;
+        }
+
+        private void clearPicker_btn_Click(object sender, EventArgs e)
+        {
+            foreach (CheckBox checkbox in Picker_groupBox.Controls)
+            {
+                checkbox.Checked = false;
+            }
         }
     }
 }
