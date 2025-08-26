@@ -49,6 +49,9 @@ namespace GameOfLife
 
         public bool usingCustomOffsets = false;
 
+        // Precompute neighbor offsets once per rule
+        private List<(int dx, int dy)> neighborOffsets = [];
+
         /// <summary>
         /// Sets the state of a specific cell.
         /// Does not perform bounds checking.
@@ -71,9 +74,6 @@ namespace GameOfLife
         {
             return Board[x, y];
         }
-
-        // Precompute neighbor offsets once per rule
-        private List<(int dx, int dy)> neighborOffsets = [];
 
         public IReadOnlyList<(int dx, int dy)> NeighborOffsets => neighborOffsets;
 
