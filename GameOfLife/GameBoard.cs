@@ -93,7 +93,7 @@ namespace GameOfLife
 
         public void UseCustomNeighborOffsets(List<(int, int)> offsets)
         {
-            neighborOffsets = [.. offsets];
+            neighborOffsets = [.. offsets.Distinct().Where(o => o != (0, 0))];
             usingCustomOffsets = true;
         }
 
