@@ -206,7 +206,7 @@ namespace GameOfLife
         /// Advances the board to the next generation by applying the current rules to all cells.
         /// 
         /// Creates a new board array to store the next generation states,
-        /// aplies the rules to each cell, and then replaces the current board with the new one.
+        /// applies the rules to each cell, and then replaces the current board with the new one.
         /// </summary>
         public void NextGeneration()
         {
