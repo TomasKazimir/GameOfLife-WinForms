@@ -47,18 +47,18 @@ namespace GameOfLife
             using (Graphics g = Graphics.FromImage(buffer))
             {
                 int space = spaceCells_checkBox.Checked ? 1 : 0;
-                List<RectangleF> cellRects = [];
+                List<RectangleF> aliveCellsRectangles = [];
                 for (int y = 0; y < gameBoard.Size.Height; y++)
                     for (int x = 0; x < gameBoard.Size.Width; x++)
                         if (gameBoard.IsCellAlive(x, y))
-                            cellRects.Add(new RectangleF(x * CellWidth + space, y * CellHeight + space, CellWidth - space, CellHeight - space));
+                            aliveCellsRectangles.Add(new RectangleF(x * CellWidth + space, y * CellHeight + space, CellWidth - space, CellHeight - space));
 
-                g.Clear(Color.White);       // clear background
-                if (cellRects.Count > 0)    // draw alive cells
-                    g.FillRectangles(Brushes.Black, cellRects.ToArray());
+                g.Clear(Color.White);                // clear background
+                if (aliveCellsRectangles.Count > 0)  // draw alive cells
+                    g.FillRectangles(Brushes.Black, aliveCellsRectangles.ToArray());
 
-                if (showNeigbourCount_checkbox.Checked && cellRects.Count > 0)
-                    DrawNeighborCounts(g);  // overlay neighbor counts
+                if (showNeigbourCount_checkbox.Checked && aliveCellsRectangles.Count > 0)
+                    DrawNeighborCounts(g);           // overlay neighbor counts
             }
             board_panel.Invalidate();
         }
@@ -261,7 +261,7 @@ namespace GameOfLife
         /// Handles the CheckedChanged event of the space cells checkbox.
         /// Renders the board to reflect the change in cell spacing.
         /// </summary>
-        private void ShowNeigbourCountCheckbox_CheckedChanged(object sender, EventArgs e)
+        private void ShowNeighborCountCheckbox_CheckedChanged(object sender, EventArgs e)
         {
             RenderBoard();
         }
@@ -417,7 +417,7 @@ namespace GameOfLife
 
         /// <summary>
         /// Updates the rule group numeric up-down controls to reflect the current game board rules.
-        /// Used after loading a game from a savefile to sync UI with loaded rules.
+        /// Used after loading a game from a save file to sync UI with loaded rules.
         /// </summary>
         private void UpdateRuleGroup()
         {

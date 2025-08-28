@@ -205,7 +205,7 @@ namespace GameOfLife
         /// Advances the board to the next generation by applying the current rules to all cells.
         /// 
         /// Creates a new board array to store the next generation states,
-        /// aplies the rules to each cell, and then replaces the current board with the new one.
+        /// applies the rules to each cell, and then replaces the current board with the new one.
         /// </summary>
         public void NextGeneration()
         {
@@ -216,7 +216,7 @@ namespace GameOfLife
             {
                 for (int x = 0; x < Size.Width; x++)
                 {
-                    if (IsCellAlive(x, y)) IncementNeighbors(x, y);
+                    if (IsCellAlive(x, y)) IncrementNeighbors(x, y);
                 }
             });
             Parallel.For(0, Size.Height, y =>
@@ -235,7 +235,7 @@ namespace GameOfLife
         /// </summary>
         /// <param name="x">X coordinate on the board</param>
         /// <param name="y">Y coordinate on the board</param>
-        private void IncementNeighbors(int x, int y)
+        private void IncrementNeighbors(int x, int y)
         {
             int nx, ny;
             foreach (var (dx, dy) in neighborOffsets)

@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace GameOfLife
@@ -192,7 +192,7 @@ namespace GameOfLife
             showNeigbourCount_checkbox.Text = "Show neighbour count";
             toolTip1.SetToolTip(showNeigbourCount_checkbox, "Impacts performance, especially with big board sizes\r\nLimited to 250x250 boards or smaller");
             showNeigbourCount_checkbox.UseVisualStyleBackColor = true;
-            showNeigbourCount_checkbox.CheckedChanged += ShowNeigbourCountCheckbox_CheckedChanged;
+            showNeigbourCount_checkbox.CheckedChanged += ShowNeighborCountCheckbox_CheckedChanged;
             // 
             // speed_trackbar
             // 
