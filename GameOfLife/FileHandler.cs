@@ -113,11 +113,8 @@ namespace GameOfLife
                     throw new GameFileFormatException("File does not contain enough lines for the board grid.");
 
                 GameBoard loadedGameBoard = new(size);
-                loadedGameBoard.SetRule(
-                    ruleParts[0], // Radius
-                    (ruleParts[1], ruleParts[2]), // Birth (min, max)
-                    (ruleParts[3], ruleParts[4])  // Survival (min, max)
-                );
+                Rule rule = new(ruleParts[0], (ruleParts[1], ruleParts[2]), (ruleParts[3], ruleParts[4]));
+                loadedGameBoard.SetRule(rule);
 
                 for (int y = 0; y < size.Item2; y++)
                 {

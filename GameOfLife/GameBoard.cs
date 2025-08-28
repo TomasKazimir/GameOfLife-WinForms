@@ -1,4 +1,4 @@
-﻿namespace GameOfLife
+namespace GameOfLife
 {
     /// <summary>
     /// Represents the game board for Game of Life and similar cellular automaton with configurable rules.
@@ -165,12 +165,13 @@
         }
 
         /// <summary>
-        /// Sets a new rule for the game
-        /// See <see cref="Rule"/> for details
+        /// Sets a new rule for the game and reinitializes neighbor offsets for the new rule.
+        /// See <see cref="Rule"/> for details.
         /// </summary>
-        public void SetRule(int radius, (int min, int max) birth, (int min, int max) survival)
+        /// <param name="rule">The new rule to apply</param>
+        public void SetRule(Rule rule)
         {
-            Rule = new Rule(radius, birth, survival);
+            Rule = rule;
             InitializeNeighborOffsets();
         }
 

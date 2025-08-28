@@ -1,4 +1,4 @@
-﻿namespace GameOfLife
+namespace GameOfLife
 {
     /// <summary>
     /// Main form for the Game of Life application.
@@ -20,8 +20,10 @@
             InitializeComponent();
             EnableDoubleBuffer();  // Enable double buffering to reduce flickering
 
+            Rule defaultRule = new(1, (3, 3), (2, 3));
             gameBoard = new GameBoard((100, 100));
-            gameBoard.SetRule(1, (3, 3), (2, 3)); // Default GoL rule
+            gameBoard.SetRule(defaultRule);
+
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
         }
 
@@ -311,11 +313,12 @@
         /// </summary>
         private void ApplyRuleBtn_Click(object sender, EventArgs e)
         {
-            gameBoard.SetRule(
+            Rule rule = new(
                 (int)radius_numericUpDown.Value,
                 ((int)birthMin_numericUpDown.Value, (int)birthMax_numericUpDown.Value),
                 ((int)survivalMin_numericUpDown.Value, (int)survivalMax_numericUpDown.Value)
             );
+            gameBoard.SetRule(rule);
             UpdateInfoGroup();
         }
         #endregion
