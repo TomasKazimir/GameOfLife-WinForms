@@ -193,7 +193,7 @@ namespace GameOfLife
             // 
             // speed_trackbar
             // 
-            speed_trackbar.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            speed_trackbar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             speed_trackbar.LargeChange = 100;
             speed_trackbar.Location = new Point(6, 297);
             speed_trackbar.Maximum = 1000;
@@ -219,7 +219,7 @@ namespace GameOfLife
             // 
             // noise_trackbar
             // 
-            noise_trackbar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            noise_trackbar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             noise_trackbar.Location = new Point(6, 167);
             noise_trackbar.Maximum = 100;
             noise_trackbar.Name = "noise_trackbar";
