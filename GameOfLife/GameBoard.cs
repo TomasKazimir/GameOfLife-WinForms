@@ -45,10 +45,15 @@
         /// </summary>
         public bool Wrapping { get; set; } = false;
 
-        public bool UsingCustomOffsets = false;
+        /// <summary>
+        /// Indicates whether custom neighbor offsets are being used instead of radius-based offsets.
+        /// </summary>
+        public bool UsingCustomOffsets { get; private set; } = false;
 
-        // Precompute neighbor offsets once per rule
-        private List<(int dx, int dy)> neighborOffsets = [];
+        /// <summary>
+        /// Precomputed list of neighbor offsets based on the current rule's radius or custom offsets.
+        /// </summary>
+        public IReadOnlyList<(int dx, int dy)> NeighborOffsets { get; private set; } = [];
 
         /// <summary>
         /// Sets the state of a specific cell.
@@ -73,8 +78,6 @@
             return Board[x, y];
         }
 
-        public IReadOnlyList<(int dx, int dy)> NeighborOffsets => neighborOffsets;
-
         /// <summary>
         /// Initializes the neighbor offsets based on the current rule's radius.
         /// </summary>
@@ -85,13 +88,19 @@
                 for (int dx = -Rule.Radius; dx <= Rule.Radius; dx++)
                     if (!(dx == 0 && dy == 0))
                         list.Add((dx, dy));
-            neighborOffsets = [.. list];
+            NeighborOffsets = [.. list];
             UsingCustomOffsets = false;
         }
 
+        /// <summary>
+        /// Sets custom neighbor offsets for the board, replacing the default radius-based offsets.
+        /// Offsets should be a list of (dx, dy) tuples representing relative neighbor positions.
+        /// The cell itself (0, 0) is excluded automatically.
+        /// </summary>
+        /// <param name="offsets">List of (dx, dy) tuples for custom neighbor positions.</param>
         public void UseCustomNeighborOffsets(List<(int, int)> offsets)
         {
-            neighborOffsets = [.. offsets.Distinct().Where(o => o != (0, 0))];
+            NeighborOffsets = [.. offsets.Distinct().Where(o => o != (0, 0))];
             UsingCustomOffsets = true;
         }
 
@@ -116,7 +125,7 @@
 
             if (Wrapping)
             {
-                foreach (var (dx, dy) in neighborOffsets)
+                foreach (var (dx, dy) in NeighborOffsets)
                 {
                     int nx = (x + dx + Size.Width) % Size.Width;
                     int ny = (y + dy + Size.Height) % Size.Height;
@@ -125,7 +134,7 @@
             }
             else
             {
-                foreach (var (dx, dy) in neighborOffsets)
+                foreach (var (dx, dy) in NeighborOffsets)
                 {
                     int nx = x + dx;
                     int ny = y + dy;
@@ -237,7 +246,7 @@
         private void IncementNeighbors(int x, int y)
         {
             int nx, ny;
-            foreach (var (dx, dy) in neighborOffsets)
+            foreach (var (dx, dy) in NeighborOffsets)
             {
                 if (Wrapping)
                 {
