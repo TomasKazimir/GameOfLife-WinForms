@@ -1,7 +1,20 @@
-﻿using System.Text;
+using System.Diagnostics;
+using System.Text;
 
 namespace GameOfLife
 {
+    /// <summary>
+    /// Exception thrown when a game file format is invalid.
+    /// </summary>
+    public class GameFileFormatException : Exception
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="GameFileFormatException"/> class with a specified error message.
+        /// </summary>
+        /// <param name="message">The message that describes the error.</param>
+        public GameFileFormatException(string message) : base(message) { }
+    }
+
     internal class FileHandler
     {
         private static readonly char DeadCell = '0';
@@ -90,25 +103,33 @@ namespace GameOfLife
             {
                 string[] lines = ReadFile(filePath).Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
 
-                var sizeParts = lines[0].Split(' ').Select(int.Parse).ToArray();
-                var ruleParts = lines[1].Split(' ').Select(int.Parse).ToArray();
-                if (sizeParts.Length != 2 || ruleParts.Length != 5) throw new Exception("Invalid file format - Rule and Size");
+                if (lines.Length < 2)
+                    throw new GameFileFormatException("File does not contain enough lines for size and rule.");
+
+                var sizeParts = lines[0].Trim().Split(' ').Select(int.Parse).ToArray();
+                var ruleParts = lines[1].Trim().Split(' ').Select(int.Parse).ToArray();
+                if (sizeParts.Length != 2)
+                    throw new GameFileFormatException("First line must contain exactly two numbers (width and height).");
+                if (ruleParts.Length != 5)
+                    throw new GameFileFormatException("Second line must contain exactly five numbers (rule parameters).");
 
                 var size = (sizeParts[0], sizeParts[1]);
+                if (lines.Length < size.Item2 + 2)
+                    throw new GameFileFormatException("File does not contain enough lines for the board grid.");
+
                 GameBoard loadedGameBoard = new(size);
-                loadedGameBoard.SetRule(
-                    ruleParts[0], // Radius
-                    (ruleParts[1], ruleParts[2]), // Birth (min, max)
-                    (ruleParts[3], ruleParts[4])  // Survival (min, max
-                    );
+                Rule rule = new(ruleParts[0], (ruleParts[1], ruleParts[2]), (ruleParts[3], ruleParts[4]));
+                loadedGameBoard.SetRule(rule);
 
                 for (int y = 0; y < size.Item2; y++)
                 {
-                    if (y + 2 >= lines.Length) throw new Exception("Invalid file format - Board lines count");
                     string line = lines[y + 2];
-                    if (line.Length != size.Item1) throw new Exception("Invalid file format - Board lines length");
+                    if (line.Length != size.Item1)
+                        throw new GameFileFormatException($"Line {y + 3} does not match expected width ({size.Item1}).");
                     for (int x = 0; x < size.Item1; x++)
                     {
+                        if (line[x] != DeadCell && line[x] != AliveCell)
+                            throw new GameFileFormatException($"Invalid cell character '{line[x]}' at ({x},{y}).");
                         loadedGameBoard.SetCell(x, y, line[x] == AliveCell);
                     }
                 }
@@ -119,7 +140,7 @@ namespace GameOfLife
                     foreach (var part in offsetParts)
                     {
                         var coords = part.Split(',').Select(int.Parse).ToArray();
-                        if (coords.Length != 2) throw new Exception("Invalid file format - Offset coordinates");
+                        if (coords.Length != 2) throw new GameFileFormatException("Invalid file format - Offset coordinates");
                         offsets.Add((coords[0], coords[1]));
                     }
                     loadedGameBoard.UseCustomNeighborOffsets(offsets);
@@ -130,9 +151,14 @@ namespace GameOfLife
                 }
                 return loadedGameBoard;
             }
+            catch (GameFileFormatException ex)
+            {
+                Debug.WriteLine($"File format error: {ex.Message}");
+                return null;
+            }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error loading game: {ex.Message}");
+                Debug.WriteLine($"Error loading game: {ex.Message}");
                 return null;
             }
         }

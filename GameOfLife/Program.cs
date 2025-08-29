@@ -1,4 +1,4 @@
-﻿namespace GameOfLife
+namespace GameOfLife
 {
     internal static class Program
     {

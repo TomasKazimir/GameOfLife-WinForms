@@ -1,4 +1,4 @@
-﻿namespace GameOfLife
+namespace GameOfLife
 {
     /// <summary>
     /// Main form for the Game of Life application.
@@ -7,10 +7,25 @@
     /// </summary>
     public partial class GameOfLifeForm : Form
     {
-        GameBoard gameBoard; /// The current game board instance
-        Bitmap buffer;       /// Bitmap buffer for rendering the game board graphics
-        float CellWidth => (float)board_panel.Width / gameBoard.Size.Width;     /// Width of each cell in pixels
-        float CellHeight => (float)board_panel.Height / gameBoard.Size.Height;  /// Height of each cell in pixels
+        /// <summary>
+        /// The current game board instance.
+        /// </summary>
+        GameBoard gameBoard;
+
+        /// <summary>
+        /// Bitmap buffer for rendering the game board graphics.
+        /// </summary>
+        Bitmap buffer;
+
+        /// <summary>
+        /// Width of each cell in pixels.
+        /// </summary>
+        public float CellWidth => (float)board_panel.Width / gameBoard.Size.Width;
+
+        /// <summary>
+        /// Height of each cell in pixels.
+        /// </summary>
+        float CellHeight => (float)board_panel.Height / gameBoard.Size.Height;
 
         /// <summary>
         /// Initializes a new instance of the GameOfLifeForm class.
@@ -20,8 +35,9 @@
             InitializeComponent();
             EnableDoubleBuffer();  // Enable double buffering to reduce flickering
 
+            Rule defaultRule = new(1, (3, 3), (2, 3));
             gameBoard = new GameBoard((100, 100));
-            gameBoard.SetRule(1, (3, 3), (2, 3)); // Default GoL rule
+            gameBoard.SetRule(defaultRule);
             gameBoard.UseRadiusNeighborOffsets();
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
         }
@@ -46,18 +62,18 @@
             using (Graphics g = Graphics.FromImage(buffer))
             {
                 int space = spaceCells_checkBox.Checked ? 1 : 0;
-                List<RectangleF> cellRects = [];
+                List<RectangleF> aliveCellsRectangles = [];
                 for (int y = 0; y < gameBoard.Size.Height; y++)
                     for (int x = 0; x < gameBoard.Size.Width; x++)
                         if (gameBoard.IsCellAlive(x, y))
-                            cellRects.Add(new RectangleF(x * CellWidth + space, y * CellHeight + space, CellWidth - space, CellHeight - space));
+                            aliveCellsRectangles.Add(new RectangleF(x * CellWidth + space, y * CellHeight + space, CellWidth - space, CellHeight - space));
 
-                g.Clear(Color.White);       // clear background
-                if (cellRects.Count > 0)    // draw alive cells
-                    g.FillRectangles(Brushes.Black, cellRects.ToArray());
+                g.Clear(Color.White);                // clear background
+                if (aliveCellsRectangles.Count > 0)  // draw alive cells
+                    g.FillRectangles(Brushes.Black, aliveCellsRectangles.ToArray());
 
-                if (showNeigbourCount_checkbox.Checked && cellRects.Count > 0)
-                    DrawNeighborCounts(g);  // overlay neighbor counts
+                if (showNeighborCount_checkbox.Checked && aliveCellsRectangles.Count > 0)
+                    DrawNeighborCounts(g);           // overlay neighbor counts
             }
             board_panel.Invalidate();
         }
@@ -260,7 +276,7 @@
         /// Handles the CheckedChanged event of the space cells checkbox.
         /// Renders the board to reflect the change in cell spacing.
         /// </summary>
-        private void ShowNeigbourCountCheckbox_CheckedChanged(object sender, EventArgs e)
+        private void ShowNeighborCountCheckbox_CheckedChanged(object sender, EventArgs e)
         {
             RenderBoard();
         }
@@ -312,11 +328,12 @@
         /// </summary>
         private void ApplyRuleBtn_Click(object sender, EventArgs e)
         {
-            gameBoard.SetRule(
+            Rule rule = new(
                 (int)radius_numericUpDown.Value,
                 ((int)birthMin_numericUpDown.Value, (int)birthMax_numericUpDown.Value),
                 ((int)survivalMin_numericUpDown.Value, (int)survivalMax_numericUpDown.Value)
             );
+            gameBoard.SetRule(rule);
             if (!customOffsetsEnabled)
                 gameBoard.UseRadiusNeighborOffsets();
             UpdateInfoGroup();
@@ -357,12 +374,12 @@
         {
             if (Math.Max(gameBoard.Size.Width, gameBoard.Size.Height) > 250)
             {
-                showNeigbourCount_checkbox.Checked = false;
-                showNeigbourCount_checkbox.Enabled = false;
+                showNeighborCount_checkbox.Checked = false;
+                showNeighborCount_checkbox.Enabled = false;
             }
             else
             {
-                showNeigbourCount_checkbox.Enabled = true;
+                showNeighborCount_checkbox.Enabled = true;
             }
         }
 
@@ -417,7 +434,7 @@
 
         /// <summary>
         /// Updates the rule group numeric up-down controls to reflect the current game board rules.
-        /// Used after loading a game from a savefile to sync UI with loaded rules.
+        /// Used after loading a game from a save file to sync UI with loaded rules.
         /// </summary>
         private void UpdateRuleGroup()
         {

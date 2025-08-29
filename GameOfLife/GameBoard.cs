@@ -21,6 +21,14 @@
         /// <summary>
         /// 2D Array storing the count of alive neighbors for each cell.
         /// </summary>
+        /// <remarks>
+        /// After calling <see cref="NextGeneration()"/>, the values
+        /// in this array reflect the neighbor counts for the previous generation.
+        /// This is an issue when rendering the neighbor counts in a UI,
+        /// as they are always one generation behind the actual cell states.
+        ///
+        /// For accurate neighbor counts at any time (e.g. UI rendering), use <see cref="CountNeighbors(int, int)"/> instead.
+        /// </remarks>
         private int[,] neighborCounts = new int[size.w, size.h];
 
         /// <summary>
@@ -114,8 +122,13 @@
         /// 
         /// If <see cref="Wrapping"/> is true, the board edges wrap around,
         /// meaning cells on one edge consider cells on the opposite edge as neighbors.
-        /// Optimized using precomputed offsets and minimal branching.
         /// </summary>
+        /// <remarks>
+        /// This method is not intended to be called frequently in performance-critical paths
+        /// (the class maintains <see cref="neighborCounts"/> array to optimize generation updates).
+        /// 
+        /// Instead, it is provided for UI display, debugging, or occasional queries.
+        /// </remarks>
         /// <param name="x">X coordinate of the cell.</param>
         /// <param name="y">Y coordinate of the cell.</param>
         /// <returns>The number of alive neighbors.</returns>
@@ -188,12 +201,13 @@
         }
 
         /// <summary>
-        /// Sets a new rule for the game
-        /// See <see cref="Rule"/> for details
+        /// Sets a new rule for the game and reinitializes neighbor offsets for the new rule.
+        /// See <see cref="Rule"/> for details.
         /// </summary>
-        public void SetRule(int radius, (int min, int max) birth, (int min, int max) survival)
+        /// <param name="rule">The new rule to apply</param>
+        public void SetRule(Rule rule)
         {
-            Rule = new Rule(radius, birth, survival);
+            Rule = rule;
         }
 
         /// <summary>
@@ -224,7 +238,7 @@
             {
                 for (int x = 0; x < Size.Width; x++)
                 {
-                    if (IsCellAlive(x, y)) IncementNeighbors(x, y);
+                    if (IsCellAlive(x, y)) IncrementNeighbors(x, y);
                 }
             });
             Parallel.For(0, Size.Height, y =>
@@ -243,7 +257,7 @@
         /// </summary>
         /// <param name="x">X coordinate on the board</param>
         /// <param name="y">Y coordinate on the board</param>
-        private void IncementNeighbors(int x, int y)
+        private void IncrementNeighbors(int x, int y)
         {
             int nx, ny;
             foreach (var (dx, dy) in NeighborOffsets)
