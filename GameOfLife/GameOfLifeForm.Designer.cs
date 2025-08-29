@@ -632,10 +632,10 @@ namespace GameOfLife
             // customOffsetsMode_btn
             // 
             customOffsetsMode_btn.Location = new Point(6, 22);
-            customOffsetsMode_btn.Name = "customRadius_btn";
+            customOffsetsMode_btn.Name = "customOffsetsMode_btn";
             customOffsetsMode_btn.Size = new Size(91, 45);
             customOffsetsMode_btn.TabIndex = 52;
-            customOffsetsMode_btn.Text = "Custom Radius: OFF";
+            customOffsetsMode_btn.Text = "Custom offsets: OFF";
             toolTip1.SetToolTip(customOffsetsMode_btn, "Select which cells should be considered neighbours");
             customOffsetsMode_btn.UseVisualStyleBackColor = true;
             customOffsetsMode_btn.Click += CustomOffsetsModeBtn_Click;
@@ -668,11 +668,11 @@ namespace GameOfLife
             customOffsetsPicker_groupBox.Controls.Add(checkBox14);
             customOffsetsPicker_groupBox.Controls.Add(checkBox5);
             customOffsetsPicker_groupBox.Location = new Point(104, 11);
-            customOffsetsPicker_groupBox.Name = "Picker_groupBox";
+            customOffsetsPicker_groupBox.Name = "customOffsetsPicker_groupBox";
             customOffsetsPicker_groupBox.Size = new Size(124, 124);
             customOffsetsPicker_groupBox.TabIndex = 35;
             customOffsetsPicker_groupBox.TabStop = false;
-            customOffsetsPicker_groupBox.Text = "Neighbourhood";
+            customOffsetsPicker_groupBox.Text = "Neighbor offsets";
             // 
             // checkBox20
             // 
@@ -1002,13 +1002,13 @@ namespace GameOfLife
             clearPicker_btn.TabIndex = 54;
             clearPicker_btn.Text = "X";
             clearPicker_btn.UseVisualStyleBackColor = true;
-            clearPicker_btn.Click += ClearOffsetsPickerBtn_Click;
+            clearPicker_btn.Click += ClearCustomOffsetsPickerBtn_Click;
             // 
             // applyCustomOffsets_btn
             // 
             applyCustomOffsets_btn.Enabled = false;
             applyCustomOffsets_btn.Location = new Point(6, 108);
-            applyCustomOffsets_btn.Name = "applyCellPicker_btn";
+            applyCustomOffsets_btn.Name = "applyCustomOffsets_btn";
             applyCustomOffsets_btn.Size = new Size(63, 23);
             applyCustomOffsets_btn.TabIndex = 53;
             applyCustomOffsets_btn.Text = "Apply";

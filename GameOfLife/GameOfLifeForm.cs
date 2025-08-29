@@ -558,7 +558,7 @@
             customOffsetsPicker_groupBox.BackColor = color;
         }
 
-        private void ClearOffsetsPickerBtn_Click(object sender, EventArgs e)
+        private void ClearCustomOffsetsPickerBtn_Click(object sender, EventArgs e)
         {
             foreach (CheckBox checkbox in customOffsetsPicker_groupBox.Controls)
             {
