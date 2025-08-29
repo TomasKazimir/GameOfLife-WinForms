@@ -45,7 +45,7 @@
         /// </summary>
         public bool Wrapping { get; set; } = false;
 
-        public bool usingCustomOffsets = false;
+        public bool UsingCustomOffsets = false;
 
         // Precompute neighbor offsets once per rule
         private List<(int dx, int dy)> neighborOffsets = [];
@@ -86,13 +86,13 @@
                     if (!(dx == 0 && dy == 0))
                         list.Add((dx, dy));
             neighborOffsets = [.. list];
-            usingCustomOffsets = false;
+            UsingCustomOffsets = false;
         }
 
         public void UseCustomNeighborOffsets(List<(int, int)> offsets)
         {
             neighborOffsets = [.. offsets.Distinct().Where(o => o != (0, 0))];
-            usingCustomOffsets = true;
+            UsingCustomOffsets = true;
         }
 
         /// <summary>

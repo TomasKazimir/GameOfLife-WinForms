@@ -69,7 +69,7 @@ namespace GameOfLife
                 }
                 sb.AppendLine();
             }
-            if (gameBoard.usingCustomOffsets)
+            if (gameBoard.UsingCustomOffsets)
             {
                 var offsets = gameBoard.NeighborOffsets.Aggregate("", (acc, offset) => acc + $"{offset.dx},{offset.dy} ").Trim();
                 sb.AppendLine(offsets);

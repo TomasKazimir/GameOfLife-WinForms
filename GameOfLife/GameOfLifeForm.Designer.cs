@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
 
 namespace GameOfLife
@@ -638,7 +638,7 @@ namespace GameOfLife
             customRadius_btn.Text = "Custom Radius: OFF";
             toolTip1.SetToolTip(customRadius_btn, "Select which cells should be considered neighbours");
             customRadius_btn.UseVisualStyleBackColor = true;
-            customRadius_btn.Click += customRadius_btn_Click;
+            customRadius_btn.Click += CustomRadius_btn_Click;
             // 
             // Picker_groupBox
             // 
@@ -1002,7 +1002,7 @@ namespace GameOfLife
             clearPicker_btn.TabIndex = 54;
             clearPicker_btn.Text = "X";
             clearPicker_btn.UseVisualStyleBackColor = true;
-            clearPicker_btn.Click += clearPicker_btn_Click;
+            clearPicker_btn.Click += ClearPicker_btn_Click;
             // 
             // applyCellPicker_btn
             // 
@@ -1013,7 +1013,7 @@ namespace GameOfLife
             applyCellPicker_btn.TabIndex = 53;
             applyCellPicker_btn.Text = "Apply";
             applyCellPicker_btn.UseVisualStyleBackColor = true;
-            applyCellPicker_btn.Click += applyCellPicker_btn_Click;
+            applyCellPicker_btn.Click += ApplyCellPicker_btn_Click;
             // 
             // GameOfLifeForm
             // 

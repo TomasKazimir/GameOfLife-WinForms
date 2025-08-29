@@ -441,7 +441,7 @@
         /// </summary>
         private void UpdateInfoGroup()
         {
-            rule_lbl.Text = $"Rule: R{(gameBoard.usingCustomOffsets ? "x" : gameBoard.Rule.Radius)} B({gameBoard.Rule.Birth.min}, {gameBoard.Rule.Birth.max}) S({gameBoard.Rule.Survival.min}, {gameBoard.Rule.Survival.max})";
+            rule_lbl.Text = $"Rule: R{(gameBoard.UsingCustomOffsets ? "x" : gameBoard.Rule.Radius)} B({gameBoard.Rule.Birth.min}, {gameBoard.Rule.Birth.max}) S({gameBoard.Rule.Survival.min}, {gameBoard.Rule.Survival.max})";
             gen_lbl.Text = $"Generation: {gameBoard.Generation}";
             cellCount_lbl.Text = $"Alive/Total: {gameBoard.GetAliveCellCount()}/{gameBoard.Size.Width * gameBoard.Size.Height}";
         }
@@ -478,7 +478,7 @@
                     return;
                 }
 
-                if (loadedGame.usingCustomOffsets)
+                if (loadedGame.UsingCustomOffsets)
                 {
                     // Update the cell picker checkboxes to reflect loaded custom offsets
                     foreach (CheckBox checkbox in Picker_groupBox.Controls)
@@ -509,7 +509,7 @@
 
 
         private bool customRadius_btn_Toggled = false;
-        private void customRadius_btn_Click(object sender, EventArgs e)
+        private void CustomRadius_btn_Click(object sender, EventArgs e)
         {
             if (!customRadius_btn_Toggled)
             {
@@ -559,7 +559,7 @@
             }
         }
 
-        private async void applyCellPicker_btn_Click(object sender, EventArgs e)
+        private async void ApplyCellPicker_btn_Click(object sender, EventArgs e)
         {
             gameBoard.UseCustomNeighborOffsets(GetOffsetsFromPicker());
             var color = Picker_groupBox.BackColor;
@@ -568,7 +568,7 @@
             Picker_groupBox.BackColor = color;
         }
 
-        private void clearPicker_btn_Click(object sender, EventArgs e)
+        private void ClearPicker_btn_Click(object sender, EventArgs e)
         {
             foreach (CheckBox checkbox in Picker_groupBox.Controls)
             {
