@@ -76,8 +76,8 @@ namespace GameOfLife
             autoHeight_btn = new Button();
             autoWidth_btn = new Button();
             toolTip1 = new ToolTip(components);
-            customRadius_btn = new Button();
-            Picker_groupBox = new GroupBox();
+            customOffsetsMode_btn = new Button();
+            customOffsetsPicker_groupBox = new GroupBox();
             checkBox20 = new CheckBox();
             checkBox9 = new CheckBox();
             checkBox21 = new CheckBox();
@@ -104,7 +104,7 @@ namespace GameOfLife
             checkBox5 = new CheckBox();
             ruleExtras_groupBox = new GroupBox();
             clearPicker_btn = new Button();
-            applyCellPicker_btn = new Button();
+            applyCustomOffsets_btn = new Button();
             ((System.ComponentModel.ISupportInitialize)speed_trackbar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)noise_trackbar).BeginInit();
             controls_groupBox.SuspendLayout();
@@ -119,7 +119,7 @@ namespace GameOfLife
             ((System.ComponentModel.ISupportInitialize)boardWidth_numericUpDown).BeginInit();
             ((System.ComponentModel.ISupportInitialize)boardHeight_numericUpDown).BeginInit();
             resizing_groupBox.SuspendLayout();
-            Picker_groupBox.SuspendLayout();
+            customOffsetsPicker_groupBox.SuspendLayout();
             ruleExtras_groupBox.SuspendLayout();
             SuspendLayout();
             // 
@@ -629,50 +629,50 @@ namespace GameOfLife
             toolTip1.ToolTipIcon = ToolTipIcon.Warning;
             toolTip1.UseFading = false;
             // 
-            // customRadius_btn
+            // customOffsetsMode_btn
             // 
-            customRadius_btn.Location = new Point(6, 22);
-            customRadius_btn.Name = "customRadius_btn";
-            customRadius_btn.Size = new Size(91, 45);
-            customRadius_btn.TabIndex = 52;
-            customRadius_btn.Text = "Custom Radius: OFF";
-            toolTip1.SetToolTip(customRadius_btn, "Select which cells should be considered neighbours");
-            customRadius_btn.UseVisualStyleBackColor = true;
-            customRadius_btn.Click += CustomRadius_btn_Click;
+            customOffsetsMode_btn.Location = new Point(6, 22);
+            customOffsetsMode_btn.Name = "customRadius_btn";
+            customOffsetsMode_btn.Size = new Size(91, 45);
+            customOffsetsMode_btn.TabIndex = 52;
+            customOffsetsMode_btn.Text = "Custom Radius: OFF";
+            toolTip1.SetToolTip(customOffsetsMode_btn, "Select which cells should be considered neighbours");
+            customOffsetsMode_btn.UseVisualStyleBackColor = true;
+            customOffsetsMode_btn.Click += CustomOffsetsModeBtn_Click;
             // 
-            // Picker_groupBox
+            // customOffsetsPicker_groupBox
             // 
-            Picker_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            Picker_groupBox.Controls.Add(checkBox20);
-            Picker_groupBox.Controls.Add(checkBox9);
-            Picker_groupBox.Controls.Add(checkBox21);
-            Picker_groupBox.Controls.Add(checkBox10);
-            Picker_groupBox.Controls.Add(checkBox22);
-            Picker_groupBox.Controls.Add(checkBox1);
-            Picker_groupBox.Controls.Add(checkBox23);
-            Picker_groupBox.Controls.Add(checkBox7);
-            Picker_groupBox.Controls.Add(checkBox24);
-            Picker_groupBox.Controls.Add(checkBox2);
-            Picker_groupBox.Controls.Add(checkBox12);
-            Picker_groupBox.Controls.Add(checkBox16);
-            Picker_groupBox.Controls.Add(checkBox17);
-            Picker_groupBox.Controls.Add(checkBox6);
-            Picker_groupBox.Controls.Add(checkBox18);
-            Picker_groupBox.Controls.Add(checkBox15);
-            Picker_groupBox.Controls.Add(checkBox19);
-            Picker_groupBox.Controls.Add(checkBox3);
-            Picker_groupBox.Controls.Add(checkBox13);
-            Picker_groupBox.Controls.Add(checkBox8);
-            Picker_groupBox.Controls.Add(checkBox11);
-            Picker_groupBox.Controls.Add(checkBox4);
-            Picker_groupBox.Controls.Add(checkBox14);
-            Picker_groupBox.Controls.Add(checkBox5);
-            Picker_groupBox.Location = new Point(104, 11);
-            Picker_groupBox.Name = "Picker_groupBox";
-            Picker_groupBox.Size = new Size(124, 124);
-            Picker_groupBox.TabIndex = 35;
-            Picker_groupBox.TabStop = false;
-            Picker_groupBox.Text = "Neighbourhood";
+            customOffsetsPicker_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            customOffsetsPicker_groupBox.Controls.Add(checkBox20);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox9);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox21);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox10);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox22);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox1);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox23);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox7);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox24);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox2);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox12);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox16);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox17);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox6);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox18);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox15);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox19);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox3);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox13);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox8);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox11);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox4);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox14);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox5);
+            customOffsetsPicker_groupBox.Location = new Point(104, 11);
+            customOffsetsPicker_groupBox.Name = "Picker_groupBox";
+            customOffsetsPicker_groupBox.Size = new Size(124, 124);
+            customOffsetsPicker_groupBox.TabIndex = 35;
+            customOffsetsPicker_groupBox.TabStop = false;
+            customOffsetsPicker_groupBox.Text = "Neighbourhood";
             // 
             // checkBox20
             // 
@@ -983,9 +983,9 @@ namespace GameOfLife
             ruleExtras_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             ruleExtras_groupBox.BackColor = SystemColors.ControlLight;
             ruleExtras_groupBox.Controls.Add(clearPicker_btn);
-            ruleExtras_groupBox.Controls.Add(applyCellPicker_btn);
-            ruleExtras_groupBox.Controls.Add(Picker_groupBox);
-            ruleExtras_groupBox.Controls.Add(customRadius_btn);
+            ruleExtras_groupBox.Controls.Add(applyCustomOffsets_btn);
+            ruleExtras_groupBox.Controls.Add(customOffsetsPicker_groupBox);
+            ruleExtras_groupBox.Controls.Add(customOffsetsMode_btn);
             ruleExtras_groupBox.Location = new Point(921, 471);
             ruleExtras_groupBox.Name = "ruleExtras_groupBox";
             ruleExtras_groupBox.Size = new Size(233, 140);
@@ -1002,18 +1002,18 @@ namespace GameOfLife
             clearPicker_btn.TabIndex = 54;
             clearPicker_btn.Text = "X";
             clearPicker_btn.UseVisualStyleBackColor = true;
-            clearPicker_btn.Click += ClearPicker_btn_Click;
+            clearPicker_btn.Click += ClearOffsetsPickerBtn_Click;
             // 
-            // applyCellPicker_btn
+            // applyCustomOffsets_btn
             // 
-            applyCellPicker_btn.Enabled = false;
-            applyCellPicker_btn.Location = new Point(6, 108);
-            applyCellPicker_btn.Name = "applyCellPicker_btn";
-            applyCellPicker_btn.Size = new Size(63, 23);
-            applyCellPicker_btn.TabIndex = 53;
-            applyCellPicker_btn.Text = "Apply";
-            applyCellPicker_btn.UseVisualStyleBackColor = true;
-            applyCellPicker_btn.Click += ApplyCellPicker_btn_Click;
+            applyCustomOffsets_btn.Enabled = false;
+            applyCustomOffsets_btn.Location = new Point(6, 108);
+            applyCustomOffsets_btn.Name = "applyCellPicker_btn";
+            applyCustomOffsets_btn.Size = new Size(63, 23);
+            applyCustomOffsets_btn.TabIndex = 53;
+            applyCustomOffsets_btn.Text = "Apply";
+            applyCustomOffsets_btn.UseVisualStyleBackColor = true;
+            applyCustomOffsets_btn.Click += ApplyCustomOffsetsBtn_Click;
             // 
             // GameOfLifeForm
             // 
@@ -1046,8 +1046,8 @@ namespace GameOfLife
             ((System.ComponentModel.ISupportInitialize)boardHeight_numericUpDown).EndInit();
             resizing_groupBox.ResumeLayout(false);
             resizing_groupBox.PerformLayout();
-            Picker_groupBox.ResumeLayout(false);
-            Picker_groupBox.PerformLayout();
+            customOffsetsPicker_groupBox.ResumeLayout(false);
+            customOffsetsPicker_groupBox.PerformLayout();
             ruleExtras_groupBox.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -1104,7 +1104,7 @@ namespace GameOfLife
         private CheckBox checkBox6;
         private CheckBox checkBox7;
         private CheckBox checkBox8;
-        private GroupBox Picker_groupBox;
+        private GroupBox customOffsetsPicker_groupBox;
         private CheckBox checkBox20;
         private CheckBox checkBox21;
         private CheckBox checkBox22;
@@ -1121,9 +1121,9 @@ namespace GameOfLife
         private CheckBox checkBox16;
         private CheckBox checkBox10;
         private CheckBox checkBox9;
-        private Button customRadius_btn;
+        private Button customOffsetsMode_btn;
         private GroupBox ruleExtras_groupBox;
-        private Button applyCellPicker_btn;
+        private Button applyCustomOffsets_btn;
         private Button clearPicker_btn;
     }
 }

@@ -317,7 +317,7 @@
                 ((int)birthMin_numericUpDown.Value, (int)birthMax_numericUpDown.Value),
                 ((int)survivalMin_numericUpDown.Value, (int)survivalMax_numericUpDown.Value)
             );
-            if (!customRadius_btn_Toggled)
+            if (!customOffsetsEnabled)
                 gameBoard.UseRadiusNeighborOffsets();
             UpdateInfoGroup();
         }
@@ -481,17 +481,16 @@
                 if (loadedGame.UsingCustomOffsets)
                 {
                     // Update the cell picker checkboxes to reflect loaded custom offsets
-                    foreach (CheckBox checkbox in Picker_groupBox.Controls)
+                    foreach (CheckBox checkbox in customOffsetsPicker_groupBox.Controls)
                     {
                         var parts = checkbox.Tag!.ToString()!.Split(',').Select(int.Parse).ToArray();
                         checkbox.Checked = loadedGame.NeighborOffsets.Contains((parts[0], parts[1]));
                     }
-                    if (!customRadius_btn_Toggled)
-                        customRadius_btn.PerformClick(); // enable custom radius mode if not already
+                    SetCustomOffsetsMode(true);
                 }
-                else if (customRadius_btn_Toggled)
+                else
                 {
-                    customRadius_btn.PerformClick(); // disable custom radius mode if enabled
+                    SetCustomOffsetsMode(false);
                 }
 
                 loadedGame.Wrapping = gameBoard.Wrapping;
@@ -508,39 +507,30 @@
         #endregion
 
 
-        private bool customRadius_btn_Toggled = false;
-        private void CustomRadius_btn_Click(object sender, EventArgs e)
+        private bool customOffsetsEnabled = false;
+        private void CustomOffsetsModeBtn_Click(object sender, EventArgs e)
         {
-            if (!customRadius_btn_Toggled)
-            {
-                customRadius_btn_Toggled = true;
-                customRadius_btn.Text = "Custom Radius: ON";
+            SetCustomOffsetsMode(!customOffsetsEnabled);
+        }
 
-                EnableCustomRuleCheckboxes();
+        private void SetCustomOffsetsMode(bool enabled)
+        {
+            customOffsetsEnabled = enabled;
+            customOffsetsMode_btn.Text = enabled ? "Custom offsets: ON" : "Custom offsets: OFF";
+            EnableCustomOffsetCheckboxes(enabled);
+            radius_numericUpDown.Enabled = !enabled;
+            applyCustomOffsets_btn.Enabled = enabled;
+            clearPicker_btn.Enabled = enabled;
+            if (enabled)
                 gameBoard.UseCustomNeighborOffsets(GetOffsetsFromPicker());
-
-                radius_numericUpDown.Enabled = false;
-                applyCellPicker_btn.Enabled = true;
-                clearPicker_btn.Enabled = true;
-            }
             else
-            {
-                customRadius_btn_Toggled = false;
-                customRadius_btn.Text = "Custom Radius: OFF";
-
-                EnableCustomRuleCheckboxes(false);
                 gameBoard.UseRadiusNeighborOffsets();
-
-                radius_numericUpDown.Enabled = true;
-                applyCellPicker_btn.Enabled = false;
-                clearPicker_btn.Enabled = false;
-            }
         }
 
         private List<(int, int)> GetOffsetsFromPicker()
         {
             List<(int, int)> offsets = [];
-            foreach (CheckBox checkbox in Picker_groupBox.Controls)
+            foreach (CheckBox checkbox in customOffsetsPicker_groupBox.Controls)
             {
                 if (checkbox.Checked)
                 {
@@ -551,26 +541,26 @@
             return offsets;
         }
 
-        private void EnableCustomRuleCheckboxes(bool enable = true)
+        private void EnableCustomOffsetCheckboxes(bool enable = true)
         {
-            foreach (CheckBox checkbox in Picker_groupBox.Controls)
+            foreach (CheckBox checkbox in customOffsetsPicker_groupBox.Controls)
             {
                 checkbox.Enabled = enable;
             }
         }
 
-        private async void ApplyCellPicker_btn_Click(object sender, EventArgs e)
+        private async void ApplyCustomOffsetsBtn_Click(object sender, EventArgs e)
         {
             gameBoard.UseCustomNeighborOffsets(GetOffsetsFromPicker());
-            var color = Picker_groupBox.BackColor;
-            Picker_groupBox.BackColor = Color.LightGreen;
-            await Task.Delay(50);
-            Picker_groupBox.BackColor = color;
+            var color = customOffsetsPicker_groupBox.BackColor;
+            customOffsetsPicker_groupBox.BackColor = Color.LightGreen;
+            await Task.Delay(200);
+            customOffsetsPicker_groupBox.BackColor = color;
         }
 
-        private void ClearPicker_btn_Click(object sender, EventArgs e)
+        private void ClearOffsetsPickerBtn_Click(object sender, EventArgs e)
         {
-            foreach (CheckBox checkbox in Picker_groupBox.Controls)
+            foreach (CheckBox checkbox in customOffsetsPicker_groupBox.Controls)
             {
                 checkbox.Checked = false;
             }
