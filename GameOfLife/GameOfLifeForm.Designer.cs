@@ -602,6 +602,7 @@ namespace GameOfLife
             Controls.Add(info_groupBox);
             Controls.Add(controls_groupBox);
             Controls.Add(board_panel);
+            MinimumSize = new Size(900, 900);
             Name = "GameOfLifeForm";
             ShowIcon = false;
             Text = "Game Of Life Simulator";
