@@ -1,6 +1,4 @@
-﻿using System.Windows.Forms;
-
-namespace GameOfLife
+﻿namespace GameOfLife
 {
     /// <summary>
     /// Main form for the Game of Life application.

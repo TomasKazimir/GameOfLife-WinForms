@@ -1,7 +1,4 @@
-using System;
-using System.Windows.Forms;
-
-namespace GameOfLife
+﻿namespace GameOfLife
 {
     internal static class Program
     {

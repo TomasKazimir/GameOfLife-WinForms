@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace GameOfLife
+﻿namespace GameOfLife
 {
     /// <summary>
     /// Represents the game board for Game of Life and similar cellular automaton with configurable rules.
