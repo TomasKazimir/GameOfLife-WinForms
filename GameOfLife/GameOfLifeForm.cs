@@ -1,4 +1,4 @@
-namespace GameOfLife
+﻿namespace GameOfLife
 {
     /// <summary>
     /// Main form for the Game of Life application.
@@ -7,10 +7,25 @@ namespace GameOfLife
     /// </summary>
     public partial class GameOfLifeForm : Form
     {
-        GameBoard gameBoard; /// The current game board instance
-        Bitmap buffer;       /// Bitmap buffer for rendering the game board graphics
-        float CellWidth => (float)board_panel.Width / gameBoard.Size.Width;     /// Width of each cell in pixels
-        float CellHeight => (float)board_panel.Height / gameBoard.Size.Height;  /// Height of each cell in pixels
+        /// <summary>
+        /// The current game board instance.
+        /// </summary>
+        GameBoard gameBoard;
+
+        /// <summary>
+        /// Bitmap buffer for rendering the game board graphics.
+        /// </summary>
+        Bitmap buffer;
+
+        /// <summary>
+        /// Width of each cell in pixels.
+        /// </summary>
+        public float CellWidth => (float)board_panel.Width / gameBoard.Size.Width;
+
+        /// <summary>
+        /// Height of each cell in pixels.
+        /// </summary>
+        float CellHeight => (float)board_panel.Height / gameBoard.Size.Height;
 
         /// <summary>
         /// Initializes a new instance of the GameOfLifeForm class.
