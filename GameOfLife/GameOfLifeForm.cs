@@ -57,7 +57,7 @@ namespace GameOfLife
                 if (aliveCellsRectangles.Count > 0)  // draw alive cells
                     g.FillRectangles(Brushes.Black, aliveCellsRectangles.ToArray());
 
-                if (showNeigbourCount_checkbox.Checked && aliveCellsRectangles.Count > 0)
+                if (showNeighborCount_checkbox.Checked && aliveCellsRectangles.Count > 0)
                     DrawNeighborCounts(g);           // overlay neighbor counts
             }
             board_panel.Invalidate();
@@ -357,12 +357,12 @@ namespace GameOfLife
         {
             if (Math.Max(gameBoard.Size.Width, gameBoard.Size.Height) > 250)
             {
-                showNeigbourCount_checkbox.Checked = false;
-                showNeigbourCount_checkbox.Enabled = false;
+                showNeighborCount_checkbox.Checked = false;
+                showNeighborCount_checkbox.Enabled = false;
             }
             else
             {
-                showNeigbourCount_checkbox.Enabled = true;
+                showNeighborCount_checkbox.Enabled = true;
             }
         }
 

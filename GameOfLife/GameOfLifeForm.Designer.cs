@@ -41,7 +41,7 @@ namespace GameOfLife
             gen_lbl = new Label();
             board_panel = new Panel();
             timer = new System.Windows.Forms.Timer(components);
-            showNeigbourCount_checkbox = new CheckBox();
+            showNeighborCount_checkbox = new CheckBox();
             speed_trackbar = new TrackBar();
             SimSpeed_lbl = new Label();
             noise_trackbar = new TrackBar();
@@ -180,19 +180,19 @@ namespace GameOfLife
             // 
             timer.Tick += SimulationTimer_Tick;
             // 
-            // showNeigbourCount_checkbox
+            // showNeighborCount_checkbox
             // 
-            showNeigbourCount_checkbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            showNeigbourCount_checkbox.AutoSize = true;
-            showNeigbourCount_checkbox.Font = new Font("Consolas", 9F);
-            showNeigbourCount_checkbox.Location = new Point(6, 243);
-            showNeigbourCount_checkbox.Name = "showNeigbourCount_checkbox";
-            showNeigbourCount_checkbox.Size = new Size(166, 18);
-            showNeigbourCount_checkbox.TabIndex = 10;
-            showNeigbourCount_checkbox.Text = "Show neighbour count";
-            toolTip1.SetToolTip(showNeigbourCount_checkbox, "Impacts performance, especially with big board sizes\r\nLimited to 250x250 boards or smaller");
-            showNeigbourCount_checkbox.UseVisualStyleBackColor = true;
-            showNeigbourCount_checkbox.CheckedChanged += ShowNeighborCountCheckbox_CheckedChanged;
+            showNeighborCount_checkbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            showNeighborCount_checkbox.AutoSize = true;
+            showNeighborCount_checkbox.Font = new Font("Consolas", 9F);
+            showNeighborCount_checkbox.Location = new Point(6, 242);
+            showNeighborCount_checkbox.Name = "showNeighborCount_checkbox";
+            showNeighborCount_checkbox.Size = new Size(159, 18);
+            showNeighborCount_checkbox.TabIndex = 10;
+            showNeighborCount_checkbox.Text = "Show neighbor count";
+            toolTip1.SetToolTip(showNeighborCount_checkbox, "Impacts performance, especially with big board sizes\r\nLimited to 250x250 boards or smaller");
+            showNeighborCount_checkbox.UseVisualStyleBackColor = true;
+            showNeighborCount_checkbox.CheckedChanged += ShowNeighborCountCheckbox_CheckedChanged;
             // 
             // speed_trackbar
             // 
@@ -248,7 +248,7 @@ namespace GameOfLife
             wrapAround_checkbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             wrapAround_checkbox.AutoSize = true;
             wrapAround_checkbox.Font = new Font("Consolas", 9F);
-            wrapAround_checkbox.Location = new Point(6, 219);
+            wrapAround_checkbox.Location = new Point(6, 218);
             wrapAround_checkbox.Name = "wrapAround_checkbox";
             wrapAround_checkbox.Size = new Size(152, 18);
             wrapAround_checkbox.TabIndex = 15;
@@ -266,7 +266,7 @@ namespace GameOfLife
             controls_groupBox.Controls.Add(step_btn);
             controls_groupBox.Controls.Add(speed_trackbar);
             controls_groupBox.Controls.Add(noise_trackbar);
-            controls_groupBox.Controls.Add(showNeigbourCount_checkbox);
+            controls_groupBox.Controls.Add(showNeighborCount_checkbox);
             controls_groupBox.Controls.Add(noise_lbl);
             controls_groupBox.Controls.Add(clear_btn);
             controls_groupBox.Controls.Add(noise_btn);
@@ -640,7 +640,7 @@ namespace GameOfLife
         private Label gen_lbl;
         private Panel board_panel;
         private System.Windows.Forms.Timer timer;
-        private CheckBox showNeigbourCount_checkbox;
+        private CheckBox showNeighborCount_checkbox;
         private TrackBar speed_trackbar;
         private Label SimSpeed_lbl;
         private TrackBar noise_trackbar;
