@@ -128,9 +128,9 @@ namespace GameOfLife
             startstop_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             startstop_btn.BackColor = Color.LightGreen;
             startstop_btn.Font = new Font("Consolas", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 238);
-            startstop_btn.Location = new Point(6, 22);
+            startstop_btn.Location = new Point(6, 21);
             startstop_btn.Name = "startstop_btn";
-            startstop_btn.Size = new Size(221, 52);
+            startstop_btn.Size = new Size(219, 52);
             startstop_btn.TabIndex = 1;
             startstop_btn.Text = "Start simulation";
             startstop_btn.UseVisualStyleBackColor = false;
@@ -140,9 +140,9 @@ namespace GameOfLife
             // 
             step_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             step_btn.Font = new Font("Consolas", 9F);
-            step_btn.Location = new Point(6, 80);
+            step_btn.Location = new Point(6, 79);
             step_btn.Name = "step_btn";
-            step_btn.Size = new Size(221, 23);
+            step_btn.Size = new Size(219, 23);
             step_btn.TabIndex = 2;
             step_btn.Text = "Advance one step";
             step_btn.UseVisualStyleBackColor = true;
@@ -152,9 +152,9 @@ namespace GameOfLife
             // 
             clear_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             clear_btn.Font = new Font("Consolas", 9F);
-            clear_btn.Location = new Point(6, 109);
+            clear_btn.Location = new Point(6, 108);
             clear_btn.Name = "clear_btn";
-            clear_btn.Size = new Size(221, 23);
+            clear_btn.Size = new Size(219, 23);
             clear_btn.TabIndex = 3;
             clear_btn.Text = "Clear game board";
             clear_btn.UseVisualStyleBackColor = true;
@@ -164,9 +164,9 @@ namespace GameOfLife
             // 
             noise_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             noise_btn.Font = new Font("Consolas", 9F);
-            noise_btn.Location = new Point(6, 138);
+            noise_btn.Location = new Point(6, 137);
             noise_btn.Name = "noise_btn";
-            noise_btn.Size = new Size(186, 23);
+            noise_btn.Size = new Size(187, 23);
             noise_btn.TabIndex = 4;
             noise_btn.Text = "Insert noise";
             noise_btn.UseVisualStyleBackColor = true;
@@ -213,7 +213,7 @@ namespace GameOfLife
             // 
             showNeighborCount_checkbox.AutoSize = true;
             showNeighborCount_checkbox.Font = new Font("Consolas", 9F);
-            showNeighborCount_checkbox.Location = new Point(6, 242);
+            showNeighborCount_checkbox.Location = new Point(9, 233);
             showNeighborCount_checkbox.Name = "showNeighborCount_checkbox";
             showNeighborCount_checkbox.Size = new Size(159, 18);
             showNeighborCount_checkbox.TabIndex = 8;
@@ -224,9 +224,9 @@ namespace GameOfLife
             // 
             // speed_trackbar
             // 
-            speed_trackbar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            speed_trackbar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             speed_trackbar.LargeChange = 100;
-            speed_trackbar.Location = new Point(6, 275);
+            speed_trackbar.Location = new Point(6, 268);
             speed_trackbar.Maximum = 1000;
             speed_trackbar.Name = "speed_trackbar";
             speed_trackbar.Size = new Size(221, 45);
@@ -239,10 +239,10 @@ namespace GameOfLife
             // 
             // SimSpeed_lbl
             // 
-            SimSpeed_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            SimSpeed_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             SimSpeed_lbl.AutoSize = true;
             SimSpeed_lbl.Font = new Font("Consolas", 9F);
-            SimSpeed_lbl.Location = new Point(33, 258);
+            SimSpeed_lbl.Location = new Point(32, 257);
             SimSpeed_lbl.Name = "SimSpeed_lbl";
             SimSpeed_lbl.Size = new Size(175, 14);
             SimSpeed_lbl.TabIndex = 9;
@@ -250,8 +250,8 @@ namespace GameOfLife
             // 
             // noise_trackbar
             // 
-            noise_trackbar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            noise_trackbar.Location = new Point(6, 167);
+            noise_trackbar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            noise_trackbar.Location = new Point(7, 167);
             noise_trackbar.Maximum = 100;
             noise_trackbar.Name = "noise_trackbar";
             noise_trackbar.Size = new Size(221, 45);
@@ -265,7 +265,7 @@ namespace GameOfLife
             noise_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             noise_lbl.AutoSize = true;
             noise_lbl.Font = new Font("Consolas", 9F);
-            noise_lbl.Location = new Point(198, 142);
+            noise_lbl.Location = new Point(197, 142);
             noise_lbl.Name = "noise_lbl";
             noise_lbl.Size = new Size(28, 14);
             noise_lbl.TabIndex = 5;
@@ -275,7 +275,7 @@ namespace GameOfLife
             // 
             wrapAround_checkbox.AutoSize = true;
             wrapAround_checkbox.Font = new Font("Consolas", 9F);
-            wrapAround_checkbox.Location = new Point(6, 209);
+            wrapAround_checkbox.Location = new Point(9, 209);
             wrapAround_checkbox.Name = "wrapAround_checkbox";
             wrapAround_checkbox.Size = new Size(152, 18);
             wrapAround_checkbox.TabIndex = 7;
@@ -301,14 +301,14 @@ namespace GameOfLife
             controls_groupBox.Font = new Font("Consolas", 9F);
             controls_groupBox.Location = new Point(921, 12);
             controls_groupBox.Name = "controls_groupBox";
-            controls_groupBox.Size = new Size(233, 351);
+            controls_groupBox.Size = new Size(233, 315);
             controls_groupBox.TabIndex = 0;
             controls_groupBox.TabStop = false;
             controls_groupBox.Text = "Controls";
             // 
             // info_groupBox
             // 
-            info_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            info_groupBox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             info_groupBox.BackColor = SystemColors.ControlLight;
             info_groupBox.Controls.Add(rule_lbl);
             info_groupBox.Controls.Add(gen_lbl);
@@ -316,7 +316,7 @@ namespace GameOfLife
             info_groupBox.Font = new Font("Consolas", 9F);
             info_groupBox.Location = new Point(921, 779);
             info_groupBox.Name = "info_groupBox";
-            info_groupBox.Size = new Size(233, 94);
+            info_groupBox.Size = new Size(233, 68);
             info_groupBox.TabIndex = 30;
             info_groupBox.TabStop = false;
             info_groupBox.Text = "Info";
@@ -325,7 +325,7 @@ namespace GameOfLife
             // 
             rule_lbl.AutoSize = true;
             rule_lbl.Font = new Font("Consolas", 9F);
-            rule_lbl.Location = new Point(6, 19);
+            rule_lbl.Location = new Point(5, 18);
             rule_lbl.Name = "rule_lbl";
             rule_lbl.Size = new Size(42, 14);
             rule_lbl.TabIndex = 31;
@@ -347,9 +347,9 @@ namespace GameOfLife
             rule_groupBox.Controls.Add(survivalMax_numericUpDown);
             rule_groupBox.Controls.Add(radius_numericUpDown);
             rule_groupBox.Font = new Font("Consolas", 9F);
-            rule_groupBox.Location = new Point(921, 344);
+            rule_groupBox.Location = new Point(921, 333);
             rule_groupBox.Name = "rule_groupBox";
-            rule_groupBox.Size = new Size(233, 137);
+            rule_groupBox.Size = new Size(233, 122);
             rule_groupBox.TabIndex = 11;
             rule_groupBox.TabStop = false;
             rule_groupBox.Text = "Rule";
@@ -505,7 +505,7 @@ namespace GameOfLife
             // 
             // saveLoad_groupBox
             // 
-            saveLoad_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            saveLoad_groupBox.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             saveLoad_groupBox.BackColor = SystemColors.ControlLight;
             saveLoad_groupBox.Controls.Add(save_btn);
             saveLoad_groupBox.Controls.Add(load_btn);
@@ -555,7 +555,7 @@ namespace GameOfLife
             resizing_groupBox.Controls.Add(boardWidth_numericUpDown);
             resizing_groupBox.Controls.Add(boardHeight_numericUpDown);
             resizing_groupBox.Font = new Font("Consolas", 9F);
-            resizing_groupBox.Location = new Point(921, 616);
+            resizing_groupBox.Location = new Point(921, 607);
             resizing_groupBox.Name = "resizing_groupBox";
             resizing_groupBox.Size = new Size(233, 157);
             resizing_groupBox.TabIndex = 22;
@@ -981,7 +981,7 @@ namespace GameOfLife
             ruleExtras_groupBox.Controls.Add(applyCustomOffsets_btn);
             ruleExtras_groupBox.Controls.Add(customOffsetsPicker_groupBox);
             ruleExtras_groupBox.Controls.Add(customOffsetsMode_btn);
-            ruleExtras_groupBox.Location = new Point(921, 471);
+            ruleExtras_groupBox.Location = new Point(921, 461);
             ruleExtras_groupBox.Name = "ruleExtras_groupBox";
             ruleExtras_groupBox.Size = new Size(233, 140);
             ruleExtras_groupBox.TabIndex = 36;
@@ -1020,7 +1020,7 @@ namespace GameOfLife
             Controls.Add(info_groupBox);
             Controls.Add(controls_groupBox);
             Controls.Add(board_panel);
-            MinimumSize = new Size(900, 900);
+            MinimumSize = new Size(900, 950);
             Name = "GameOfLifeForm";
             ShowIcon = false;
             Text = "Game Of Life Simulator";
