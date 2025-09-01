@@ -78,6 +78,21 @@
             board_panel.Invalidate();
         }
 
+        private void DrawGrid(Graphics g)
+        {
+            using Pen pen = new(Color.LightGray);
+            for (int x = 0; x <= gameBoard.Size.Width; x++)
+            {
+                float xPos = x * CellWidth;
+                g.DrawLine(pen, xPos, 0, xPos, board_panel.Height);
+            }
+            for (int y = 0; y <= gameBoard.Size.Height; y++)
+            {
+                float yPos = y * CellHeight;
+                g.DrawLine(pen, 0, yPos, board_panel.Width, yPos);
+            }
+        }
+
         /// <summary>
         /// Draws the neighbor counts on each cell with non-zero neighbors 
         /// </summary>
