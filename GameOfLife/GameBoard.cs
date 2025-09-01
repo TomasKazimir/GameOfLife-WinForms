@@ -148,14 +148,14 @@ namespace GameOfLife
                 throw new ArgumentException("Size must be positive and bigger than 10x10");
             Size = size;
             neighborCounts = new int[size.Width, size.Height];
-            CopyOldBoard();
+            ResizeBoardPreserveCells();
         }
 
         /// <summary>
         /// Updates the board to a new size, copying over existing cell states where possible.
         /// Cells are copied to the top-left corner of the new board.
         /// </summary>
-        private void CopyOldBoard()
+        private void ResizeBoardPreserveCells()
         {
             var newBoard = new bool[Size.Width, Size.Height];
             for (int y = 0; y < Math.Min(Size.Height, Board.GetLength(1)); y++)
