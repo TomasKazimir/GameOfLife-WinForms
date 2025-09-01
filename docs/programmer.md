@@ -141,7 +141,7 @@ The code is divided into regions for better organization.
 
 ## Misc
 
-The project is set up so that `dotnet run` uses the **Release** configuration by default, ensuring optimal performance. (See the )
+The project is set up so that `dotnet run` uses the **Release** configuration by default, ensuring optimal performance. (See [GameOfLife.csproj](GameOfLife/GameOfLife.csproj))
 
 
 
