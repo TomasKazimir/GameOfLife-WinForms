@@ -238,23 +238,24 @@ namespace GameOfLife
         private void IncrementNeighbors(int x, int y)
         {
             int nx, ny;
-            foreach (var (dx, dy) in neighborOffsets)
-            {
-                if (Wrapping)
+            if (Wrapping)
+                foreach (var (dx, dy) in neighborOffsets)
                 {
                     nx = (x + dx + Size.Width) % Size.Width;
                     ny = (y + dy + Size.Height) % Size.Height;
+
+                    neighborCounts[nx, ny]++;
                 }
-                else
+            else
+                foreach (var (dx, dy) in neighborOffsets)
                 {
                     nx = x + dx;
                     ny = y + dy;
-
                     if (nx < 0 || nx >= Size.Width || ny < 0 || ny >= Size.Height)
                         continue;
+
+                    neighborCounts[nx, ny]++;
                 }
-                neighborCounts[nx, ny]++;
-            }
         }
 
         /// <summary>
