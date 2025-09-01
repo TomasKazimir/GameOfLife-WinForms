@@ -71,9 +71,14 @@ This class handles GoL logic such as counting neighbour cells and generating nex
 * `SetRule(radius, (birthMin, birthMax), (survivalMin, survivalMax))`: Sets game rules.
 
 ### How is the next generation of cells created
-New generations are created using the `NextGeneration()` method. This method first creates a new bool array `next` to store the upcoming generation’s cell states. It then iterates over all cells in the current `Board` and calls `WillCellSurviveOrBeBorn(x, y)` for each cell to determine whether it will be alive or dead in the next generation. `WillCellSurviveOrBeBorn` counts the number of alive neighbors using `CountNeighbors(x, y)` and applies the current `Rule`’s birth and survival ranges to decide the cell’s fate. After all cells are evaluated, `NextGeneration` replaces the old `Board` with the new `next` array. Finally, it increments the `Generation` counter by one.
+New generations are created using the `NextGeneration()` method. 
+This method first zeroes out the `neighborCounts` to store the neighbor counts of each cell, and initializes a new board `next` for the next generation.
+Then, for each alive cell, it increments the neighbor counts of all its neighbors within the specified radius.
+If wrapping is enabled, it wraps around the edges of the board. 
+Finally, it determines the state of each cell in the next generation based on the neighbor counts and the current rules for birth and survival using the `WillCellSurviveOrBeBorn(x, y)` method.
+In total, this method iterates over the board two times, resulting in a time complexity of O(n*m), where n is the width and m is the height of the board. 
+To increase performance, both iterations over the board are done using parallel processing with `Parallel.For`. Work is divided into chunks of columns, which are processed in parallel threads.
 
-## Rule
 
 ### Struct: `Rule`
 
