@@ -196,7 +196,7 @@ namespace GameOfLife
         /// <returns>True if it will, false otherwise</returns>
         public bool WillCellSurviveOrBeBorn(int x, int y)
         {
-            int neighbors = CountNeighbors(x, y);
+            int neighbors = neighborCounts[x, y];
             return Board[x, y] ? neighbors >= Rule.Survival.min && neighbors <= Rule.Survival.max
                                : neighbors >= Rule.Birth.min && neighbors <= Rule.Birth.max;
         }
@@ -243,8 +243,7 @@ namespace GameOfLife
                 {
                     nx = (x + dx + Size.Width) % Size.Width;
                     ny = (y + dy + Size.Height) % Size.Height;
-
-                    neighborCounts[nx, ny]++;
+                    Interlocked.Increment(ref neighborCounts[nx, ny]);
                 }
             else
                 foreach (var (dx, dy) in neighborOffsets)
@@ -253,8 +252,7 @@ namespace GameOfLife
                     ny = y + dy;
                     if (nx < 0 || nx >= Size.Width || ny < 0 || ny >= Size.Height)
                         continue;
-
-                    neighborCounts[nx, ny]++;
+                    Interlocked.Increment(ref neighborCounts[nx, ny]);
                 }
         }
 
