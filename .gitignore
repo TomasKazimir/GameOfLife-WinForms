@@ -399,4 +399,4 @@ FodyWeavers.xsd
 # JetBrains Rider
 *.sln.iml
 /GameOfLife/GameOfLifeForm.resx
-/GameOfLife/GameOfLifeForm.resx
+/.idea/

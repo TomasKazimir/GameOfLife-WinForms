@@ -82,6 +82,11 @@ namespace GameOfLife
                 }
                 sb.AppendLine();
             }
+            if (gameBoard.UsingCustomOffsets)
+            {
+                var offsets = gameBoard.NeighborOffsets.Aggregate("", (acc, offset) => acc + $"{offset.dx},{offset.dy} ").Trim();
+                sb.AppendLine(offsets);
+            }
             WriteFile(filePath, sb.ToString());
         }
 
@@ -127,6 +132,22 @@ namespace GameOfLife
                             throw new GameFileFormatException($"Invalid cell character '{line[x]}' at ({x},{y}).");
                         loadedGameBoard.SetCell(x, y, line[x] == AliveCell);
                     }
+                }
+                if (lines.Length > size.Item2 + 2)
+                {
+                    var offsetParts = lines[size.Item2 + 2].Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    var offsets = new List<(int dx, int dy)>();
+                    foreach (var part in offsetParts)
+                    {
+                        var coords = part.Split(',').Select(int.Parse).ToArray();
+                        if (coords.Length != 2) throw new GameFileFormatException("Invalid file format - Offset coordinates");
+                        offsets.Add((coords[0], coords[1]));
+                    }
+                    loadedGameBoard.UseCustomNeighborOffsets(offsets);
+                }
+                else
+                {
+                    loadedGameBoard.UseRadiusNeighborOffsets();
                 }
                 return loadedGameBoard;
             }

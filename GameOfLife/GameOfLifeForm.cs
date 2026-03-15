@@ -38,7 +38,7 @@
             Rule defaultRule = new(1, (3, 3), (2, 3));
             gameBoard = new GameBoard((100, 100));
             gameBoard.SetRule(defaultRule);
-
+            gameBoard.UseRadiusNeighborOffsets();
             buffer = new Bitmap(board_panel.Width, board_panel.Height);
         }
 
@@ -76,6 +76,21 @@
                     DrawNeighborCounts(g);           // overlay neighbor counts
             }
             board_panel.Invalidate();
+        }
+
+        private void DrawGrid(Graphics g)
+        {
+            using Pen pen = new(Color.LightGray);
+            for (int x = 0; x <= gameBoard.Size.Width; x++)
+            {
+                float xPos = x * CellWidth;
+                g.DrawLine(pen, xPos, 0, xPos, board_panel.Height);
+            }
+            for (int y = 0; y <= gameBoard.Size.Height; y++)
+            {
+                float yPos = y * CellHeight;
+                g.DrawLine(pen, 0, yPos, board_panel.Width, yPos);
+            }
         }
 
         /// <summary>
@@ -334,6 +349,8 @@
                 ((int)survivalMin_numericUpDown.Value, (int)survivalMax_numericUpDown.Value)
             );
             gameBoard.SetRule(rule);
+            if (!customOffsetsEnabled)
+                gameBoard.UseRadiusNeighborOffsets();
             UpdateInfoGroup();
         }
         #endregion
@@ -456,7 +473,7 @@
         /// </summary>
         private void UpdateInfoGroup()
         {
-            rule_lbl.Text = $"Rule: R{gameBoard.Rule.Radius} B({gameBoard.Rule.Birth.min}, {gameBoard.Rule.Birth.max}) S({gameBoard.Rule.Survival.min}, {gameBoard.Rule.Survival.max})";
+            rule_lbl.Text = $"Rule: R{(gameBoard.UsingCustomOffsets ? "x" : gameBoard.Rule.Radius)} B({gameBoard.Rule.Birth.min}, {gameBoard.Rule.Birth.max}) S({gameBoard.Rule.Survival.min}, {gameBoard.Rule.Survival.max})";
             gen_lbl.Text = $"Generation: {gameBoard.Generation}";
             cellCount_lbl.Text = $"Alive/Total: {gameBoard.GetAliveCellCount()}/{gameBoard.Size.Width * gameBoard.Size.Height}";
         }
@@ -487,23 +504,98 @@
             if (board_openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 GameBoard? loadedGame = FileHandler.LoadGame(board_openFileDialog.FileName);
-                if (loadedGame != null)
+                if (loadedGame == null)
                 {
-                    loadedGame.Wrapping = gameBoard.Wrapping;
-                    gameBoard = loadedGame;
-                    boardWidth_numericUpDown.Value = gameBoard.Size.Width;
-                    boardHeight_numericUpDown.Value = gameBoard.Size.Height;
-                    buffer = new Bitmap(board_panel.Width, board_panel.Height);
-                    RenderBoard();
-                    UpdateInfoGroup();
-                    UpdateRuleGroup();
+                    MessageBox.Show("Failed to load game from file.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                if (loadedGame.UsingCustomOffsets)
+                {
+                    // Update the cell picker checkboxes to reflect loaded custom offsets
+                    foreach (CheckBox checkbox in customOffsetsPicker_groupBox.Controls)
+                    {
+                        var parts = checkbox.Tag!.ToString()!.Split(',').Select(int.Parse).ToArray();
+                        checkbox.Checked = loadedGame.NeighborOffsets.Contains((parts[0], parts[1]));
+                    }
+                    SetCustomOffsetsMode(true);
                 }
                 else
                 {
-                    MessageBox.Show("Failed to load game from file.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    SetCustomOffsetsMode(false);
                 }
+
+                loadedGame.Wrapping = gameBoard.Wrapping;
+                gameBoard = loadedGame;
+                boardWidth_numericUpDown.Value = gameBoard.Size.Width;
+                boardHeight_numericUpDown.Value = gameBoard.Size.Height;
+                buffer = new Bitmap(board_panel.Width, board_panel.Height);
+
+                RenderBoard();
+                UpdateInfoGroup();
+                UpdateRuleGroup();
             }
         }
         #endregion
+
+
+        private bool customOffsetsEnabled = false;
+        private void CustomOffsetsModeBtn_Click(object sender, EventArgs e)
+        {
+            SetCustomOffsetsMode(!customOffsetsEnabled);
+        }
+
+        private void SetCustomOffsetsMode(bool enabled)
+        {
+            customOffsetsEnabled = enabled;
+            customOffsetsMode_btn.Text = enabled ? "Custom offsets: ON" : "Custom offsets: OFF";
+            EnableCustomOffsetCheckboxes(enabled);
+            radius_numericUpDown.Enabled = !enabled;
+            applyCustomOffsets_btn.Enabled = enabled;
+            clearPicker_btn.Enabled = enabled;
+            if (enabled)
+                gameBoard.UseCustomNeighborOffsets(GetOffsetsFromPicker());
+            else
+                gameBoard.UseRadiusNeighborOffsets();
+        }
+
+        private List<(int, int)> GetOffsetsFromPicker()
+        {
+            List<(int, int)> offsets = [];
+            foreach (CheckBox checkbox in customOffsetsPicker_groupBox.Controls)
+            {
+                if (checkbox.Checked)
+                {
+                    var parts = checkbox.Tag!.ToString()!.Split(',').Select(int.Parse).ToArray();
+                    offsets.Add((parts[0], parts[1]));
+                }
+            }
+            return offsets;
+        }
+
+        private void EnableCustomOffsetCheckboxes(bool enable = true)
+        {
+            foreach (CheckBox checkbox in customOffsetsPicker_groupBox.Controls)
+            {
+                checkbox.Enabled = enable;
+            }
+        }
+
+        private async void ApplyCustomOffsetsBtn_Click(object sender, EventArgs e)
+        {
+            gameBoard.UseCustomNeighborOffsets(GetOffsetsFromPicker());
+            var color = customOffsetsPicker_groupBox.BackColor;
+            customOffsetsPicker_groupBox.BackColor = Color.LightGreen;
+            await Task.Delay(200);
+            customOffsetsPicker_groupBox.BackColor = color;
+        }
+
+        private void ClearCustomOffsetsPickerBtn_Click(object sender, EventArgs e)
+        {
+            foreach (CheckBox checkbox in customOffsetsPicker_groupBox.Controls)
+            {
+                checkbox.Checked = false;
+            }
+        }
     }
 }

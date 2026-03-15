@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
 
 namespace GameOfLife
@@ -76,6 +76,35 @@ namespace GameOfLife
             autoHeight_btn = new Button();
             autoWidth_btn = new Button();
             toolTip1 = new ToolTip(components);
+            customOffsetsMode_btn = new Button();
+            customOffsetsPicker_groupBox = new GroupBox();
+            checkBox20 = new CheckBox();
+            checkBox9 = new CheckBox();
+            checkBox21 = new CheckBox();
+            checkBox10 = new CheckBox();
+            checkBox22 = new CheckBox();
+            checkBox1 = new CheckBox();
+            checkBox23 = new CheckBox();
+            checkBox7 = new CheckBox();
+            checkBox24 = new CheckBox();
+            checkBox2 = new CheckBox();
+            checkBox12 = new CheckBox();
+            checkBox16 = new CheckBox();
+            checkBox17 = new CheckBox();
+            checkBox6 = new CheckBox();
+            checkBox18 = new CheckBox();
+            checkBox15 = new CheckBox();
+            checkBox19 = new CheckBox();
+            checkBox3 = new CheckBox();
+            checkBox13 = new CheckBox();
+            checkBox8 = new CheckBox();
+            checkBox11 = new CheckBox();
+            checkBox4 = new CheckBox();
+            checkBox14 = new CheckBox();
+            checkBox5 = new CheckBox();
+            ruleExtras_groupBox = new GroupBox();
+            clearPicker_btn = new Button();
+            applyCustomOffsets_btn = new Button();
             ((System.ComponentModel.ISupportInitialize)speed_trackbar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)noise_trackbar).BeginInit();
             controls_groupBox.SuspendLayout();
@@ -90,6 +119,8 @@ namespace GameOfLife
             ((System.ComponentModel.ISupportInitialize)boardWidth_numericUpDown).BeginInit();
             ((System.ComponentModel.ISupportInitialize)boardHeight_numericUpDown).BeginInit();
             resizing_groupBox.SuspendLayout();
+            customOffsetsPicker_groupBox.SuspendLayout();
+            ruleExtras_groupBox.SuspendLayout();
             SuspendLayout();
             // 
             // startstop_btn
@@ -97,9 +128,9 @@ namespace GameOfLife
             startstop_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             startstop_btn.BackColor = Color.LightGreen;
             startstop_btn.Font = new Font("Consolas", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 238);
-            startstop_btn.Location = new Point(6, 22);
+            startstop_btn.Location = new Point(6, 21);
             startstop_btn.Name = "startstop_btn";
-            startstop_btn.Size = new Size(221, 52);
+            startstop_btn.Size = new Size(219, 52);
             startstop_btn.TabIndex = 1;
             startstop_btn.Text = "Start simulation";
             startstop_btn.UseVisualStyleBackColor = false;
@@ -109,9 +140,9 @@ namespace GameOfLife
             // 
             step_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             step_btn.Font = new Font("Consolas", 9F);
-            step_btn.Location = new Point(6, 80);
+            step_btn.Location = new Point(6, 79);
             step_btn.Name = "step_btn";
-            step_btn.Size = new Size(221, 23);
+            step_btn.Size = new Size(219, 23);
             step_btn.TabIndex = 2;
             step_btn.Text = "Advance one step";
             step_btn.UseVisualStyleBackColor = true;
@@ -121,9 +152,9 @@ namespace GameOfLife
             // 
             clear_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             clear_btn.Font = new Font("Consolas", 9F);
-            clear_btn.Location = new Point(6, 109);
+            clear_btn.Location = new Point(6, 108);
             clear_btn.Name = "clear_btn";
-            clear_btn.Size = new Size(221, 23);
+            clear_btn.Size = new Size(219, 23);
             clear_btn.TabIndex = 3;
             clear_btn.Text = "Clear game board";
             clear_btn.UseVisualStyleBackColor = true;
@@ -133,9 +164,9 @@ namespace GameOfLife
             // 
             noise_btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             noise_btn.Font = new Font("Consolas", 9F);
-            noise_btn.Location = new Point(6, 138);
+            noise_btn.Location = new Point(6, 137);
             noise_btn.Name = "noise_btn";
-            noise_btn.Size = new Size(186, 23);
+            noise_btn.Size = new Size(187, 23);
             noise_btn.TabIndex = 4;
             noise_btn.Text = "Insert noise";
             noise_btn.UseVisualStyleBackColor = true;
@@ -145,7 +176,7 @@ namespace GameOfLife
             // 
             cellCount_lbl.AutoSize = true;
             cellCount_lbl.Font = new Font("Consolas", 9F);
-            cellCount_lbl.Location = new Point(6, 43);
+            cellCount_lbl.Location = new Point(6, 33);
             cellCount_lbl.Name = "cellCount_lbl";
             cellCount_lbl.Size = new Size(91, 14);
             cellCount_lbl.TabIndex = 32;
@@ -155,7 +186,7 @@ namespace GameOfLife
             // 
             gen_lbl.AutoSize = true;
             gen_lbl.Font = new Font("Consolas", 9F);
-            gen_lbl.Location = new Point(6, 67);
+            gen_lbl.Location = new Point(6, 47);
             gen_lbl.Name = "gen_lbl";
             gen_lbl.Size = new Size(98, 14);
             gen_lbl.TabIndex = 33;
@@ -182,7 +213,7 @@ namespace GameOfLife
             // 
             showNeighborCount_checkbox.AutoSize = true;
             showNeighborCount_checkbox.Font = new Font("Consolas", 9F);
-            showNeighborCount_checkbox.Location = new Point(6, 242);
+            showNeighborCount_checkbox.Location = new Point(9, 233);
             showNeighborCount_checkbox.Name = "showNeighborCount_checkbox";
             showNeighborCount_checkbox.Size = new Size(159, 18);
             showNeighborCount_checkbox.TabIndex = 8;
@@ -193,9 +224,9 @@ namespace GameOfLife
             // 
             // speed_trackbar
             // 
-            speed_trackbar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            speed_trackbar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             speed_trackbar.LargeChange = 100;
-            speed_trackbar.Location = new Point(6, 297);
+            speed_trackbar.Location = new Point(6, 268);
             speed_trackbar.Maximum = 1000;
             speed_trackbar.Name = "speed_trackbar";
             speed_trackbar.Size = new Size(221, 45);
@@ -208,10 +239,10 @@ namespace GameOfLife
             // 
             // SimSpeed_lbl
             // 
-            SimSpeed_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            SimSpeed_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             SimSpeed_lbl.AutoSize = true;
             SimSpeed_lbl.Font = new Font("Consolas", 9F);
-            SimSpeed_lbl.Location = new Point(29, 280);
+            SimSpeed_lbl.Location = new Point(32, 257);
             SimSpeed_lbl.Name = "SimSpeed_lbl";
             SimSpeed_lbl.Size = new Size(175, 14);
             SimSpeed_lbl.TabIndex = 9;
@@ -219,8 +250,8 @@ namespace GameOfLife
             // 
             // noise_trackbar
             // 
-            noise_trackbar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            noise_trackbar.Location = new Point(6, 167);
+            noise_trackbar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            noise_trackbar.Location = new Point(7, 167);
             noise_trackbar.Maximum = 100;
             noise_trackbar.Name = "noise_trackbar";
             noise_trackbar.Size = new Size(221, 45);
@@ -234,7 +265,7 @@ namespace GameOfLife
             noise_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             noise_lbl.AutoSize = true;
             noise_lbl.Font = new Font("Consolas", 9F);
-            noise_lbl.Location = new Point(198, 142);
+            noise_lbl.Location = new Point(197, 142);
             noise_lbl.Name = "noise_lbl";
             noise_lbl.Size = new Size(28, 14);
             noise_lbl.TabIndex = 5;
@@ -244,7 +275,7 @@ namespace GameOfLife
             // 
             wrapAround_checkbox.AutoSize = true;
             wrapAround_checkbox.Font = new Font("Consolas", 9F);
-            wrapAround_checkbox.Location = new Point(6, 218);
+            wrapAround_checkbox.Location = new Point(9, 209);
             wrapAround_checkbox.Name = "wrapAround_checkbox";
             wrapAround_checkbox.Size = new Size(152, 18);
             wrapAround_checkbox.TabIndex = 7;
@@ -268,9 +299,9 @@ namespace GameOfLife
             controls_groupBox.Controls.Add(noise_btn);
             controls_groupBox.FlatStyle = FlatStyle.Flat;
             controls_groupBox.Font = new Font("Consolas", 9F);
-            controls_groupBox.Location = new Point(918, 12);
+            controls_groupBox.Location = new Point(921, 12);
             controls_groupBox.Name = "controls_groupBox";
-            controls_groupBox.Size = new Size(233, 351);
+            controls_groupBox.Size = new Size(233, 315);
             controls_groupBox.TabIndex = 0;
             controls_groupBox.TabStop = false;
             controls_groupBox.Text = "Controls";
@@ -283,9 +314,9 @@ namespace GameOfLife
             info_groupBox.Controls.Add(gen_lbl);
             info_groupBox.Controls.Add(cellCount_lbl);
             info_groupBox.Font = new Font("Consolas", 9F);
-            info_groupBox.Location = new Point(918, 752);
+            info_groupBox.Location = new Point(921, 779);
             info_groupBox.Name = "info_groupBox";
-            info_groupBox.Size = new Size(233, 94);
+            info_groupBox.Size = new Size(233, 68);
             info_groupBox.TabIndex = 30;
             info_groupBox.TabStop = false;
             info_groupBox.Text = "Info";
@@ -294,7 +325,7 @@ namespace GameOfLife
             // 
             rule_lbl.AutoSize = true;
             rule_lbl.Font = new Font("Consolas", 9F);
-            rule_lbl.Location = new Point(6, 19);
+            rule_lbl.Location = new Point(5, 18);
             rule_lbl.Name = "rule_lbl";
             rule_lbl.Size = new Size(42, 14);
             rule_lbl.TabIndex = 31;
@@ -316,9 +347,9 @@ namespace GameOfLife
             rule_groupBox.Controls.Add(survivalMax_numericUpDown);
             rule_groupBox.Controls.Add(radius_numericUpDown);
             rule_groupBox.Font = new Font("Consolas", 9F);
-            rule_groupBox.Location = new Point(918, 369);
+            rule_groupBox.Location = new Point(921, 333);
             rule_groupBox.Name = "rule_groupBox";
-            rule_groupBox.Size = new Size(233, 137);
+            rule_groupBox.Size = new Size(233, 122);
             rule_groupBox.TabIndex = 11;
             rule_groupBox.TabStop = false;
             rule_groupBox.Text = "Rule";
@@ -338,7 +369,7 @@ namespace GameOfLife
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Consolas", 9F);
-            label5.Location = new Point(180, 55);
+            label5.Location = new Point(180, 47);
             label5.Name = "label5";
             label5.Size = new Size(28, 14);
             label5.TabIndex = 15;
@@ -348,7 +379,7 @@ namespace GameOfLife
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Consolas", 9F);
-            label4.Location = new Point(118, 55);
+            label4.Location = new Point(117, 47);
             label4.Name = "label4";
             label4.Size = new Size(28, 14);
             label4.TabIndex = 14;
@@ -356,7 +387,7 @@ namespace GameOfLife
             // 
             // birthMin_numericUpDown
             // 
-            birthMin_numericUpDown.Location = new Point(104, 102);
+            birthMin_numericUpDown.Location = new Point(104, 91);
             birthMin_numericUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
             birthMin_numericUpDown.Name = "birthMin_numericUpDown";
             birthMin_numericUpDown.Size = new Size(57, 22);
@@ -367,7 +398,7 @@ namespace GameOfLife
             // 
             // survivalMin_numericUpDown
             // 
-            survivalMin_numericUpDown.Location = new Point(104, 73);
+            survivalMin_numericUpDown.Location = new Point(104, 62);
             survivalMin_numericUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
             survivalMin_numericUpDown.Name = "survivalMin_numericUpDown";
             survivalMin_numericUpDown.Size = new Size(57, 22);
@@ -380,7 +411,7 @@ namespace GameOfLife
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Consolas", 9F);
-            label3.Location = new Point(6, 104);
+            label3.Location = new Point(6, 93);
             label3.Name = "label3";
             label3.Size = new Size(42, 14);
             label3.TabIndex = 19;
@@ -390,7 +421,7 @@ namespace GameOfLife
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Consolas", 9F);
-            label2.Location = new Point(6, 75);
+            label2.Location = new Point(6, 64);
             label2.Name = "label2";
             label2.Size = new Size(63, 14);
             label2.TabIndex = 16;
@@ -408,7 +439,7 @@ namespace GameOfLife
             // 
             // birthMax_numericUpDown
             // 
-            birthMax_numericUpDown.Location = new Point(167, 102);
+            birthMax_numericUpDown.Location = new Point(167, 91);
             birthMax_numericUpDown.Minimum = new decimal(new int[] { 3, 0, 0, 0 });
             birthMax_numericUpDown.Name = "birthMax_numericUpDown";
             birthMax_numericUpDown.Size = new Size(60, 22);
@@ -419,7 +450,7 @@ namespace GameOfLife
             // 
             // survivalMax_numericUpDown
             // 
-            survivalMax_numericUpDown.Location = new Point(167, 73);
+            survivalMax_numericUpDown.Location = new Point(167, 62);
             survivalMax_numericUpDown.Minimum = new decimal(new int[] { 2, 0, 0, 0 });
             survivalMax_numericUpDown.Name = "survivalMax_numericUpDown";
             survivalMax_numericUpDown.Size = new Size(60, 22);
@@ -479,7 +510,7 @@ namespace GameOfLife
             saveLoad_groupBox.Controls.Add(save_btn);
             saveLoad_groupBox.Controls.Add(load_btn);
             saveLoad_groupBox.Font = new Font("Consolas", 9F);
-            saveLoad_groupBox.Location = new Point(918, 852);
+            saveLoad_groupBox.Location = new Point(921, 853);
             saveLoad_groupBox.Name = "saveLoad_groupBox";
             saveLoad_groupBox.Size = new Size(233, 58);
             saveLoad_groupBox.TabIndex = 34;
@@ -524,7 +555,7 @@ namespace GameOfLife
             resizing_groupBox.Controls.Add(boardWidth_numericUpDown);
             resizing_groupBox.Controls.Add(boardHeight_numericUpDown);
             resizing_groupBox.Font = new Font("Consolas", 9F);
-            resizing_groupBox.Location = new Point(918, 512);
+            resizing_groupBox.Location = new Point(921, 607);
             resizing_groupBox.Name = "resizing_groupBox";
             resizing_groupBox.Size = new Size(233, 157);
             resizing_groupBox.TabIndex = 22;
@@ -593,16 +624,403 @@ namespace GameOfLife
             toolTip1.ToolTipIcon = ToolTipIcon.Warning;
             toolTip1.UseFading = false;
             // 
+            // customOffsetsMode_btn
+            // 
+            customOffsetsMode_btn.Location = new Point(6, 22);
+            customOffsetsMode_btn.Name = "customOffsetsMode_btn";
+            customOffsetsMode_btn.Size = new Size(91, 45);
+            customOffsetsMode_btn.TabIndex = 52;
+            customOffsetsMode_btn.Text = "Custom offsets: OFF";
+            toolTip1.SetToolTip(customOffsetsMode_btn, "Select which cells should be considered neighbors");
+            customOffsetsMode_btn.UseVisualStyleBackColor = true;
+            customOffsetsMode_btn.Click += CustomOffsetsModeBtn_Click;
+            // 
+            // customOffsetsPicker_groupBox
+            // 
+            customOffsetsPicker_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            customOffsetsPicker_groupBox.Controls.Add(checkBox20);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox9);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox21);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox10);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox22);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox1);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox23);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox7);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox24);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox2);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox12);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox16);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox17);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox6);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox18);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox15);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox19);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox3);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox13);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox8);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox11);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox4);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox14);
+            customOffsetsPicker_groupBox.Controls.Add(checkBox5);
+            customOffsetsPicker_groupBox.Location = new Point(104, 11);
+            customOffsetsPicker_groupBox.Name = "customOffsetsPicker_groupBox";
+            customOffsetsPicker_groupBox.Size = new Size(124, 124);
+            customOffsetsPicker_groupBox.TabIndex = 35;
+            customOffsetsPicker_groupBox.TabStop = false;
+            customOffsetsPicker_groupBox.Text = "Neighbor offsets";
+            // 
+            // checkBox20
+            // 
+            checkBox20.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox20.AutoSize = true;
+            checkBox20.Enabled = false;
+            checkBox20.Location = new Point(97, 102);
+            checkBox20.Name = "checkBox20";
+            checkBox20.Size = new Size(15, 14);
+            checkBox20.TabIndex = 51;
+            checkBox20.Tag = "2,2";
+            checkBox20.UseVisualStyleBackColor = true;
+            // 
+            // checkBox9
+            // 
+            checkBox9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox9.AutoSize = true;
+            checkBox9.Enabled = false;
+            checkBox9.Location = new Point(34, 22);
+            checkBox9.Name = "checkBox9";
+            checkBox9.Size = new Size(15, 14);
+            checkBox9.TabIndex = 35;
+            checkBox9.Tag = "-1,-2";
+            checkBox9.UseVisualStyleBackColor = true;
+            // 
+            // checkBox21
+            // 
+            checkBox21.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox21.AutoSize = true;
+            checkBox21.Enabled = false;
+            checkBox21.Location = new Point(76, 102);
+            checkBox21.Name = "checkBox21";
+            checkBox21.Size = new Size(15, 14);
+            checkBox21.TabIndex = 49;
+            checkBox21.Tag = "1,2";
+            checkBox21.UseVisualStyleBackColor = true;
+            // 
+            // checkBox10
+            // 
+            checkBox10.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox10.AutoSize = true;
+            checkBox10.Enabled = false;
+            checkBox10.Location = new Point(55, 22);
+            checkBox10.Name = "checkBox10";
+            checkBox10.Size = new Size(15, 14);
+            checkBox10.TabIndex = 36;
+            checkBox10.Tag = "0,-2";
+            checkBox10.UseVisualStyleBackColor = true;
+            // 
+            // checkBox22
+            // 
+            checkBox22.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox22.AutoSize = true;
+            checkBox22.Enabled = false;
+            checkBox22.Location = new Point(13, 102);
+            checkBox22.Name = "checkBox22";
+            checkBox22.Size = new Size(15, 14);
+            checkBox22.TabIndex = 50;
+            checkBox22.Tag = "-2,2";
+            checkBox22.UseVisualStyleBackColor = true;
+            // 
+            // checkBox1
+            // 
+            checkBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox1.AutoSize = true;
+            checkBox1.Checked = true;
+            checkBox1.CheckState = CheckState.Checked;
+            checkBox1.Enabled = false;
+            checkBox1.Location = new Point(34, 42);
+            checkBox1.Name = "checkBox1";
+            checkBox1.Size = new Size(15, 14);
+            checkBox1.TabIndex = 27;
+            checkBox1.Tag = "-1,-1";
+            checkBox1.UseVisualStyleBackColor = true;
+            // 
+            // checkBox23
+            // 
+            checkBox23.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox23.AutoSize = true;
+            checkBox23.Enabled = false;
+            checkBox23.Location = new Point(34, 102);
+            checkBox23.Name = "checkBox23";
+            checkBox23.Size = new Size(15, 14);
+            checkBox23.TabIndex = 47;
+            checkBox23.Tag = "-1,2";
+            checkBox23.UseVisualStyleBackColor = true;
+            // 
+            // checkBox7
+            // 
+            checkBox7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox7.AutoSize = true;
+            checkBox7.Checked = true;
+            checkBox7.CheckState = CheckState.Checked;
+            checkBox7.Enabled = false;
+            checkBox7.Location = new Point(55, 82);
+            checkBox7.Name = "checkBox7";
+            checkBox7.Size = new Size(15, 14);
+            checkBox7.TabIndex = 33;
+            checkBox7.Tag = "0,1";
+            checkBox7.UseVisualStyleBackColor = true;
+            // 
+            // checkBox24
+            // 
+            checkBox24.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox24.AutoSize = true;
+            checkBox24.Enabled = false;
+            checkBox24.Location = new Point(55, 102);
+            checkBox24.Name = "checkBox24";
+            checkBox24.Size = new Size(15, 14);
+            checkBox24.TabIndex = 48;
+            checkBox24.Tag = "0,2";
+            checkBox24.UseVisualStyleBackColor = true;
+            // 
+            // checkBox2
+            // 
+            checkBox2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox2.AutoSize = true;
+            checkBox2.Checked = true;
+            checkBox2.CheckState = CheckState.Checked;
+            checkBox2.Enabled = false;
+            checkBox2.Location = new Point(55, 42);
+            checkBox2.Name = "checkBox2";
+            checkBox2.Size = new Size(15, 14);
+            checkBox2.TabIndex = 28;
+            checkBox2.Tag = "0,-1";
+            checkBox2.UseVisualStyleBackColor = true;
+            // 
+            // checkBox12
+            // 
+            checkBox12.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox12.AutoSize = true;
+            checkBox12.Enabled = false;
+            checkBox12.Location = new Point(97, 22);
+            checkBox12.Name = "checkBox12";
+            checkBox12.Size = new Size(15, 14);
+            checkBox12.TabIndex = 46;
+            checkBox12.Tag = "2,-2";
+            checkBox12.UseVisualStyleBackColor = true;
+            // 
+            // checkBox16
+            // 
+            checkBox16.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox16.AutoSize = true;
+            checkBox16.Enabled = false;
+            checkBox16.Location = new Point(13, 62);
+            checkBox16.Name = "checkBox16";
+            checkBox16.Size = new Size(15, 14);
+            checkBox16.TabIndex = 40;
+            checkBox16.Tag = "-2,0";
+            checkBox16.UseVisualStyleBackColor = true;
+            // 
+            // checkBox17
+            // 
+            checkBox17.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox17.AutoSize = true;
+            checkBox17.Enabled = false;
+            checkBox17.Location = new Point(97, 62);
+            checkBox17.Name = "checkBox17";
+            checkBox17.Size = new Size(15, 14);
+            checkBox17.TabIndex = 44;
+            checkBox17.Tag = "2,0";
+            checkBox17.UseVisualStyleBackColor = true;
+            // 
+            // checkBox6
+            // 
+            checkBox6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox6.AutoSize = true;
+            checkBox6.Checked = true;
+            checkBox6.CheckState = CheckState.Checked;
+            checkBox6.Enabled = false;
+            checkBox6.Location = new Point(34, 82);
+            checkBox6.Name = "checkBox6";
+            checkBox6.Size = new Size(15, 14);
+            checkBox6.TabIndex = 32;
+            checkBox6.Tag = "-1,1";
+            checkBox6.UseVisualStyleBackColor = true;
+            // 
+            // checkBox18
+            // 
+            checkBox18.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox18.AutoSize = true;
+            checkBox18.Enabled = false;
+            checkBox18.Location = new Point(97, 82);
+            checkBox18.Name = "checkBox18";
+            checkBox18.Size = new Size(15, 14);
+            checkBox18.TabIndex = 45;
+            checkBox18.Tag = "2,1";
+            checkBox18.UseVisualStyleBackColor = true;
+            // 
+            // checkBox15
+            // 
+            checkBox15.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox15.AutoSize = true;
+            checkBox15.Enabled = false;
+            checkBox15.Location = new Point(13, 82);
+            checkBox15.Name = "checkBox15";
+            checkBox15.Size = new Size(15, 14);
+            checkBox15.TabIndex = 41;
+            checkBox15.Tag = "-2,1";
+            checkBox15.UseVisualStyleBackColor = true;
+            // 
+            // checkBox19
+            // 
+            checkBox19.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox19.AutoSize = true;
+            checkBox19.Enabled = false;
+            checkBox19.Location = new Point(97, 42);
+            checkBox19.Name = "checkBox19";
+            checkBox19.Size = new Size(15, 14);
+            checkBox19.TabIndex = 43;
+            checkBox19.Tag = "2,-1";
+            checkBox19.UseVisualStyleBackColor = true;
+            // 
+            // checkBox3
+            // 
+            checkBox3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox3.AutoSize = true;
+            checkBox3.Checked = true;
+            checkBox3.CheckState = CheckState.Checked;
+            checkBox3.Enabled = false;
+            checkBox3.Location = new Point(76, 42);
+            checkBox3.Name = "checkBox3";
+            checkBox3.Size = new Size(15, 14);
+            checkBox3.TabIndex = 29;
+            checkBox3.Tag = "1,-1";
+            checkBox3.UseVisualStyleBackColor = true;
+            // 
+            // checkBox13
+            // 
+            checkBox13.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox13.AutoSize = true;
+            checkBox13.Enabled = false;
+            checkBox13.Location = new Point(13, 22);
+            checkBox13.Name = "checkBox13";
+            checkBox13.Size = new Size(15, 14);
+            checkBox13.TabIndex = 42;
+            checkBox13.Tag = "-2,-2";
+            checkBox13.UseVisualStyleBackColor = true;
+            // 
+            // checkBox8
+            // 
+            checkBox8.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox8.AutoSize = true;
+            checkBox8.Checked = true;
+            checkBox8.CheckState = CheckState.Checked;
+            checkBox8.Enabled = false;
+            checkBox8.Location = new Point(76, 82);
+            checkBox8.Name = "checkBox8";
+            checkBox8.Size = new Size(15, 14);
+            checkBox8.TabIndex = 34;
+            checkBox8.Tag = "1,1";
+            checkBox8.UseVisualStyleBackColor = true;
+            // 
+            // checkBox11
+            // 
+            checkBox11.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox11.AutoSize = true;
+            checkBox11.Enabled = false;
+            checkBox11.Location = new Point(76, 22);
+            checkBox11.Name = "checkBox11";
+            checkBox11.Size = new Size(15, 14);
+            checkBox11.TabIndex = 37;
+            checkBox11.Tag = "1,-2";
+            checkBox11.UseVisualStyleBackColor = true;
+            // 
+            // checkBox4
+            // 
+            checkBox4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox4.AutoSize = true;
+            checkBox4.Checked = true;
+            checkBox4.CheckState = CheckState.Checked;
+            checkBox4.Enabled = false;
+            checkBox4.Location = new Point(34, 62);
+            checkBox4.Name = "checkBox4";
+            checkBox4.Size = new Size(15, 14);
+            checkBox4.TabIndex = 30;
+            checkBox4.Tag = "-1,0";
+            checkBox4.UseVisualStyleBackColor = true;
+            // 
+            // checkBox14
+            // 
+            checkBox14.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox14.AutoSize = true;
+            checkBox14.Enabled = false;
+            checkBox14.Location = new Point(13, 42);
+            checkBox14.Name = "checkBox14";
+            checkBox14.Size = new Size(15, 14);
+            checkBox14.TabIndex = 39;
+            checkBox14.Tag = "-2,-1";
+            checkBox14.UseVisualStyleBackColor = true;
+            // 
+            // checkBox5
+            // 
+            checkBox5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            checkBox5.AutoSize = true;
+            checkBox5.Checked = true;
+            checkBox5.CheckState = CheckState.Checked;
+            checkBox5.Enabled = false;
+            checkBox5.Location = new Point(76, 62);
+            checkBox5.Name = "checkBox5";
+            checkBox5.Size = new Size(15, 14);
+            checkBox5.TabIndex = 31;
+            checkBox5.Tag = "1,0";
+            checkBox5.UseVisualStyleBackColor = true;
+            // 
+            // ruleExtras_groupBox
+            // 
+            ruleExtras_groupBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            ruleExtras_groupBox.BackColor = SystemColors.ControlLight;
+            ruleExtras_groupBox.Controls.Add(clearPicker_btn);
+            ruleExtras_groupBox.Controls.Add(applyCustomOffsets_btn);
+            ruleExtras_groupBox.Controls.Add(customOffsetsPicker_groupBox);
+            ruleExtras_groupBox.Controls.Add(customOffsetsMode_btn);
+            ruleExtras_groupBox.Location = new Point(921, 461);
+            ruleExtras_groupBox.Name = "ruleExtras_groupBox";
+            ruleExtras_groupBox.Size = new Size(233, 140);
+            ruleExtras_groupBox.TabIndex = 36;
+            ruleExtras_groupBox.TabStop = false;
+            ruleExtras_groupBox.Text = "Experimental";
+            // 
+            // clearPicker_btn
+            // 
+            clearPicker_btn.Enabled = false;
+            clearPicker_btn.Location = new Point(75, 108);
+            clearPicker_btn.Name = "clearPicker_btn";
+            clearPicker_btn.Size = new Size(22, 23);
+            clearPicker_btn.TabIndex = 54;
+            clearPicker_btn.Text = "X";
+            clearPicker_btn.UseVisualStyleBackColor = true;
+            clearPicker_btn.Click += ClearCustomOffsetsPickerBtn_Click;
+            // 
+            // applyCustomOffsets_btn
+            // 
+            applyCustomOffsets_btn.Enabled = false;
+            applyCustomOffsets_btn.Location = new Point(6, 108);
+            applyCustomOffsets_btn.Name = "applyCustomOffsets_btn";
+            applyCustomOffsets_btn.Size = new Size(63, 23);
+            applyCustomOffsets_btn.TabIndex = 53;
+            applyCustomOffsets_btn.Text = "Apply";
+            applyCustomOffsets_btn.UseVisualStyleBackColor = true;
+            applyCustomOffsets_btn.Click += ApplyCustomOffsetsBtn_Click;
+            // 
             // GameOfLifeForm
             // 
-            ClientSize = new Size(1163, 922);
+            ClientSize = new Size(1166, 923);
+            Controls.Add(ruleExtras_groupBox);
             Controls.Add(resizing_groupBox);
             Controls.Add(saveLoad_groupBox);
             Controls.Add(rule_groupBox);
             Controls.Add(info_groupBox);
             Controls.Add(controls_groupBox);
             Controls.Add(board_panel);
-            MinimumSize = new Size(900, 900);
+            MinimumSize = new Size(900, 950);
             Name = "GameOfLifeForm";
             ShowIcon = false;
             Text = "Game Of Life Simulator";
@@ -624,6 +1042,9 @@ namespace GameOfLife
             ((System.ComponentModel.ISupportInitialize)boardHeight_numericUpDown).EndInit();
             resizing_groupBox.ResumeLayout(false);
             resizing_groupBox.PerformLayout();
+            customOffsetsPicker_groupBox.ResumeLayout(false);
+            customOffsetsPicker_groupBox.PerformLayout();
+            ruleExtras_groupBox.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -671,5 +1092,34 @@ namespace GameOfLife
         private Button autoWidth_btn;
         private CheckBox spaceCells_checkBox;
         private ToolTip toolTip1;
+        private CheckBox checkBox1;
+        private CheckBox checkBox2;
+        private CheckBox checkBox3;
+        private CheckBox checkBox4;
+        private CheckBox checkBox5;
+        private CheckBox checkBox6;
+        private CheckBox checkBox7;
+        private CheckBox checkBox8;
+        private GroupBox customOffsetsPicker_groupBox;
+        private CheckBox checkBox20;
+        private CheckBox checkBox21;
+        private CheckBox checkBox22;
+        private CheckBox checkBox23;
+        private CheckBox checkBox24;
+        private CheckBox checkBox12;
+        private CheckBox checkBox17;
+        private CheckBox checkBox18;
+        private CheckBox checkBox19;
+        private CheckBox checkBox13;
+        private CheckBox checkBox11;
+        private CheckBox checkBox14;
+        private CheckBox checkBox15;
+        private CheckBox checkBox16;
+        private CheckBox checkBox10;
+        private CheckBox checkBox9;
+        private Button customOffsetsMode_btn;
+        private GroupBox ruleExtras_groupBox;
+        private Button applyCustomOffsets_btn;
+        private Button clearPicker_btn;
     }
 }

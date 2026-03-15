@@ -1,8 +1,8 @@
-namespace GameOfLife
+﻿namespace GameOfLife
 {
     /// <summary>
     /// Represents the game board for Game of Life and similar cellular automaton with configurable rules.
-    /// 
+    ///
     /// Provides functionality for managing cell states, board resizing,
     /// neighbor counting, applying rules, stepping generations, and randomization.
     /// </summary>
@@ -54,6 +54,16 @@ namespace GameOfLife
         public bool Wrapping { get; set; } = false;
 
         /// <summary>
+        /// Indicates whether custom neighbor offsets are being used instead of radius-based offsets.
+        /// </summary>
+        public bool UsingCustomOffsets { get; private set; } = false;
+
+        /// <summary>
+        /// Precomputed list of neighbor offsets based on the current rule's radius or custom offsets.
+        /// </summary>
+        public IReadOnlyList<(int dx, int dy)> NeighborOffsets { get; private set; } = [];
+
+        /// <summary>
         /// Sets the state of a specific cell.
         /// Does not perform bounds checking.
         /// </summary>
@@ -76,34 +86,47 @@ namespace GameOfLife
             return Board[x, y];
         }
 
-        // Precompute neighbor offsets once per rule
-        private (int dx, int dy)[] neighborOffsets = [];
-
-        private void InitializeNeighborOffsets()
+        /// <summary>
+        /// Initializes the neighbor offsets based on the current rule's radius.
+        /// </summary>
+        public void UseRadiusNeighborOffsets()
         {
             var list = new List<(int dx, int dy)>();
             for (int dy = -Rule.Radius; dy <= Rule.Radius; dy++)
                 for (int dx = -Rule.Radius; dx <= Rule.Radius; dx++)
                     if (!(dx == 0 && dy == 0))
                         list.Add((dx, dy));
-            neighborOffsets = [.. list];
+            NeighborOffsets = [.. list];
+            UsingCustomOffsets = false;
+        }
+
+        /// <summary>
+        /// Sets custom neighbor offsets for the board, replacing the default radius-based offsets.
+        /// Offsets should be a list of (dx, dy) tuples representing relative neighbor positions.
+        /// The cell itself (0, 0) is excluded automatically.
+        /// </summary>
+        /// <param name="offsets">List of (dx, dy) tuples for custom neighbor positions.</param>
+        public void UseCustomNeighborOffsets(List<(int, int)> offsets)
+        {
+            NeighborOffsets = [.. offsets.Distinct().Where(o => o != (0, 0))];
+            UsingCustomOffsets = true;
         }
 
         /// <summary>
         /// Counts the number of alive neighbors around a given cell.
         /// Supports variable radius and wrapping behavior.
-        /// 
+        ///
         /// Cell neighbors are defined as all cells within the square
         /// centered on (x, y) with side length of (2 * radius + 1),
         /// excluding the cell itself.
-        /// 
+        ///
         /// If <see cref="Wrapping"/> is true, the board edges wrap around,
         /// meaning cells on one edge consider cells on the opposite edge as neighbors.
         /// </summary>
         /// <remarks>
         /// This method is not intended to be called frequently in performance-critical paths
         /// (the class maintains <see cref="neighborCounts"/> array to optimize generation updates).
-        /// 
+        ///
         /// Instead, it is provided for UI display, debugging, or occasional queries.
         /// </remarks>
         /// <param name="x">X coordinate of the cell.</param>
@@ -115,7 +138,7 @@ namespace GameOfLife
 
             if (Wrapping)
             {
-                foreach (var (dx, dy) in neighborOffsets)
+                foreach (var (dx, dy) in NeighborOffsets)
                 {
                     int nx = (x + dx + Size.Width) % Size.Width;
                     int ny = (y + dy + Size.Height) % Size.Height;
@@ -124,7 +147,7 @@ namespace GameOfLife
             }
             else
             {
-                foreach (var (dx, dy) in neighborOffsets)
+                foreach (var (dx, dy) in NeighborOffsets)
                 {
                     int nx = x + dx;
                     int ny = y + dy;
@@ -185,7 +208,6 @@ namespace GameOfLife
         public void SetRule(Rule rule)
         {
             Rule = rule;
-            InitializeNeighborOffsets();
         }
 
         /// <summary>
@@ -196,14 +218,14 @@ namespace GameOfLife
         /// <returns>True if it will, false otherwise</returns>
         public bool WillCellSurviveOrBeBorn(int x, int y)
         {
-            int neighbors = neighborCounts[x, y];
+            int neighbors = CountNeighbors(x, y);
             return Board[x, y] ? neighbors >= Rule.Survival.min && neighbors <= Rule.Survival.max
                                : neighbors >= Rule.Birth.min && neighbors <= Rule.Birth.max;
         }
 
         /// <summary>
         /// Advances the board to the next generation by applying the current rules to all cells.
-        /// 
+        ///
         /// Creates a new board array to store the next generation states,
         /// applies the rules to each cell, and then replaces the current board with the new one.
         /// </summary>
@@ -239,14 +261,14 @@ namespace GameOfLife
         {
             int nx, ny;
             if (Wrapping)
-                foreach (var (dx, dy) in neighborOffsets)
+                foreach (var (dx, dy) in NeighborOffsets)
                 {
                     nx = (x + dx + Size.Width) % Size.Width;
                     ny = (y + dy + Size.Height) % Size.Height;
                     Interlocked.Increment(ref neighborCounts[nx, ny]);
                 }
             else
-                foreach (var (dx, dy) in neighborOffsets)
+                foreach (var (dx, dy) in NeighborOffsets)
                 {
                     nx = x + dx;
                     ny = y + dy;
